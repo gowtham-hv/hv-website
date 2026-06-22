@@ -1,0 +1,22 @@
+---
+export const prerender = false;
+import { getStories } from '../../lib/storyblok';
+import DocLayout from '../../layouts/DocLayout.astro';
+import { marked } from 'marked';
+
+const { slug } = Astro.params;
+if (!slug) return Astro.redirect('/knowledge-base');
+
+const stories = await getStories('docs/');
+const story = stories.find((s: any) => s.full_slug === `docs/${slug}` || s.full_slug.replace(/^docs\//, '') === slug);
+
+if (!story) {
+  return new Response(null, { status: 404, statusText: 'Article not found' });
+}
+
+const doc = { id: slug, data: story.content };
+const html = doc.data.body ? marked.parse(doc.data.body) : '';
+---
+<DocLayout doc={doc}>
+  <Fragment set:html={html} />
+</DocLayout>

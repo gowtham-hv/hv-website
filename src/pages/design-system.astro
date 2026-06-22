@@ -1,0 +1,785 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Style Guide & Design System" active="design-system" description="Design tokens, typography, colors, spacing, and component patterns for Healthy Vignettes.">
+
+<style>
+  /* ── Theme toggle ── */
+  :root {
+    --ds-bg: #F5F4EF;
+    --ds-surf: #FFFFFF;
+    --ds-surf2: #EEF1EB;
+    --ds-border: #D4D9CE;
+    --ds-text: #141A0E;
+    --ds-body: #5A6352;
+    --ds-muted: #7A8476;
+    --ds-green: #2E6B1A;
+    --ds-green-mid: #4A9B22;
+    --ds-green-lt: #6CB52D;
+    --ds-green-bg: #E8F0E2;
+    --ds-green-bd: #C4D9B0;
+    --ds-forest: #1F3A0E;
+  }
+  :global(html[data-ds-theme="dark"]) {
+    --ds-bg: #0F1A0C;
+    --ds-surf: #162010;
+    --ds-surf2: #1E2D18;
+    --ds-border: rgba(255,255,255,0.09);
+    --ds-text: #E8F0E2;
+    --ds-body: #A8B8A0;
+    --ds-muted: #6E8060;
+    --ds-green: #6CB52D;
+    --ds-green-mid: #8CC63E;
+    --ds-green-lt: #A6D45A;
+    --ds-green-bg: rgba(108,181,45,0.12);
+    --ds-green-bd: rgba(108,181,45,0.28);
+    --ds-forest: #C4D9B0;
+  }
+  .ds-wrap {
+    background: var(--ds-bg);
+    color: var(--ds-text);
+    min-height: 100vh;
+    width: 100%;
+    /* clip prevents horizontal overflow without creating a scroll container,
+       so position:sticky on .ds-toc continues to work */
+    overflow-x: clip;
+    transition: background 0.3s, color 0.3s;
+  }
+  .ds-inner {
+    max-width: 1060px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 56px 24px 120px;
+    box-sizing: border-box;
+  }
+  .ds-section {
+    margin-top: 64px;
+    padding-top: 64px;
+    border-top: 1px solid var(--ds-border);
+  }
+  .ds-section:first-child { border-top: none; margin-top: 0; padding-top: 0; }
+  .ds-label {
+    font-family: 'Sora', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ds-muted);
+    margin-bottom: 10px;
+  }
+  .ds-title {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 700;
+    color: var(--ds-text);
+    margin: 0 0 6px;
+    letter-spacing: -0.02em;
+  }
+  .ds-desc {
+    font-size: 15px;
+    color: var(--ds-body);
+    line-height: 1.65;
+    margin: 0 0 28px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    max-width: 100%;
+  }
+  /* ── Swatch grid ── */
+  .swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 12px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .swatch {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--ds-border);
+    background: var(--ds-surf);
+  }
+  .swatch-color { height: 72px; }
+  .swatch-meta { padding: 10px 12px; }
+  .swatch-name { font-size: 12px; font-weight: 700; color: var(--ds-text); display: block; }
+  .swatch-hex  { font-size: 11px; font-family: 'Geist Mono', monospace; color: var(--ds-muted); margin-top: 2px; display: block; }
+  /* ── Type specimens ── */
+  .type-row {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 20px;
+    align-items: center;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--ds-border);
+  }
+  .type-row:last-child { border-bottom: none; }
+  .type-meta { font-size: 12px; color: var(--ds-muted); font-family: 'Geist Mono', monospace; }
+  /* ── Token table ── */
+  .token-table { width: 100%; border-collapse: collapse; }
+  .token-table th { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ds-muted); text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--ds-border); }
+  .token-table td { font-size: 13.5px; padding: 11px 12px; border-bottom: 1px solid var(--ds-border); color: var(--ds-body); vertical-align: middle; }
+  .token-table td:first-child { font-family: 'Geist Mono', monospace; font-size: 12.5px; color: var(--ds-green); }
+  .token-table tr:last-child td { border-bottom: none; }
+  /* ── Component preview cards ── */
+  .comp-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .comp-card {
+    background: var(--ds-surf);
+    border: 1px solid var(--ds-border);
+    border-radius: 16px;
+    padding: 24px;
+  }
+  .comp-card-label {
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--ds-muted); margin-bottom: 14px;
+  }
+  /* ── Buttons ── */
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 10px 20px; border-radius: 999px; font-size: 14px; font-weight: 700; cursor: pointer; border: none; transition: all 0.2s; text-decoration: none; font-family: 'Instrument Sans', sans-serif; }
+  .btn-primary { background: var(--ds-green); color: #fff; }
+  .btn-primary:hover { background: var(--ds-forest); transform: translateY(-1px); }
+  .btn-secondary { background: var(--ds-green-bg); color: var(--ds-green); border: 1px solid var(--ds-green-bd); }
+  .btn-outline { background: transparent; color: var(--ds-text); border: 1.5px solid var(--ds-border); }
+  .btn-ghost { background: transparent; color: var(--ds-body); }
+  .btn-ghost:hover { background: var(--ds-surf2); }
+  .btn-destructive { background: #8B2020; color: #fff; }
+  .btn-sm { padding: 6px 14px; font-size: 12px; }
+  .btn-lg { padding: 14px 28px; font-size: 16px; }
+  /* ── Badges ── */
+  .badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+  .badge-ok      { background: var(--ds-green-bg); color: var(--ds-green); border: 1px solid var(--ds-green-bd); }
+  .badge-warn    { background: #FFF3DC; color: #A86B00; border: 1px solid #E8C96A; }
+  .badge-error   { background: #FDEFEC; color: #8B2020; border: 1px solid #FACDC7; }
+  .badge-info    { background: #EEF3FF; color: #2C6E9E; border: 1px solid #BDD1F8; }
+  .badge-gray    { background: var(--ds-surf2); color: var(--ds-muted); border: 1px solid var(--ds-border); }
+  .badge-new     { background: var(--ds-green); color: #fff; }
+  /* ── Input ── */
+  .ds-input {
+    width: 100%; padding: 10px 14px; border-radius: 10px;
+    border: 1.5px solid var(--ds-border); background: var(--ds-bg);
+    font-size: 14px; color: var(--ds-text); font-family: 'Instrument Sans', sans-serif;
+    outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .ds-input:focus { border-color: var(--ds-green); box-shadow: 0 0 0 3px rgba(46,107,26,0.12); }
+  .ds-input.error { border-color: #8B2020; box-shadow: 0 0 0 3px rgba(139,32,32,0.1); }
+  .ds-label-txt { font-size: 13px; font-weight: 600; color: var(--ds-text); display: block; margin-bottom: 5px; }
+  .ds-hint { font-size: 12px; color: var(--ds-muted); margin-top: 4px; display: block; }
+  .ds-err-msg { font-size: 12px; color: #8B2020; margin-top: 4px; display: block; }
+  /* ── Alert ── */
+  .ds-alert { border-radius: 12px; padding: 14px 18px; display: flex; gap: 12px; align-items: flex-start; font-size: 13.5px; line-height: 1.55; }
+  .ds-alert-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .ds-alert.ok    { background: var(--ds-green-bg); color: var(--ds-green); border: 1px solid var(--ds-green-bd); }
+  .ds-alert.warn  { background: #FFF3DC; color: #A86B00; border: 1px solid #E8C96A; }
+  .ds-alert.error { background: #FDEFEC; color: #8B2020; border: 1px solid #FACDC7; }
+  .ds-alert.info  { background: #EEF3FF; color: #2C6E9E; border: 1px solid #BDD1F8; }
+  /* ── Progress ── */
+  .ds-progress-track { height: 8px; border-radius: 999px; background: var(--ds-surf2); overflow: hidden; }
+  .ds-progress-fill  { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--ds-green), var(--ds-green-lt)); transition: width 0.4s; }
+  /* ── Toggle / Switch ── */
+  .ds-switch { position: relative; display: inline-block; width: 40px; height: 22px; cursor: pointer; }
+  .ds-switch input { opacity: 0; width: 0; height: 0; position: absolute; }
+  .ds-switch-track { position: absolute; inset: 0; background: var(--ds-border); border-radius: 999px; transition: background 0.25s; }
+  .ds-switch input:checked ~ .ds-switch-track { background: var(--ds-green); }
+  .ds-switch-thumb { position: absolute; width: 16px; height: 16px; background: #fff; border-radius: 50%; top: 3px; left: 3px; transition: left 0.25s; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
+  .ds-switch input:checked ~ .ds-switch-thumb { left: 21px; }
+  /* ── Skeleton ── */
+  @keyframes dsShimmer { 0%{background-position:-400px 0} 100%{background-position:400px 0} }
+  .skeleton {
+    border-radius: 6px; height: 16px;
+    background: linear-gradient(90deg, var(--ds-surf2) 25%, var(--ds-border) 37%, var(--ds-surf2) 63%);
+    background-size: 400px 100%;
+    animation: dsShimmer 1.5s ease infinite;
+  }
+  /* ── Card ── */
+  .ds-card { background: var(--ds-surf); border: 1px solid var(--ds-border); border-radius: 16px; padding: 24px; }
+  /* ── Avatar ── */
+  .ds-avatar { border-radius: 50%; background: var(--ds-green-bg); border: 1.5px solid var(--ds-green-bd); display: inline-flex; align-items: center; justify-content: center; font-family: 'Sora', sans-serif; font-weight: 700; color: var(--ds-green); flex-shrink: 0; }
+  /* ── Code snippet ── */
+  .ds-code { background: var(--ds-surf); border: 1px solid var(--ds-border); border-radius: 10px; overflow: hidden; }
+  .ds-code-bar { background: var(--ds-surf2); padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--ds-border); }
+  .ds-code-lang { font-size: 11px; font-weight: 700; color: var(--ds-muted); font-family: 'Geist Mono', monospace; }
+  .ds-copy-btn { font-size: 11px; font-weight: 700; color: var(--ds-green); background: none; border: none; cursor: pointer; padding: 2px 8px; border-radius: 6px; transition: background 0.15s; font-family: 'Instrument Sans', sans-serif; }
+  .ds-copy-btn:hover { background: var(--ds-green-bg); }
+  .ds-code pre { margin: 0; padding: 16px; font-family: 'Geist Mono', monospace; font-size: 12px; line-height: 1.7; color: var(--ds-body); overflow-x: auto; white-space: pre; word-break: normal; }
+  .swatch-grid { overflow: hidden; }
+  @media (max-width: 640px) {
+    .swatch-grid { grid-template-columns: repeat(2, 1fr) !important; }
+    .comp-grid { grid-template-columns: 1fr !important; }
+    .type-row { grid-template-columns: 1fr !important; }
+    .type-row .type-meta { font-size: 11px; }
+    .ds-layout { display: block !important; }
+    .ds-toc { display: none; }
+    .token-table { font-size: 12px; }
+    .token-table td, .token-table th { padding: 8px 8px; }
+  }
+  /* ── Motion demo ── */
+  .motion-demo { display: flex; gap: 16px; flex-wrap: wrap; }
+  .motion-chip { padding: 8px 16px; border-radius: 999px; background: var(--ds-green-bg); color: var(--ds-green); font-size: 13px; font-weight: 700; border: 1px solid var(--ds-green-bd); cursor: default; }
+  /* ── TOC sidebar on wide screens ── */
+  @media (min-width: 1100px) {
+    .ds-layout { display: grid; grid-template-columns: 200px 1fr; gap: 48px; align-items: start; }
+    /* min-width:0 prevents grid blowout; no overflow:hidden here — that breaks position:sticky */
+    .ds-layout > div { min-width: 0; }
+    .ds-toc {
+      position: sticky;
+      top: 92px;
+      max-height: calc(100vh - 108px);
+      overflow-y: auto;
+    }
+  }
+  .ds-toc-link { display: block; font-size: 13px; font-weight: 600; color: var(--ds-muted); text-decoration: none; padding: 5px 0; border-left: 2px solid transparent; padding-left: 12px; transition: color 0.2s, border-color 0.2s; }
+  .ds-toc-link:hover, .ds-toc-link.active { color: var(--ds-green); border-color: var(--ds-green); }
+  /* ── Theme toggle button ── */
+  .ds-theme-btn {
+    position: fixed; bottom: 28px; right: 28px; z-index: 99;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--ds-surf); border: 1.5px solid var(--ds-border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; cursor: pointer; box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+    transition: background 0.25s, border-color 0.25s;
+  }
+  .ds-theme-btn:hover { background: var(--ds-green-bg); border-color: var(--ds-green-bd); }
+</style>
+
+<div class="ds-wrap" id="ds-root">
+  <div class="ds-inner">
+
+    <!-- Page header -->
+    <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:20px; flex-wrap:wrap; margin-bottom:52px;">
+      <div>
+        <div class="ds-label">Healthy Vignettes</div>
+        <h1 style="font-family:'Sora',sans-serif; font-size:clamp(30px,4vw,48px); font-weight:800; letter-spacing:-0.03em; color:var(--ds-text); margin:0 0 10px;">Style Guide</h1>
+        <p style="font-size:16px; color:var(--ds-body); margin:0; max-width:560px; line-height:1.6;">Design tokens, typography, colors, spacing, and component patterns for the Healthy Vignettes brand and clinical application.</p>
+        <div style="margin-top:14px; display:flex; gap:8px; flex-wrap:wrap;">
+          <span class="badge badge-ok">v1.0 Approved</span>
+          <span class="badge badge-info">June 2026</span>
+          <span class="badge badge-gray">HIPAA-aligned</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ds-layout">
+      <!-- TOC -->
+      <nav class="ds-toc" aria-label="Page sections">
+        <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--ds-muted); margin-bottom:10px;">On this page</div>
+        {[
+          ['colors', 'Colors'],
+          ['typography', 'Typography'],
+          ['spacing', 'Spacing & Layout'],
+          ['motion', 'Motion'],
+          ['components', 'Components'],
+          ['tokens', 'CSS Tokens'],
+          ['tailwind', 'Tailwind Config'],
+        ].map(([id, label]) => (
+          <a href={`#${id}`} class="ds-toc-link" data-toc-id={id}>{label}</a>
+        ))}
+      </nav>
+
+      <!-- Main content -->
+      <div>
+
+        <!-- ──────────────── COLORS ──────────────── -->
+        <section class="ds-section" id="colors">
+          <div class="ds-label">01</div>
+          <h2 class="ds-title">Color System</h2>
+          <p class="ds-desc">Two palettes: <strong style="color:var(--ds-text)">Website brand</strong> (forest green — marketing site) and <strong style="color:var(--ds-text)">App UI</strong> (clinical teal — EHR application). No blue in the brand palette — every clinical AI competitor uses blue. Forest green is the category differentiator.</p>
+
+          <h3 style="font-family:'Sora',sans-serif; font-size:15px; font-weight:700; color:var(--ds-text); margin:0 0 14px;">Website brand palette</h3>
+          <div class="swatch-grid" style="margin-bottom:32px;">
+            {[
+              { name: 'Green',        hex: '#2E6B1A', token: '--hv-green' },
+              { name: 'Green Mid',    hex: '#4A9B22', token: '--hv-green-mid' },
+              { name: 'Green Light',  hex: '#6CB52D', token: '--hv-green-light' },
+              { name: 'Green Bg',     hex: '#E8F0E2', token: '--hv-green-bg' },
+              { name: 'Green Border', hex: '#C4D9B0', token: '--hv-green-bd' },
+              { name: 'Dark / Text',  hex: '#141A0E', token: '--hv-dark' },
+              { name: 'Forest',       hex: '#1F3A0E', token: '--hv-forest' },
+              { name: 'Body',         hex: '#5A6352', token: '--hv-body' },
+              { name: 'Muted',        hex: '#7A8476', token: '--hv-muted' },
+              { name: 'Subtle',       hex: '#9AA092', token: '--hv-subtle' },
+              { name: 'Page Bg',      hex: '#F5F4EF', token: '--hv-bg' },
+              { name: 'Surface',      hex: '#FFFFFF', token: '--hv-surface' },
+              { name: 'Border',       hex: '#D4D9CE', token: '--hv-border' },
+              { name: 'Row / Fill',   hex: '#EEF1EB', token: '--hv-row' },
+            ].map(s => (
+              <div class="swatch">
+                <div class="swatch-color" style={`background:${s.hex};`}></div>
+                <div class="swatch-meta">
+                  <span class="swatch-name">{s.name}</span>
+                  <span class="swatch-hex">{s.hex}</span>
+                  <span class="swatch-hex">{s.token}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <h3 style="font-family:'Sora',sans-serif; font-size:15px; font-weight:700; color:var(--ds-text); margin:0 0 14px;">App UI palette (clinical teal)</h3>
+          <div class="swatch-grid" style="margin-bottom:32px;">
+            {[
+              { name: 'Primary',    hex: 'hsl(173,58%,28%)', token: '--primary' },
+              { name: 'Pr. Dark',   hex: 'hsl(173,58%,18%)', token: '(dark mode)' },
+              { name: 'Secondary',  hex: 'hsl(195,65%,90%)', token: '--secondary' },
+              { name: 'Muted',      hex: 'hsl(195,35%,92%)', token: '--muted' },
+              { name: 'Accent',     hex: 'hsl(280,70%,93%)', token: '--accent' },
+              { name: 'App Bg',     hex: 'hsl(195,32%,98%)', token: '--background' },
+              { name: 'Border',     hex: 'hsl(195,18%,86%)', token: '--border' },
+            ].map(s => (
+              <div class="swatch">
+                <div class="swatch-color" style={`background:${s.hex};`}></div>
+                <div class="swatch-meta">
+                  <span class="swatch-name">{s.name}</span>
+                  <span class="swatch-hex" style="font-size:10px;">{s.token}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <h3 style="font-family:'Sora',sans-serif; font-size:15px; font-weight:700; color:var(--ds-text); margin:0 0 14px;">Semantic colors</h3>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <div class="ds-alert ok"><span class="ds-alert-icon">✓</span><div><strong>Success</strong><br/>Confirmed status, SOAP approved, HIPAA badges</div></div>
+            <div class="ds-alert warn"><span class="ds-alert-icon">⚠</span><div><strong>Warning</strong><br/>Pending review, abbreviation conflict</div></div>
+            <div class="ds-alert error"><span class="ds-alert-icon">✕</span><div><strong>Error</strong><br/>Session failures, destructive actions</div></div>
+            <div class="ds-alert info"><span class="ds-alert-icon">ℹ</span><div><strong>Info</strong><br/>Migration notices, informational alerts</div></div>
+          </div>
+        </section>
+
+        <!-- ──────────────── TYPOGRAPHY ──────────────── -->
+        <section class="ds-section" id="typography">
+          <div class="ds-label">02</div>
+          <h2 class="ds-title">Typography</h2>
+          <p class="ds-desc">Three fonts. Sora for headings and UI labels — authoritative, distinctive. Instrument Sans for body — precise warmth, replaces overused Lato. Geist Mono for clinical data — tabular alignment, easy scanning.</p>
+
+          <div style="margin-bottom:28px;">
+            {[
+              { font: 'Sora 800', style: 'font-family:Sora,sans-serif; font-weight:800; font-size:clamp(32px,4vw,52px); letter-spacing:-0.03em; line-height:1.05;', sample: 'Hero headline', role: 'Hero / page titles' },
+              { font: 'Sora 700', style: 'font-family:Sora,sans-serif; font-weight:700; font-size:clamp(22px,3vw,32px); letter-spacing:-0.025em; line-height:1.1;', sample: 'Section heading', role: 'h2, h3 across pages' },
+              { font: 'Sora 600', style: 'font-family:Sora,sans-serif; font-weight:600; font-size:18px;', sample: 'Card title · Nav item', role: 'UI labels, card titles' },
+              { font: 'Instrument Sans 400', style: 'font-family:"Instrument Sans",sans-serif; font-weight:400; font-size:17px; line-height:1.65;', sample: 'Body copy — warmer and more precise than Lato.', role: 'Body copy, descriptions' },
+              { font: 'Instrument Sans 600', style: 'font-family:"Instrument Sans",sans-serif; font-weight:600; font-size:14px;', sample: 'Form label · Badge text · UI component', role: 'UI body, form labels' },
+              { font: 'Geist Mono 400', style: 'font-family:"Geist Mono",monospace; font-size:13px; font-feature-settings:"tnum"; letter-spacing:0;', sample: 'PT-00041 · 09:32 AM · 120/80 mmHg', role: 'IDs, vitals, timestamps, code' },
+            ].map(t => (
+              <div class="type-row">
+                <div class="type-meta">{t.font}<br/><span style="color:var(--ds-green); margin-top:3px; display:block;">{t.role}</span></div>
+                <div style={`${t.style} color:var(--ds-text);`}>{t.sample}</div>
+              </div>
+            ))}
+          </div>
+
+          <div class="ds-code" style="margin-top:24px;">
+            <div class="ds-code-bar">
+              <span class="ds-code-lang">HTML · Google Fonts</span>
+              <button class="ds-copy-btn" onclick="copyCode('font-snippet')">Copy</button>
+            </div>
+            <pre id="font-snippet">{`<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wdth,wght@0,75..100,400..700;1,75..100,400..700&family=Geist+Mono:wght@400;500;600&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">`}</pre>
+          </div>
+        </section>
+
+        <!-- ──────────────── SPACING ──────────────── -->
+        <section class="ds-section" id="spacing">
+          <div class="ds-label">03</div>
+          <h2 class="ds-title">Spacing & Layout</h2>
+          <p class="ds-desc">Base unit: 8px. Slightly tighter than competitors — clinicians are data-literate; information density reads as professionalism. Max content width: 1180px.</p>
+
+          <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:28px; overflow:hidden;">
+            {[
+              { token: '--sp-1', value: '4px',   usage: 'Icon gaps, tight padding' },
+              { token: '--sp-2', value: '8px',   usage: 'Internal component padding' },
+              { token: '--sp-3', value: '12px',  usage: 'Form field gaps' },
+              { token: '--sp-4', value: '16px',  usage: 'Card inner padding' },
+              { token: '--sp-5', value: '24px',  usage: 'Card padding, section inner' },
+              { token: '--sp-6', value: '32px',  usage: 'Between card groups' },
+              { token: '--sp-7', value: '48px',  usage: 'Section padding (mobile)' },
+              { token: '--sp-8', value: '64px',  usage: 'Between major sections' },
+              { token: '--sp-9', value: '96px',  usage: 'Full section padding (desktop)' },
+              { token: '--sp-10', value: '128px', usage: 'Hero sections' },
+            ].map(s => (
+              <div style="display:flex; align-items:center; gap:16px;">
+                <code style="font-family:'Geist Mono',monospace; font-size:11.5px; color:var(--ds-green); width:88px; flex-shrink:0;">{s.token}</code>
+                <div style={`height:16px; background:var(--ds-green-bg); border:1px solid var(--ds-green-bd); border-radius:4px; width:${s.value}; flex-shrink:0;`}></div>
+                <span style="font-size:12.5px; color:var(--ds-muted);">{s.value} — {s.usage}</span>
+              </div>
+            ))}
+          </div>
+
+          <h3 style="font-family:'Sora',sans-serif; font-size:15px; font-weight:700; color:var(--ds-text); margin:0 0 12px;">Border radius</h3>
+          <div style="display:flex; gap:14px; flex-wrap:wrap;">
+            {[
+              { r: '4px', name: '--r1', usage: 'Inline chips' },
+              { r: '6px', name: '--r2', usage: 'Small badges' },
+              { r: '10px', name: '--r3', usage: 'Inputs, buttons' },
+              { r: '14px', name: '--r4', usage: 'Cards' },
+              { r: '20px', name: '--r5', usage: 'Large cards' },
+              { r: '999px', name: '--rpill', usage: 'Pill buttons' },
+            ].map(r => (
+              <div style="text-align:center;">
+                <div style={`width:64px; height:40px; border-radius:${r.r}; background:var(--ds-green-bg); border:1.5px solid var(--ds-green-bd);`}></div>
+                <div style="font-size:10.5px; color:var(--ds-muted); margin-top:5px; font-family:'Geist Mono',monospace;">{r.name}</div>
+                <div style="font-size:10px; color:var(--ds-subtle);">{r.usage}</div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <!-- ──────────────── MOTION ──────────────── -->
+        <section class="ds-section" id="motion">
+          <div class="ds-label">04</div>
+          <h2 class="ds-title">Motion</h2>
+          <p class="ds-desc">Intentional, not theatrical. Every animation aids comprehension or signals state. Hover the chips to see micro-interactions.</p>
+
+          <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:28px;">
+            {[
+              { name: 'hv-fade-up',  spec: '160ms ease-out · opacity 0→1 + translateY 14px→0', usage: 'Page element entrance' },
+              { name: 'hv-pulse',    spec: '2s ease infinite · scale + opacity', usage: 'Recording indicator, live dots' },
+              { name: 'hv-float',    spec: '7s ease-in-out infinite · translateY 0→-12px', usage: 'Hero UI mockup' },
+              { name: 'hv-wave',     spec: '1.0–1.4s ease infinite · scaleY 0.25→1', usage: 'Live transcription bars' },
+            ].map(m => (
+              <div style="display:grid; grid-template-columns:140px 1fr; gap:16px; padding:12px 0; border-bottom:1px solid var(--ds-border);">
+                <code style="font-family:'Geist Mono',monospace; font-size:12px; color:var(--ds-green);">{m.name}</code>
+                <div>
+                  <div style="font-size:13px; color:var(--ds-body);">{m.spec}</div>
+                  <div style="font-size:11.5px; color:var(--ds-muted); margin-top:2px;">{m.usage}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap; padding:20px; background:var(--ds-surf); border:1px solid var(--ds-border); border-radius:14px;">
+            <span class="motion-chip" style="animation:hvFadeUp 0.7s ease both;">fade-up</span>
+            <div style="display:flex; align-items:center; gap:4px;">
+              {[0,1,2,3,4].map((i) => (
+                <div style={`width:3px; background:var(--ds-green-lt); border-radius:2px; height:${[14,20,26,18,22][i]}px; transform-origin:bottom; animation:hvWave ${[1.1,1.3,1.0,1.4,1.2][i]}s ease infinite;`}></div>
+              ))}
+              <span style="font-size:12px; color:var(--ds-muted); margin-left:8px; font-weight:700;">hv-wave</span>
+            </div>
+            <div style="width:10px; height:10px; border-radius:50%; background:var(--ds-green-lt); animation:hvPulse 2s ease infinite;"></div>
+            <span style="font-size:12px; color:var(--ds-muted); font-weight:700;">hv-pulse</span>
+          </div>
+        </section>
+
+        <!-- ──────────────── COMPONENTS ──────────────── -->
+        <section class="ds-section" id="components">
+          <div class="ds-label">05</div>
+          <h2 class="ds-title">Components</h2>
+          <p class="ds-desc">shadcn/ui + Radix primitives with the clinical teal palette in the app, and the brand green palette on the marketing site.</p>
+
+          <div class="comp-grid">
+
+            <!-- Buttons -->
+            <div class="comp-card">
+              <div class="comp-card-label">Buttons</div>
+              <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+                <button class="btn btn-primary">Primary</button>
+                <button class="btn btn-secondary">Secondary</button>
+                <button class="btn btn-outline">Outline</button>
+                <button class="btn btn-ghost">Ghost</button>
+                <button class="btn btn-destructive">Delete</button>
+                <button class="btn btn-primary btn-sm">Small</button>
+                <button class="btn btn-primary btn-lg">Large</button>
+              </div>
+            </div>
+
+            <!-- Badges -->
+            <div class="comp-card">
+              <div class="comp-card-label">Badges &amp; status</div>
+              <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                <span class="badge badge-ok">● Confirmed</span>
+                <span class="badge badge-warn">⚠ Pending</span>
+                <span class="badge badge-error">✕ Error</span>
+                <span class="badge badge-info">ℹ Info</span>
+                <span class="badge badge-gray">Archived</span>
+                <span class="badge badge-new">New</span>
+              </div>
+            </div>
+
+            <!-- Input -->
+            <div class="comp-card">
+              <div class="comp-card-label">Form inputs</div>
+              <div style="display:flex; flex-direction:column; gap:14px;">
+                <div>
+                  <label class="ds-label-txt">Patient name</label>
+                  <input class="ds-input" type="text" placeholder="Dr. Anika Mehta" />
+                  <span class="ds-hint">As it appears on their medical record</span>
+                </div>
+                <div>
+                  <label class="ds-label-txt">Date of birth</label>
+                  <input class="ds-input error" type="text" placeholder="MM/DD/YYYY" />
+                  <span class="ds-err-msg">⚠ Please enter a valid date</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Alerts -->
+            <div class="comp-card">
+              <div class="comp-card-label">Alerts</div>
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                <div class="ds-alert ok"><span class="ds-alert-icon">✓</span> SOAP note saved successfully</div>
+                <div class="ds-alert warn"><span class="ds-alert-icon">⚠</span> Abbreviation conflict detected</div>
+                <div class="ds-alert error"><span class="ds-alert-icon">✕</span> Session recording failed</div>
+                <div class="ds-alert info"><span class="ds-alert-icon">ℹ</span> Migration scheduled for 2:00 AM</div>
+              </div>
+            </div>
+
+            <!-- Progress -->
+            <div class="comp-card">
+              <div class="comp-card-label">Progress &amp; loading</div>
+              <div style="display:flex; flex-direction:column; gap:14px;">
+                <div>
+                  <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--ds-muted); margin-bottom:6px; font-weight:700;"><span>Migration progress</span><span>68%</span></div>
+                  <div class="ds-progress-track"><div class="ds-progress-fill" style="width:68%;"></div></div>
+                </div>
+                <div>
+                  <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--ds-muted); margin-bottom:6px; font-weight:700;"><span>Onboarding</span><span>3/5</span></div>
+                  <div class="ds-progress-track"><div class="ds-progress-fill" style="width:60%;"></div></div>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:8px;">
+                  <div class="skeleton" style="width:100%;"></div>
+                  <div class="skeleton" style="width:75%;"></div>
+                  <div class="skeleton" style="width:55%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Switch / Toggle -->
+            <div class="comp-card">
+              <div class="comp-card-label">Toggles &amp; switches</div>
+              <div style="display:flex; flex-direction:column; gap:12px;">
+                {[
+                  ['Live transcription', true],
+                  ['Abbreviation expansion', true],
+                  ['SOAP auto-draft', false],
+                  ['Email notifications', false],
+                ].map(([label, checked]) => (
+                  <div style="display:flex; align-items:center; justify-content:space-between;">
+                    <span style="font-size:13.5px; color:var(--ds-body); font-weight:600;">{label}</span>
+                    <label class="ds-switch">
+                      <input type="checkbox" checked={checked || undefined} />
+                      <span class="ds-switch-track"></span>
+                      <span class="ds-switch-thumb"></span>
+                    </label>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <!-- Avatar / Card -->
+            <div class="comp-card">
+              <div class="comp-card-label">Patient header</div>
+              <div style="display:flex; align-items:center; gap:14px; padding:14px; background:var(--ds-surf2); border-radius:12px; margin-bottom:14px;">
+                <div class="ds-avatar" style="width:48px; height:48px; font-size:18px;">A</div>
+                <div>
+                  <div style="font-family:'Sora',sans-serif; font-size:16px; font-weight:700; color:var(--ds-text);">Dr. Anika Mehta</div>
+                  <div style="font-size:12.5px; color:var(--ds-muted); margin-top:2px;">Cardiologist · Room 3</div>
+                </div>
+                <span class="badge badge-ok" style="margin-left:auto;">● Active</span>
+              </div>
+              <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <div class="ds-avatar" style="width:36px; height:36px; font-size:14px;">A</div>
+                <div class="ds-avatar" style="width:36px; height:36px; font-size:14px;">M</div>
+                <div class="ds-avatar" style="width:36px; height:36px; font-size:14px;">R</div>
+                <div class="ds-avatar" style="width:28px; height:28px; font-size:12px;">J</div>
+                <div class="ds-avatar" style="width:64px; height:64px; font-size:24px;">B</div>
+              </div>
+            </div>
+
+            <!-- Clinical data -->
+            <div class="comp-card">
+              <div class="comp-card-label">Clinical data display</div>
+              <div style="display:flex; flex-direction:column; gap:8px;">
+                {[
+                  ['Patient ID', 'PT-00041'],
+                  ['Session', 'SES-2026-0619-003'],
+                  ['BP', '128/84 mmHg'],
+                  ['Recorded', '09:32:17 AM'],
+                  ['HR', '76 bpm'],
+                ].map(([label, val]) => (
+                  <div style="display:flex; justify-content:space-between; align-items:center; padding:7px 0; border-bottom:1px solid var(--ds-border);">
+                    <span style="font-size:12px; font-weight:700; color:var(--ds-muted); text-transform:uppercase; letter-spacing:0.06em;">{label}</span>
+                    <code style="font-family:'Geist Mono',monospace; font-size:13px; color:var(--ds-text); font-feature-settings:'tnum';">{val}</code>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <!-- SOAP note -->
+            <div class="comp-card">
+              <div class="comp-card-label">SOAP note pattern</div>
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                {[
+                  ['S', 'Patient c/o SOB', 'shortness of breath'],
+                  ['O', 'BP 128/84 · HR 76 · SpO₂ 98%', null],
+                  ['A', 'Hypertension, likely exacerbated', null],
+                  ['P', 'Continue BID metoprolol', 'twice daily'],
+                ].map(([letter, text, abbr]) => (
+                  <div style="display:flex; gap:10px; align-items:flex-start;">
+                    <span style="font-family:'Sora',sans-serif; font-size:14px; font-weight:800; color:var(--ds-green); flex-shrink:0; width:16px;">{letter}</span>
+                    <span style="font-size:13.5px; color:var(--ds-body); line-height:1.55;">
+                      {text}
+                      {abbr && <span style="display:inline-flex; background:var(--ds-green-bg); color:var(--ds-green); font-size:10.5px; font-weight:700; border-radius:5px; padding:1px 7px; margin-left:6px;">{abbr}</span>}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ──────────────── CSS TOKENS ──────────────── -->
+        <section class="ds-section" id="tokens">
+          <div class="ds-label">06</div>
+          <h2 class="ds-title">CSS Custom Properties</h2>
+          <p class="ds-desc">All tokens live in <code style="font-family:'Geist Mono',monospace; background:var(--ds-surf2); padding:2px 6px; border-radius:5px; font-size:0.9em;">global.css</code> inside the <code style="font-family:'Geist Mono',monospace; background:var(--ds-surf2); padding:2px 6px; border-radius:5px; font-size:0.9em;">@theme</code> block (Tailwind v4).</p>
+
+          <div class="ds-code">
+            <div class="ds-code-bar">
+              <span class="ds-code-lang">CSS · global.css @theme block</span>
+              <button class="ds-copy-btn" onclick="copyCode('css-tokens')">Copy</button>
+            </div>
+            <pre id="css-tokens">{`@theme {
+  /* Brand greens */
+  --color-hv-green: #2E6B1A;
+  --color-hv-green-mid: #4A9B22;
+  --color-hv-green-light: #6CB52D;
+  --color-hv-green-bg: #E8F0E2;
+  --color-hv-green-border: #C4D9B0;
+  --color-hv-green-tag: #3E7A1E;
+
+  /* Neutrals */
+  --color-hv-dark: #141A0E;
+  --color-hv-forest: #1F3A0E;
+  --color-hv-body: #5A6352;
+  --color-hv-muted: #7A8476;
+  --color-hv-subtle: #9AA092;
+
+  /* Surfaces */
+  --color-hv-bg: #F5F4EF;
+  --color-hv-surface: #FFFFFF;
+  --color-hv-border: #D4D9CE;
+  --color-hv-divider: #E0E4DA;
+  --color-hv-row: #EEF1EB;
+
+  /* Fonts */
+  --font-sora: "Sora", sans-serif;
+  --font-sans: "Instrument Sans", "Helvetica Neue", sans-serif;
+  --font-mono: "Geist Mono", "Menlo", monospace;
+}`}</pre>
+          </div>
+        </section>
+
+        <!-- ──────────────── TAILWIND CONFIG ──────────────── -->
+        <section class="ds-section" id="tailwind">
+          <div class="ds-label">07</div>
+          <h2 class="ds-title">Tailwind Config</h2>
+          <p class="ds-desc">Use the right config for your project. The marketing site (this repo) uses <strong style="color:var(--ds-text)">Tailwind v4</strong> with <code style="font-family:'Geist Mono',monospace; background:var(--ds-surf2); padding:2px 6px; border-radius:5px; font-size:0.9em;">@theme</code>. The clinical app uses <strong style="color:var(--ds-text)">Tailwind v3</strong> with <code style="font-family:'Geist Mono',monospace; background:var(--ds-surf2); padding:2px 6px; border-radius:5px; font-size:0.9em;">tailwind.config.js</code>.</p>
+
+          <h3 style="font-family:'Sora',sans-serif; font-size:15px; font-weight:700; color:var(--ds-text); margin:24px 0 10px;">Tailwind v4 (marketing site — this repo)</h3>
+          <div class="ds-code" style="margin-bottom:24px;">
+            <div class="ds-code-bar">
+              <span class="ds-code-lang">CSS · @theme in global.css</span>
+              <button class="ds-copy-btn" onclick="copyCode('tw-v4')">Copy</button>
+            </div>
+            <pre id="tw-v4">{`/* Already in src/styles/global.css */
+@import "tailwindcss";
+@theme {
+  --color-hv-green: #2E6B1A;
+  --color-hv-green-light: #6CB52D;
+  --font-sora: "Sora", sans-serif;
+  --font-sans: "Instrument Sans", "Helvetica Neue", sans-serif;
+  --font-mono: "Geist Mono", "Menlo", monospace;
+}
+/* Use: bg-hv-green text-hv-green font-sora font-mono */`}</pre>
+          </div>
+
+          <h3 style="font-family:'Sora',sans-serif; font-size:15px; font-weight:700; color:var(--ds-text); margin:0 0 10px;">Tailwind v3 (clinical app)</h3>
+          <div class="ds-code" style="margin-bottom:24px;">
+            <div class="ds-code-bar">
+              <span class="ds-code-lang">JS · tailwind.config.js</span>
+              <button class="ds-copy-btn" onclick="copyCode('tw-v3')">Copy</button>
+            </div>
+            <pre id="tw-v3">{`// tailwind.config.js
+module.exports = {
+  theme: {
+    extend: {
+      colors: {
+        primary:  'hsl(173 58% 28%)',       // clinical teal
+        'primary-foreground': '#FFFFFF',
+        secondary: 'hsl(195 65% 90%)',
+        muted:    'hsl(195 35% 92%)',
+        accent:   'hsl(280 70% 93%)',
+        background: 'hsl(195 32% 98%)',
+        border:   'hsl(195 18% 86%)',
+        ring:     'hsl(173 58% 28%)',
+        /* Brand greens (for cross-component use) */
+        'hv-green': '#2E6B1A',
+        'hv-green-light': '#6CB52D',
+      },
+      fontFamily: {
+        sora:  ['Sora', 'sans-serif'],
+        sans:  ['Instrument Sans', 'Helvetica Neue', 'sans-serif'],
+        mono:  ['Geist Mono', 'Menlo', 'monospace'],
+      },
+      borderRadius: { DEFAULT: '10px', lg: '14px', xl: '20px', pill: '999px' },
+    },
+  },
+}`}</pre>
+          </div>
+
+          <h3 style="font-family:'Sora',sans-serif; font-size:15px; font-weight:700; color:var(--ds-text); margin:0 0 10px;">Dark mode (clinical app)</h3>
+          <div class="ds-code">
+            <div class="ds-code-bar">
+              <span class="ds-code-lang">CSS · dark mode overrides</span>
+              <button class="ds-copy-btn" onclick="copyCode('tw-dark')">Copy</button>
+            </div>
+            <pre id="tw-dark">{`.dark {
+  --background: hsl(215 28% 9%);
+  --card:        hsl(215 26% 11%);
+  --foreground:  hsl(210 25% 96%);
+  --primary:     hsl(173 62% 58%);
+  --primary-foreground: hsl(215 35% 8%);
+  --muted:       hsl(215 20% 18%);
+  --muted-foreground: hsl(215 14% 72%);
+  --border:      rgba(255,255,255,0.08);
+  /* Never use pure black — soft dark blue-gray reduces eye strain */
+}`}</pre>
+          </div>
+        </section>
+
+      </div><!-- /main -->
+    </div><!-- /layout -->
+  </div><!-- /inner -->
+</div><!-- /wrap -->
+
+<script is:inline>
+  (function () {
+    // Theme is driven globally by the single nav toggle, which sets
+    // data-ds-theme on <html>; the [data-ds-theme="dark"] vars cascade here.
+    // TOC active tracking
+    const tocLinks = document.querySelectorAll('[data-toc-id]');
+    const sections = document.querySelectorAll('.ds-section[id]');
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          tocLinks.forEach(l => l.classList.remove('active'));
+          const active = document.querySelector(`[data-toc-id="${e.target.id}"]`);
+          if (active) active.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-20% 0px -70% 0px', threshold: 0 });
+    sections.forEach(s => io.observe(s));
+  })();
+
+  function copyCode(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    navigator.clipboard.writeText(el.textContent || '').then(() => {
+      const btn = event.target;
+      btn.textContent = 'Copied!';
+      setTimeout(() => { btn.textContent = 'Copy'; }, 1800);
+    });
+  }
+</script>
+
+</BaseLayout>

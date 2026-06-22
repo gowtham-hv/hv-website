@@ -1,0 +1,66 @@
+[
+  {
+    "id": "fullstack-ai",
+    "title": "Software Engineer, Full-Stack (with AI)",
+    "team": "Engineering",
+    "location": "Remote",
+    "type": "Full-time",
+    "summary": "Own features end-to-end across our React frontend, Node/TypeScript API, and the AI services that power ambient documentation — from the patient queue to the signed SOAP note.",
+    "stack": [
+      "React",
+      "Vite",
+      "TypeScript",
+      "TailwindCSS",
+      "Node.js",
+      "Express",
+      "MySQL",
+      "TypeORM"
+    ],
+    "responsibilities": [
+      "Build clinical workflows across the React/Vite frontend and the Express + TypeScript API.",
+      "Integrate AI services (transcription, abbreviation expansion, SOAP autofill) into the live session experience.",
+      "Design conflict-safe realtime autofill — where AI suggestions never silently overwrite a clinician's edit.",
+      "Write raw-SQL data access with TypeORM against MySQL, keeping queries HIPAA-safe and audit-logged.",
+      "Ship role-based features for doctor, nurse, receptionist, and admin workspaces."
+    ],
+    "requirements": [
+      "4+ years building production web apps with React and a typed backend (TypeScript/Node).",
+      "Comfortable across the stack — UI state, API design, SQL, and auth.",
+      "Experience integrating LLM or other AI APIs into real product flows (bonus: OpenAI / GPT-4o).",
+      "Care about correctness and safety in regulated/healthcare-adjacent software.",
+      "Bonus: WebSocket realtime, healthcare/HIPAA experience, shadcn/ui + Radix."
+    ]
+  },
+  {
+    "id": "ai-engineer",
+    "title": "AI Engineer",
+    "team": "Engineering",
+    "location": "Remote",
+    "type": "Full-time",
+    "summary": "Own the clinical intelligence layer: the transcription pipeline, the abbreviation lexicon, schema-constrained LLM extraction, the OCR document pipeline, and structured SOAP generation.",
+    "stack": [
+      "Python",
+      "FastAPI",
+      "Pydantic v2",
+      "OpenAI GPT-4o",
+      "WhisperX",
+      "AWS Textract",
+      "MongoDB",
+      "Motor"
+    ],
+    "responsibilities": [
+      "Develop the FastAPI services that turn audio and documents into structured clinical data.",
+      "Maintain and extend the ISMP-safe clinical abbreviation lexicon and the annotation step that runs before every model call.",
+      "Build schema-constrained extraction with Pydantic v2 (the FORM_SCHEMA_MAP) so LLM output is always well-formed.",
+      "Improve the 4-pass OCR pipeline (pdfplumber → Textract → Textract+preprocessing → GPT-4o Vision) for lab documents.",
+      "Generate structured SOAP notes from transcript + vitals + form context, with clinician review in the loop."
+    ],
+    "requirements": [
+      "3+ years in Python with production ML/LLM or NLP systems.",
+      "Hands-on with OpenAI / GPT-4o (or similar) — prompt design, structured output, evaluation.",
+      "Experience with FastAPI, Pydantic, and async Python (Motor/MongoDB a plus).",
+      "Familiarity with speech-to-text (WhisperX) and/or OCR (AWS Textract) pipelines.",
+      "A bias toward safety: you treat clinician trust and PHI handling as first-class constraints."
+    ]
+  }
+]

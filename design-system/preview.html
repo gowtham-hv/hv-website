@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HV Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wdth,wght@0,75..100,400..700;1,75..100,400..700&family=Geist+Mono:wght@400;500;600&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;scroll-behavior:smooth}
+body{background:#F5F4EF;color:#5A6352;font-family:"Instrument Sans","Helvetica Neue",sans-serif;line-height:1.6}
+::selection{background:#B8D9A0;color:#141A0E}
+
+/* ── TOKENS ─────────────────────────────────────────────── */
+:root{
+  /* Website brand */
+  --g:#2E6B1A; --g-mid:#4A9B22; --g-lt:#6CB52D;
+  --g-bg:#E8F0E2; --g-bd:#C4D9B0;
+  --dark:#141A0E; --forest:#1F3A0E;
+  --body:#5A6352; --muted:#7A8476; --subtle:#9AA092;
+  --bg:#F5F4EF; --surf:#fff; --bd:#D4D9CE; --row:#EEF1EB;
+  /* App teal (HV-CODE-frontend) */
+  --t:hsl(173,58%,28%); --t-fg:#fff; --t-lt:hsl(195,65%,90%); --t-bd:hsl(195,18%,86%);
+  --t-muted:hsl(215,18%,38%); --t-bg:hsl(195,32%,98%); --t-surf:#fff;
+  --destr:hsl(0,72%,46%);
+  /* Semantic */
+  --warn:#A86B00; --err:#8B2020; --info:#2C6E9E; --ok:#2E6B1A;
+  /* Spacing */
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--s9:96px;
+  /* Radius */
+  --r1:4px;--r2:6px;--r3:10px;--r4:14px;--r5:20px;--rpill:999px;
+  /* Motion */
+  --ease:cubic-bezier(.4,0,.2,1); --fast:150ms; --med:250ms;
+}
+body.dark{
+  --bg:#0E1509; --surf:#171F10; --bd:rgba(255,255,255,.09); --dark:#F0F4EC;
+  --body:#9EBA8A; --muted:#6E8A62; --subtle:#4D6644; --row:rgba(255,255,255,.03);
+  --g-bg:rgba(108,181,45,.12); --g-bd:rgba(108,181,45,.25);
+  --t-bg:hsl(215,28%,9%); --t-surf:hsl(215,26%,11%); --t-bd:rgba(255,255,255,.08);
+}
+
+/* ── LAYOUT ─────────────────────────────────────────────── */
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+@media(max-width:768px){.wrap{padding:0 16px}}
+.sec{padding:var(--s9) 0}
+.sec-alt{background:var(--surf)}
+.sec-dark{background:var(--forest);color:#F0F4EC}
+.sec-app{background:var(--t-bg)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:900px){.grid3{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.grid2,.grid3,.grid4{grid-template-columns:1fr}}
+
+/* ── TYPOGRAPHY ─────────────────────────────────────────── */
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--g);background:var(--g-bg);border:1px solid var(--g-bd);padding:5px 14px;border-radius:var(--rpill);margin-bottom:var(--s4)}
+.h1{font-family:"Sora",sans-serif;font-size:clamp(38px,5vw,60px);font-weight:800;letter-spacing:-.028em;line-height:1.05;color:var(--dark)}
+.h2{font-family:"Sora",sans-serif;font-size:clamp(24px,3vw,36px);font-weight:700;letter-spacing:-.025em;line-height:1.1;color:var(--dark)}
+.h3{font-family:"Sora",sans-serif;font-size:20px;font-weight:700;color:var(--dark)}
+.lead{font-size:17px;line-height:1.65;color:var(--body);max-width:580px}
+.caption{font-family:"Geist Mono",monospace;font-size:11px;color:var(--muted)}
+.section-label{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:var(--s3)}
+.section-sub{font-size:15px;color:var(--body);margin-top:var(--s2);margin-bottom:var(--s6);max-width:580px}
+
+/* ── NAV ─────────────────────────────────────────────────── */
+nav{position:sticky;top:0;z-index:100;background:rgba(245,244,239,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--bd)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:13px 32px;max-width:1180px;margin:0 auto;gap:16px}
+.nav-logo{font-family:"Sora",sans-serif;font-size:16px;font-weight:700;color:var(--dark);text-decoration:none;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.nav-logo-dot{width:8px;height:8px;border-radius:50%;background:var(--g-lt)}
+.nav-links{display:flex;align-items:center;gap:24px;flex:1;justify-content:center}
+.nav-links a{font-size:13.5px;font-weight:500;color:var(--muted);text-decoration:none;transition:color var(--fast)}
+.nav-links a:hover{color:var(--dark)}
+.nav-lock{font-size:10px;opacity:.5}
+.nav-right{display:flex;gap:8px;align-items:center;white-space:nowrap}
+@media(max-width:768px){.nav-links{display:none}.nav-inner{padding:12px 16px}}
+
+/* ── BUTTONS ────────────────────────────────────────────── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:"Instrument Sans",sans-serif;font-weight:600;border-radius:var(--r3);border:none;cursor:pointer;transition:all var(--fast) var(--ease);white-space:nowrap;text-decoration:none}
+.btn:active{transform:scale(.98)}
+.btn-default{background:var(--t);color:var(--t-fg);font-size:14px;padding:9px 18px}
+.btn-default:hover{background:hsl(173,58%,22%);box-shadow:0 6px 20px -6px hsla(173,58%,28%,.5)}
+.btn-secondary{background:var(--t-lt);color:hsl(173,58%,22%);font-size:14px;padding:9px 18px}
+.btn-secondary:hover{background:hsl(195,65%,84%)}
+.btn-outline{background:transparent;color:var(--dark);font-size:14px;padding:9px 18px;border:1.5px solid var(--bd)}
+.btn-outline:hover{border-color:var(--t);background:var(--t-lt)}
+.btn-ghost{background:transparent;color:var(--dark);font-size:14px;padding:9px 18px}
+.btn-ghost:hover{background:var(--row)}
+.btn-destr{background:var(--destr);color:#fff;font-size:14px;padding:9px 18px}
+.btn-destr:hover{background:hsl(0,72%,38%)}
+.btn-link{background:transparent;color:var(--t);font-size:14px;padding:0;text-decoration:underline;text-underline-offset:3px}
+/* sizes */
+.btn-sm{font-size:12.5px;padding:6px 12px;border-radius:var(--r2)}
+.btn-lg{font-size:15px;padding:13px 26px;border-radius:var(--r4)}
+.btn-icon{width:36px;height:36px;padding:0;border-radius:var(--r3)}
+.btn-icon-lg{width:42px;height:42px;padding:0;border-radius:var(--r3)}
+/* brand green for website CTAs */
+.btn-brand{background:var(--g);color:#fff;font-size:14px;padding:9px 18px;border-radius:var(--rpill)}
+.btn-brand:hover{background:#245215;box-shadow:0 8px 24px -8px rgba(46,107,26,.6);transform:translateY(-1px)}
+.btn-brand-outline{background:transparent;color:var(--dark);font-size:14px;padding:9px 18px;border-radius:var(--rpill);border:1.5px solid var(--bd)}
+.btn-brand-outline:hover{border-color:var(--g-lt);background:var(--g-bg)}
+.btn-loading{opacity:.7;cursor:wait;pointer-events:none}
+
+/* ── BADGES ─────────────────────────────────────────────── */
+.badge{display:inline-flex;align-items:center;border-radius:var(--rpill);padding:3px 9px;font-size:11px;font-weight:700;letter-spacing:.03em;border:1px solid transparent}
+.badge-default{background:var(--t);color:#fff;border-color:transparent}
+.badge-secondary{background:var(--t-lt);color:hsl(173,58%,22%)}
+.badge-outline{background:transparent;color:var(--dark);border-color:var(--bd)}
+.badge-destr{background:hsl(0,90%,94%);color:var(--err);border-color:hsl(0,72%,85%)}
+.badge-ok{background:var(--g-bg);color:var(--g);border-color:var(--g-bd)}
+.badge-warn{background:#FEF3E2;color:var(--warn);border-color:#F5D9A0}
+.badge-info{background:#EEF5FC;color:var(--info);border-color:#B8D3EC}
+.badge-gray{background:var(--row);color:var(--muted);border-color:var(--bd)}
+
+/* ── CARD ───────────────────────────────────────────────── */
+.card{background:var(--surf);border:1px solid var(--bd);border-radius:var(--r4);overflow:hidden}
+.card-header{padding:20px 24px 0}
+.card-title{font-family:"Sora",sans-serif;font-size:16px;font-weight:700;color:var(--dark);margin-bottom:4px}
+.card-desc{font-size:13.5px;color:var(--muted)}
+.card-content{padding:20px 24px}
+.card-footer{padding:16px 24px;border-top:1px solid var(--bd);background:var(--row);display:flex;align-items:center;justify-content:flex-end;gap:8px}
+
+/* ── FORM ───────────────────────────────────────────────── */
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:var(--s4)}
+.label{font-size:13px;font-weight:600;color:var(--dark)}
+.input{font-family:"Instrument Sans",sans-serif;font-size:14px;color:var(--dark);background:var(--t-surf);border:1.5px solid var(--t-bd);border-radius:var(--r3);padding:9px 12px;outline:none;width:100%;transition:border-color var(--fast),box-shadow var(--fast)}
+.input:focus{border-color:var(--t);box-shadow:0 0 0 3px hsla(173,58%,28%,.12)}
+.input::placeholder{color:var(--subtle)}
+.input.err{border-color:var(--destr)}
+.input.err:focus{box-shadow:0 0 0 3px rgba(139,32,32,.12)}
+.hint{font-size:12px;color:var(--muted)}
+.hint.err{color:var(--err)}
+textarea.input{resize:vertical;min-height:80px}
+/* select */
+.select-wrap{position:relative}
+.select-wrap::after{content:"▾";position:absolute;right:12px;top:50%;transform:translateY(-50%);pointer-events:none;font-size:11px;color:var(--muted)}
+select.input{appearance:none;padding-right:32px;cursor:pointer}
+/* checkbox / radio */
+.check-row{display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;color:var(--dark)}
+.check-box{width:16px;height:16px;border:2px solid var(--t-bd);border-radius:var(--r1);background:var(--t-surf);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all var(--fast)}
+.check-box.checked{background:var(--t);border-color:var(--t)}
+.check-box.checked::after{content:"✓";color:#fff;font-size:10px;font-weight:800}
+.radio-box{width:16px;height:16px;border:2px solid var(--t-bd);border-radius:50%;background:var(--t-surf);flex-shrink:0;transition:all var(--fast);display:flex;align-items:center;justify-content:center}
+.radio-box.checked{border-color:var(--t)}
+.radio-box.checked::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--t)}
+/* switch */
+.switch-wrap{display:flex;align-items:center;gap:10px;cursor:pointer}
+.switch{width:40px;height:22px;border-radius:11px;background:var(--t-bd);position:relative;transition:background var(--fast);flex-shrink:0}
+.switch.on{background:var(--t)}
+.switch-thumb{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.2);transition:transform var(--fast) var(--ease)}
+.switch.on .switch-thumb{transform:translateX(18px)}
+/* slider */
+.slider-wrap{padding:8px 0}
+input[type=range]{width:100%;accent-color:var(--t)}
+/* OTP */
+.otp-wrap{display:flex;gap:8px}
+.otp-input{width:44px;height:48px;text-align:center;font-family:"Sora",sans-serif;font-size:20px;font-weight:700;border:1.5px solid var(--t-bd);border-radius:var(--r3);background:var(--t-surf);color:var(--dark);outline:none}
+.otp-input:focus{border-color:var(--t);box-shadow:0 0 0 3px hsla(173,58%,28%,.12)}
+
+/* ── ALERT ──────────────────────────────────────────────── */
+.alert{border-radius:var(--r3);border:1px solid;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+.alert-default{background:var(--t-surf);border-color:var(--t-bd);color:var(--dark)}
+.alert-destr{background:hsl(0,90%,97%);border-color:hsl(0,72%,85%);color:var(--err)}
+.alert-warn{background:#FFFBF0;border-color:#F5D9A0;color:#7A4C00}
+.alert-ok{background:#F2FAF0;border-color:var(--g-bd);color:var(--g)}
+.alert-info{background:#EEF5FC;border-color:#B8D3EC;color:var(--info)}
+.alert-icon{font-size:16px;flex-shrink:0;margin-top:1px}
+.alert-title{font-weight:700;font-size:13.5px;margin-bottom:2px}
+.alert-body{font-size:13px;opacity:.85}
+
+/* ── PROGRESS / SKELETON ────────────────────────────────── */
+.progress-wrap{background:var(--row);border-radius:var(--rpill);height:8px;overflow:hidden}
+.progress-bar{height:100%;border-radius:var(--rpill);background:var(--t);transition:width .5s var(--ease)}
+.skeleton{background:linear-gradient(90deg,var(--row) 25%,var(--bd) 50%,var(--row) 75%);background-size:200% 100%;animation:shimmer 1.4s ease infinite;border-radius:var(--r2)}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+/* ── TABLE ──────────────────────────────────────────────── */
+.tbl-wrap{overflow-x:auto;border-radius:var(--r4);border:1px solid var(--bd)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);padding:10px 14px;text-align:left;border-bottom:2px solid var(--bd);white-space:nowrap;background:var(--row)}
+td{padding:10px 14px;border-bottom:1px solid var(--row);color:var(--dark)}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--g-bg)}
+.td-mono{font-family:"Geist Mono",monospace;font-size:12px;color:var(--body)}
+.td-ok{color:var(--ok);font-weight:700}
+.td-warn{color:var(--warn);font-weight:700}
+.td-err{color:var(--err);font-weight:700}
+
+/* ── PAGINATION ──────────────────────────────────────────── */
+.pagination{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.page-btn{min-width:32px;height:32px;padding:0 6px;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--r2);border:1px solid var(--bd);background:var(--surf);font-size:13px;font-weight:500;color:var(--dark);cursor:pointer;transition:all var(--fast)}
+.page-btn:hover{border-color:var(--t);color:var(--t)}
+.page-btn.active{background:var(--t);color:#fff;border-color:var(--t)}
+.page-btn.disabled{opacity:.4;cursor:not-allowed}
+
+/* ── TABS ────────────────────────────────────────────────── */
+.tabs-list{display:flex;border-bottom:2px solid var(--bd);gap:0;overflow-x:auto;scrollbar-width:none}
+.tabs-list::-webkit-scrollbar{display:none}
+.tab{padding:10px 18px;font-size:13.5px;font-weight:600;color:var(--muted);border:none;background:none;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all var(--fast);white-space:nowrap}
+.tab:hover{color:var(--dark)}
+.tab.active{color:var(--t);border-bottom-color:var(--t)}
+.tab-panel{padding:var(--s5) 0;display:none}
+.tab-panel.active{display:block}
+
+/* ── ACCORDION ───────────────────────────────────────────── */
+.accordion-item{border-bottom:1px solid var(--bd)}
+.accordion-trigger{width:100%;display:flex;align-items:center;justify-content:space-between;padding:14px 0;background:none;border:none;cursor:pointer;font-size:14px;font-weight:600;color:var(--dark);text-align:left;transition:color var(--fast)}
+.accordion-trigger:hover{color:var(--t)}
+.accordion-trigger .chevron{font-size:12px;transition:transform var(--fast) var(--ease);color:var(--muted)}
+.accordion-trigger.open .chevron{transform:rotate(180deg)}
+.accordion-content{max-height:0;overflow:hidden;transition:max-height var(--med) var(--ease)}
+.accordion-content.open{max-height:200px}
+.accordion-body{padding-bottom:14px;font-size:14px;color:var(--body);line-height:1.65}
+
+/* ── BREADCRUMB ──────────────────────────────────────────── */
+.breadcrumb{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px}
+.breadcrumb a{color:var(--muted);text-decoration:none;transition:color var(--fast)}
+.breadcrumb a:hover{color:var(--t)}
+.breadcrumb-sep{color:var(--subtle);font-size:11px}
+.breadcrumb-current{color:var(--dark);font-weight:600}
+
+/* ── AVATAR ──────────────────────────────────────────────── */
+.avatar{border-radius:50%;overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:"Sora",sans-serif;font-weight:700;background:var(--t-lt);color:hsl(173,58%,22%)}
+.avatar-sm{width:28px;height:28px;font-size:11px}
+.avatar-md{width:36px;height:36px;font-size:13px}
+.avatar-lg{width:48px;height:48px;font-size:17px}
+.avatar-xl{width:64px;height:64px;font-size:22px}
+
+/* ── DIALOG ──────────────────────────────────────────────── */
+.dialog-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:500;padding:16px;opacity:0;pointer-events:none;transition:opacity var(--fast)}
+.dialog-backdrop.open{opacity:1;pointer-events:all}
+.dialog{background:var(--surf);border-radius:var(--r5);max-width:480px;width:100%;padding:28px;position:relative;transform:scale(.96) translateY(8px);transition:transform var(--fast) var(--ease),opacity var(--fast);opacity:0}
+.dialog-backdrop.open .dialog{transform:scale(1) translateY(0);opacity:1}
+.dialog-title{font-family:"Sora",sans-serif;font-size:18px;font-weight:700;color:var(--dark);margin-bottom:8px}
+.dialog-desc{font-size:14px;color:var(--body);margin-bottom:var(--s5);line-height:1.6}
+.dialog-footer{display:flex;justify-content:flex-end;gap:8px;margin-top:var(--s5)}
+.dialog-close{position:absolute;top:16px;right:16px;background:none;border:none;cursor:pointer;font-size:18px;color:var(--muted);transition:color var(--fast);width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:var(--r2)}
+.dialog-close:hover{color:var(--dark);background:var(--row)}
+
+/* ── SHEET ───────────────────────────────────────────────── */
+.sheet-demo{position:relative;height:200px;border-radius:var(--r4);overflow:hidden;border:1px solid var(--bd);background:var(--row);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.sheet-panel{position:absolute;top:0;right:-100%;width:60%;height:100%;background:var(--surf);border-left:1px solid var(--bd);padding:20px;transition:right var(--med) var(--ease);box-shadow:-8px 0 32px rgba(0,0,0,.08)}
+.sheet-demo.open .sheet-panel{right:0}
+
+/* ── TOOLTIP ─────────────────────────────────────────────── */
+.tooltip-wrap{position:relative;display:inline-flex}
+.tooltip-tip{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:var(--dark);color:#F0F4EC;font-size:12px;white-space:nowrap;padding:5px 10px;border-radius:var(--r2);pointer-events:none;opacity:0;transition:opacity var(--fast)}
+.tooltip-wrap:hover .tooltip-tip{opacity:1}
+.tooltip-tip::after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);border:5px solid transparent;border-top-color:var(--dark)}
+
+/* ── PATIENT HEADER (clinical) ───────────────────────────── */
+.patient-header{background:var(--surf);border:1px solid var(--bd);border-radius:var(--r4);padding:16px 20px}
+.patient-header-inner{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.patient-badge{display:flex;flex-direction:column}
+.patient-name{font-family:"Sora",sans-serif;font-size:15px;font-weight:700;color:var(--dark)}
+.patient-meta{font-size:12.5px;color:var(--muted)}
+.patient-id{font-family:"Geist Mono",monospace;font-size:11.5px;color:var(--subtle);margin-top:2px}
+.patient-pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+
+/* ── SIDEBAR LAYOUT ──────────────────────────────────────── */
+.sidebar-demo{display:flex;height:320px;border:1px solid var(--bd);border-radius:var(--r4);overflow:hidden}
+.sidebar{width:200px;flex-shrink:0;background:hsl(195,28%,96%);border-right:1px solid var(--t-bd);display:flex;flex-direction:column;padding:16px 0}
+.sidebar-logo{padding:0 16px 16px;font-family:"Sora",sans-serif;font-size:14px;font-weight:700;color:var(--dark);border-bottom:1px solid var(--t-bd);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.sidebar-section{padding:8px 16px 4px;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sidebar-item{display:flex;align-items:center;gap:8px;padding:8px 16px;font-size:13px;font-weight:500;color:var(--t-muted);cursor:pointer;transition:all var(--fast);border-left:3px solid transparent}
+.sidebar-item:hover{background:var(--t-lt);color:hsl(173,58%,22%)}
+.sidebar-item.active{background:var(--t-lt);color:hsl(173,58%,22%);border-left-color:var(--t);font-weight:700}
+.sidebar-icon{font-size:15px}
+.sidebar-content{flex:1;padding:20px;overflow:auto;background:var(--t-bg)}
+.sidebar-header-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.sidebar-page-title{font-family:"Sora",sans-serif;font-size:17px;font-weight:700;color:var(--dark)}
+
+/* ── DARK SECTION ────────────────────────────────────────── */
+.dark-h{font-family:"Sora",sans-serif;font-size:clamp(22px,3vw,32px);font-weight:700;color:#F0F4EC;letter-spacing:-.025em}
+.dark-p{color:#9EBA8A;font-size:15px;line-height:1.65}
+.stat-num{font-family:"Sora",sans-serif;font-size:clamp(32px,4vw,48px);font-weight:800;color:var(--g-lt);letter-spacing:-.03em}
+.stat-lbl{font-size:13px;color:#8AA87A;margin-top:3px}
+
+/* ── CALENDAR MINI ───────────────────────────────────────── */
+.cal{background:var(--surf);border:1px solid var(--bd);border-radius:var(--r4);padding:16px;display:inline-block;min-width:240px}
+.cal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.cal-month{font-family:"Sora",sans-serif;font-size:14px;font-weight:700;color:var(--dark)}
+.cal-nav{background:none;border:none;cursor:pointer;color:var(--muted);font-size:16px;width:24px;height:24px;border-radius:var(--r1);transition:color var(--fast)}
+.cal-nav:hover{color:var(--dark)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.cal-day-name{font-size:10.5px;font-weight:700;color:var(--muted);text-align:center;padding:4px 0}
+.cal-day{font-size:12.5px;text-align:center;padding:5px 2px;border-radius:var(--r1);cursor:pointer;transition:all var(--fast);color:var(--dark)}
+.cal-day:hover{background:var(--t-lt)}
+.cal-day.today{background:var(--t);color:#fff;font-weight:700}
+.cal-day.selected{background:var(--t-lt);color:hsl(173,58%,22%);font-weight:700}
+.cal-day.other{color:var(--subtle)}
+
+/* ── COMMAND ─────────────────────────────────────────────── */
+.command-box{background:var(--surf);border:1px solid var(--bd);border-radius:var(--r4);overflow:hidden;max-width:380px}
+.command-input{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--bd)}
+.command-search{font-size:13px;color:var(--muted)}
+.command-field{flex:1;border:none;background:none;font-size:14px;color:var(--dark);outline:none;font-family:"Instrument Sans",sans-serif}
+.command-field::placeholder{color:var(--subtle)}
+.command-group-label{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:8px 16px 4px}
+.command-item{display:flex;align-items:center;gap:10px;padding:8px 16px;font-size:13.5px;color:var(--dark);cursor:pointer;transition:background var(--fast)}
+.command-item:hover,.command-item.sel{background:var(--t-lt)}
+.command-item-icon{font-size:15px;color:var(--muted)}
+.command-shortcut{margin-left:auto;font-family:"Geist Mono",monospace;font-size:11px;color:var(--muted)}
+
+/* ── DROPDOWN ────────────────────────────────────────────── */
+.dropdown-demo{position:relative;display:inline-block}
+.dropdown-menu{position:absolute;top:calc(100% + 6px);left:0;min-width:180px;background:var(--surf);border:1px solid var(--bd);border-radius:var(--r4);padding:4px 0;box-shadow:0 8px 32px -8px rgba(0,0,0,.15);z-index:50;display:none}
+.dropdown-demo.open .dropdown-menu{display:block}
+.dropdown-item{padding:8px 14px;font-size:13.5px;color:var(--dark);cursor:pointer;transition:background var(--fast);display:flex;align-items:center;gap:8px}
+.dropdown-item:hover{background:var(--t-lt)}
+.dropdown-sep{height:1px;background:var(--bd);margin:4px 0}
+.dropdown-item.destr{color:var(--err)}
+
+/* ── EDITABLE SECTION ────────────────────────────────────── */
+.editable-sec{background:var(--surf);border:1px solid var(--bd);border-radius:var(--r4);padding:16px 20px}
+.editable-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.editable-title{font-size:14px;font-weight:700;color:var(--dark)}
+.editable-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:480px){.editable-fields{grid-template-columns:1fr}}
+
+/* ── SPACING SCALE ───────────────────────────────────────── */
+.sp-row{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.sp-bar{background:var(--g);border-radius:3px;height:18px;flex-shrink:0}
+.sp-label{font-family:"Geist Mono",monospace;font-size:12px;color:var(--body);white-space:nowrap}
+
+/* ── MOTION ──────────────────────────────────────────────── */
+@keyframes hv-fade-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes hv-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+@keyframes hv-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes hv-wave{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+.anim-fade-up{animation:hv-fade-up .5s var(--ease) both}
+.anim-pulse{animation:hv-pulse 2s ease infinite}
+.anim-float{animation:hv-float 6s ease-in-out infinite}
+
+/* ── HERO PRODUCT MOCKUP ─────────────────────────────────── */
+.mockup{background:var(--surf);border:1px solid var(--bd);border-radius:var(--r5);box-shadow:0 36px 72px -28px rgba(20,26,14,.32);overflow:hidden;animation:hv-float 7s ease-in-out infinite}
+.mockup-bar{display:flex;align-items:center;justify-content:space-between;padding:11px 16px;border-bottom:1px solid #EEF1E8;background:#FCFDFB}
+.mockup-dots{display:flex;gap:6px}
+.mockup-dot{width:8px;height:8px;border-radius:50%;background:#E2E6DC}
+.mockup-title-sm{font-family:"Sora",sans-serif;font-size:12px;font-weight:600;color:#51564E;margin-left:4px}
+.rec-badge{display:flex;align-items:center;gap:5px;background:#FDEFEC;border-radius:var(--rpill);padding:4px 10px;font-size:10px;font-weight:700;color:#B23A20;letter-spacing:.04em}
+.rec-dot{width:7px;height:7px;border-radius:50%;background:#D9482B;animation:hv-pulse 1.6s ease infinite}
+.transcript{padding:14px 16px}
+.tr-lbl{font-size:10px;font-weight:700;color:var(--subtle);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+.tr-line{display:flex;gap:8px;padding:7px 0;border-bottom:1px solid var(--row);font-size:13px}
+.tr-spk{font-size:10px;font-weight:700;color:var(--subtle);padding-top:2px;width:20px;flex-shrink:0}
+.tr-txt{color:var(--dark);line-height:1.5}
+.abbr{display:inline-flex;background:var(--g-bg);color:var(--g);font-size:10px;font-weight:700;border-radius:4px;padding:1px 5px;margin-left:3px;border:1px solid var(--g-bd)}
+.waveform{display:flex;align-items:center;gap:3px;margin-top:12px}
+.wb{width:3px;background:var(--g-lt);border-radius:2px;transform-origin:bottom}
+.wb:nth-child(1){height:11px;animation:hv-wave 1.1s ease infinite}
+.wb:nth-child(2){height:17px;animation:hv-wave 1.3s ease infinite .1s}
+.wb:nth-child(3){height:22px;animation:hv-wave 1s ease infinite .2s}
+.wb:nth-child(4){height:15px;animation:hv-wave 1.4s ease infinite .05s}
+.wb:nth-child(5){height:19px;animation:hv-wave 1.2s ease infinite .15s}
+.wlbl{font-size:11.5px;color:var(--subtle);font-weight:700;margin-left:6px}
+
+/* ── MODE TOGGLE ─────────────────────────────────────────── */
+.mode-btn{position:fixed;bottom:24px;right:24px;z-index:999;background:var(--dark);color:#F0F4EC;font-family:"Instrument Sans",sans-serif;font-size:13px;font-weight:600;border:none;border-radius:var(--rpill);padding:9px 18px;cursor:pointer;box-shadow:0 8px 32px rgba(0,0,0,.22);transition:background var(--fast)}
+.mode-btn:hover{background:var(--g)}
+body.dark nav{background:rgba(14,21,9,.92)}
+body.dark .mockup{border-color:rgba(255,255,255,.08)}
+body.dark .mockup-bar{background:#1A2213;border-color:rgba(255,255,255,.06)}
+body.dark .sidebar{background:hsl(215,28%,11%);border-color:rgba(255,255,255,.08)}
+body.dark .sidebar-item:hover,body.dark .sidebar-item.active{background:rgba(255,255,255,.06)}
+body.dark .cal{background:var(--surf);border-color:var(--bd)}
+body.dark input,.dark .input,.dark select.input{background:var(--t-surf);border-color:var(--t-bd);color:var(--dark)}
+
+/* ── SCROLL REVEAL ───────────────────────────────────────── */
+[data-reveal]{opacity:0;transform:translateY(16px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+[data-reveal].visible{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════
+     NAV
+═══════════════════════════════════════════════════════ -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="#">
+      <div class="nav-logo-dot"></div>Healthy Vignettes
+    </a>
+    <div class="nav-links">
+      <a href="#">Platform</a>
+      <a href="#">Features <span class="nav-lock">🔒</span></a>
+      <a href="#">Pricing</a>
+      <a href="#">Docs <span class="nav-lock">🔒</span></a>
+      <a href="#">Company</a>
+    </div>
+    <div class="nav-right">
+      <a href="#" class="btn btn-outline btn-sm">Sign in</a>
+      <a href="#" class="btn btn-brand btn-sm">Book a demo</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════════════════ -->
+<section class="sec" style="background:var(--bg);padding-bottom:80px">
+  <div class="wrap">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center">
+      <div>
+        <div class="eyebrow"><span class="anim-pulse" style="width:6px;height:6px;border-radius:50%;background:var(--g-lt)"></span>AI-native clinical operations</div>
+        <h1 class="h1" style="margin-bottom:20px">Run the clinic.<br>The paperwork <span style="color:var(--g)">writes itself.</span></h1>
+        <p class="lead" style="margin-bottom:28px">Healthy Vignettes unifies patient registration, scheduling, and live clinical sessions — with ambient AI that transcribes, expands abbreviations, and drafts SOAP notes while you focus on the patient.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px">
+          <a href="#" class="btn btn-brand btn-lg">Book a demo</a>
+          <a href="#" class="btn btn-brand-outline btn-lg">Explore platform</a>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px;font-size:12.5px;font-weight:700;color:var(--muted);flex-wrap:wrap">
+          <span>HIPAA-ready</span><span style="width:3px;height:3px;border-radius:50%;background:var(--bd)"></span>
+          <span>Role-based access</span><span style="width:3px;height:3px;border-radius:50%;background:var(--bd)"></span>
+          <span>Every action audit-logged</span>
+        </div>
+      </div>
+      <div style="position:relative">
+        <div style="position:absolute;inset:40px -18px -18px 40px;background:var(--forest);border-radius:var(--r5);opacity:.06"></div>
+        <div class="mockup">
+          <div class="mockup-bar">
+            <div style="display:flex;align-items:center">
+              <div class="mockup-dots"><div class="mockup-dot"></div><div class="mockup-dot"></div><div class="mockup-dot"></div></div>
+              <span class="mockup-title-sm">Live consult — Room 3</span>
+            </div>
+            <div class="rec-badge"><div class="rec-dot"></div>RECORDING</div>
+          </div>
+          <div class="transcript">
+            <div class="tr-lbl">Live transcript</div>
+            <div class="tr-line"><span class="tr-spk">Dr.</span><span class="tr-txt">Patient presents with SOB <span class="abbr">shortness of breath</span></span></div>
+            <div class="tr-line"><span class="tr-spk">Dr.</span><span class="tr-txt">HTN <span class="abbr">hypertension</span>, BID metoprolol <span class="abbr">twice daily</span></span></div>
+            <div class="tr-line"><span class="tr-spk">Pt.</span><span class="tr-txt">Chest tightness since yesterday</span></div>
+            <div class="waveform"><div class="wb"></div><div class="wb"></div><div class="wb"></div><div class="wb"></div><div class="wb"></div><span class="wlbl">Transcribing…</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     TYPOGRAPHY
+═══════════════════════════════════════════════════════ -->
+<section class="sec sec-alt">
+  <div class="wrap">
+    <div class="section-label">Typography</div>
+    <h2 class="h2">Type system</h2>
+    <p class="section-sub">Sora for headings, Instrument Sans for body (replaces Lato), Geist Mono for clinical data.</p>
+    <div class="grid2" data-reveal>
+      <div class="card"><div class="card-content">
+        <div class="caption" style="margin-bottom:10px">Sora 800 — Hero headline</div>
+        <div class="h1" style="font-size:42px">Run the clinic.<br>The paperwork writes itself.</div>
+      </div></div>
+      <div class="card"><div class="card-content">
+        <div class="caption" style="margin-bottom:10px">Sora 700 — Section heading</div>
+        <div class="h2">Ambient AI documentation</div>
+        <div style="margin-top:14px"><div class="caption" style="margin-bottom:6px">Sora 600 — Card title</div><div class="h3">Patient registration</div></div>
+      </div></div>
+      <div class="card"><div class="card-content">
+        <div class="caption" style="margin-bottom:10px">Instrument Sans 400 — Body</div>
+        <p class="lead" style="font-size:15px">Healthy Vignettes unifies patient registration, scheduling, and live clinical sessions — with ambient AI that transcribes, expands abbreviations, and drafts SOAP notes while you focus on the patient. Built for physicians, nurses, and practice managers.</p>
+      </div></div>
+      <div class="card"><div class="card-content">
+        <div class="caption" style="margin-bottom:10px">Geist Mono — Clinical data</div>
+        <div style="font-family:'Geist Mono',monospace;font-size:13px;line-height:1.7;color:var(--dark)">
+          Patient ID:   HV-2026-089234<br>
+          Visit type:   SOB follow-up<br>
+          BP:           128/82 mmHg<br>
+          Meds:         metoprolol 25mg BID<br>
+          SOAP status:  ✓ Auto-generated
+        </div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     COLORS
+═══════════════════════════════════════════════════════ -->
+<section class="sec">
+  <div class="wrap">
+    <div class="section-label">Color</div>
+    <h2 class="h2">Palette</h2>
+    <p class="section-sub">Two palettes: website brand (forest green) and app UI (clinical teal). No blue in the brand — every competitor uses blue.</p>
+    <div style="margin-bottom:var(--s5)"><div class="section-label" style="margin-bottom:var(--s3)">Website brand — Forest green</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px" data-reveal>
+      <div class="card" style="overflow:hidden"><div style="height:60px;background:#2E6B1A"></div><div style="padding:8px 10px"><div style="font-size:12px;font-weight:700;color:var(--dark)">Primary</div><div class="caption">#2E6B1A</div></div></div>
+      <div class="card" style="overflow:hidden"><div style="height:60px;background:#4A9B22"></div><div style="padding:8px 10px"><div style="font-size:12px;font-weight:700;color:var(--dark)">CTA</div><div class="caption">#4A9B22</div></div></div>
+      <div class="card" style="overflow:hidden"><div style="height:60px;background:#6CB52D"></div><div style="padding:8px 10px"><div style="font-size:12px;font-weight:700;color:var(--dark)">Accent</div><div class="caption">#6CB52D</div></div></div>
+      <div class="card" style="overflow:hidden"><div style="height:60px;background:#1F3A0E"></div><div style="padding:8px 10px"><div style="font-size:12px;font-weight:700;color:var(--dark)">Forest</div><div class="caption">#1F3A0E</div></div></div>
+      <div class="card" style="overflow:hidden"><div style="height:60px;background:#141A0E"></div><div style="padding:8px 10px"><div style="font-size:12px;font-weight:700;color:var(--dark)">Dark</div><div class="caption">#141A0E</div></div></div>
+      <div class="card" style="overflow:hidden"><div style="height:60px;background:#F5F4EF;border-bottom:1px solid var(--bd)"></div><div style="padding:8px 10px"><div style="font-size:12px;font-weight:700;color:var(--dark)">Background</div><div class="caption">#F5F4EF</div></div></div>
+    </div></div>
+    <div><div class="section-label" style="margin-bottom:var(--s3)">App UI — Clinical teal</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px" data-reveal>
+      <div class="card" style="overflow:hidden"><div style="height:60px;background:hsl(173,58%,28%)"></div><div style="padding:8px 10px"><div style="font-size:12px;font-weight:700;color:var(--dark)">Primary</div><div class="caption">hsl(173,58%,28%)</div></div></div>
+      <div class="card" style="overflow:hidden"><div style="height:60px;background:hsl(195,65%,90%)"></div><div style="padding:8px 10px"><div style="font-size:12px;font-weight:700;color:var(--dark)">Secondary</div><div class="caption">hsl(195,65%,90%)</div></div></div>
+      <div class="card" style="overflow:hidden"><div style="height:60px;background:hsl(280,70%,93%)"></div><div style="padding:8px 10px"><div style="font-size:12px;font-weight:700;color:var(--dark)">Accent</div><div class="caption">hsl(280,70%,93%)</div></div></div>
+      <div class="card" style="overflow:hidden"><div style="height:60px;background:hsl(0,72%,46%)"></div><div style="padding:8px 10px"><div style="font-size:12px;font-weight:700;color:var(--dark)">Destructive</div><div class="caption">hsl(0,72%,46%)</div></div></div>
+      <div class="card" style="overflow:hidden"><div style="height:60px;background:#A86B00"></div><div style="padding:8px 10px"><div style="font-size:12px;font-weight:700;color:var(--dark)">Warning</div><div class="caption">#A86B00</div></div></div>
+      <div class="card" style="overflow:hidden"><div style="height:60px;background:hsl(195,32%,98%);border-bottom:1px solid var(--bd)"></div><div style="padding:8px 10px"><div style="font-size:12px;font-weight:700;color:var(--dark)">App BG</div><div class="caption">hsl(195,32%,98%)</div></div></div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     BUTTONS
+═══════════════════════════════════════════════════════ -->
+<section class="sec sec-app">
+  <div class="wrap">
+    <div class="section-label">Components</div>
+    <h2 class="h2">Button</h2>
+    <p class="section-sub">All variants and sizes. App uses clinical teal; website CTAs use forest green pills.</p>
+    <div class="card" data-reveal><div class="card-content">
+      <div style="margin-bottom:var(--s4)">
+        <div class="caption" style="margin-bottom:10px">Variants</div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+          <button class="btn btn-default">Default</button>
+          <button class="btn btn-secondary">Secondary</button>
+          <button class="btn btn-outline">Outline</button>
+          <button class="btn btn-ghost">Ghost</button>
+          <button class="btn btn-destr">Destructive</button>
+          <button class="btn btn-link">Link</button>
+        </div>
+      </div>
+      <div style="margin-bottom:var(--s4)">
+        <div class="caption" style="margin-bottom:10px">Sizes</div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+          <button class="btn btn-default btn-sm">Small</button>
+          <button class="btn btn-default">Default</button>
+          <button class="btn btn-default btn-lg">Large</button>
+          <button class="btn btn-default btn-icon">⚙</button>
+        </div>
+      </div>
+      <div style="margin-bottom:var(--s4)">
+        <div class="caption" style="margin-bottom:10px">Website CTAs (pill shape, forest green)</div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+          <button class="btn btn-brand">Book a demo</button>
+          <button class="btn btn-brand-outline">Explore platform</button>
+          <button class="btn btn-brand btn-lg">Get started</button>
+        </div>
+      </div>
+      <div>
+        <div class="caption" style="margin-bottom:10px">States</div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+          <button class="btn btn-default" disabled style="opacity:.5;cursor:not-allowed">Disabled</button>
+          <button class="btn btn-default btn-loading">
+            <span style="width:14px;height:14px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;display:inline-block"></span>
+            Loading…
+          </button>
+          <button class="btn btn-default" style="display:flex;align-items:center;gap:8px">
+            <span>➕</span> Add patient
+          </button>
+        </div>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     BADGES
+═══════════════════════════════════════════════════════ -->
+<section class="sec sec-alt">
+  <div class="wrap">
+    <h2 class="h2">Badge</h2>
+    <p class="section-sub">Status indicators, role labels, HIPAA compliance tags.</p>
+    <div class="card" data-reveal><div class="card-content">
+      <div style="margin-bottom:var(--s4)">
+        <div class="caption" style="margin-bottom:10px">Variants</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <span class="badge badge-default">Default</span>
+          <span class="badge badge-secondary">Secondary</span>
+          <span class="badge badge-outline">Outline</span>
+          <span class="badge badge-destr">Destructive</span>
+        </div>
+      </div>
+      <div>
+        <div class="caption" style="margin-bottom:10px">Clinical use</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <span class="badge badge-ok">HIPAA</span>
+          <span class="badge badge-ok">Active</span>
+          <span class="badge badge-ok">SOAP ✓</span>
+          <span class="badge badge-warn">Pending review</span>
+          <span class="badge badge-warn">⚠ Needs attention</span>
+          <span class="badge badge-destr">Error</span>
+          <span class="badge badge-destr">Urgent</span>
+          <span class="badge badge-info">Info</span>
+          <span class="badge badge-gray">Archived</span>
+          <span class="badge badge-gray">Doctor</span>
+          <span class="badge badge-gray">Nurse</span>
+          <span class="badge badge-gray">Admin</span>
+        </div>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     FORM CONTROLS
+═══════════════════════════════════════════════════════ -->
+<section class="sec sec-app">
+  <div class="wrap">
+    <h2 class="h2">Form controls</h2>
+    <p class="section-sub">Input, Textarea, Select, Checkbox, Radio, Switch, Slider, OTP — all with focus and error states.</p>
+    <div class="grid2" data-reveal>
+      <!-- Input / Textarea / Select -->
+      <div class="card"><div class="card-header"><div class="card-title">Input &amp; Textarea</div></div><div class="card-content">
+        <div class="field"><label class="label">Patient name</label><input class="input" type="text" placeholder="Dr. Sarah Chen"></div>
+        <div class="field"><label class="label">Email address</label><input class="input" type="email" placeholder="sarah@hospital.org"><span class="hint">Used for appointment reminders</span></div>
+        <div class="field"><label class="label">Patient ID <span style="color:var(--err)">*</span></label><input class="input err" type="text" value="HV-20"><span class="hint err">Patient not found in this session</span></div>
+        <div class="field"><label class="label">Clinical notes</label><textarea class="input" placeholder="Enter consultation notes…" rows="3"></textarea></div>
+      </div></div>
+      <!-- Select / Checkbox / Radio -->
+      <div class="card"><div class="card-header"><div class="card-title">Select &amp; Choices</div></div><div class="card-content">
+        <div class="field"><label class="label">Department</label>
+          <div class="select-wrap"><select class="input"><option>Cardiology</option><option>Neurology</option><option>Endocrinology</option><option>Oncology</option></select></div>
+        </div>
+        <div class="field"><label class="label">Visit type</label>
+          <div class="select-wrap"><select class="input"><option>Routine check-up</option><option>Emergency</option><option>Follow-up</option><option>Telemedicine</option></select></div>
+        </div>
+        <div style="margin-bottom:var(--s4)">
+          <div class="caption" style="margin-bottom:10px">Checkboxes</div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <label class="check-row"><div class="check-box checked"></div> HIPAA consent signed</label>
+            <label class="check-row"><div class="check-box checked"></div> Medical history reviewed</label>
+            <label class="check-row"><div class="check-box"></div> Insurance verified</label>
+          </div>
+        </div>
+        <div>
+          <div class="caption" style="margin-bottom:10px">Radio group</div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <label class="check-row"><div class="radio-box checked"></div> In-person</label>
+            <label class="check-row"><div class="radio-box"></div> Telemedicine</label>
+            <label class="check-row"><div class="radio-box"></div> Home visit</label>
+          </div>
+        </div>
+      </div></div>
+      <!-- Switch + Slider -->
+      <div class="card"><div class="card-header"><div class="card-title">Switch &amp; Slider</div></div><div class="card-content">
+        <div class="caption" style="margin-bottom:12px">Switches</div>
+        <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:var(--s5)">
+          <div class="switch-wrap"><div class="switch on"><div class="switch-thumb"></div></div><span style="font-size:14px;color:var(--dark)">Ambient AI recording</span></div>
+          <div class="switch-wrap"><div class="switch on"><div class="switch-thumb"></div></div><span style="font-size:14px;color:var(--dark)">Abbreviation expansion</span></div>
+          <div class="switch-wrap"><div class="switch"><div class="switch-thumb"></div></div><span style="font-size:14px;color:var(--dark)">Auto-draft SOAP notes</span></div>
+          <div class="switch-wrap"><div class="switch"><div class="switch-thumb"></div></div><span style="font-size:14px;color:var(--dark)">Email notifications</span></div>
+        </div>
+        <div class="caption" style="margin-bottom:10px">Slider</div>
+        <div class="field"><label class="label">Confidence threshold: <strong>82%</strong></label><input type="range" value="82" min="0" max="100"></div>
+        <div class="field"><label class="label">Session timeout: <strong>30 min</strong></label><input type="range" value="30" min="5" max="120"></div>
+      </div></div>
+      <!-- OTP -->
+      <div class="card"><div class="card-header"><div class="card-title">Input OTP</div><div class="card-desc">Used for staff login verification</div></div><div class="card-content">
+        <div class="caption" style="margin-bottom:12px">Enter 6-digit code</div>
+        <div class="otp-wrap">
+          <input class="otp-input" maxlength="1" value="4">
+          <input class="otp-input" maxlength="1" value="2">
+          <input class="otp-input" maxlength="1" value="8">
+          <input class="otp-input" maxlength="1" style="border-color:var(--t);box-shadow:0 0 0 3px hsla(173,58%,28%,.12)">
+          <input class="otp-input" maxlength="1">
+          <input class="otp-input" maxlength="1">
+        </div>
+        <div class="hint" style="margin-top:10px">Sent to +1 (555) 234-5678 · <a href="#" style="color:var(--t)">Resend</a></div>
+        <div style="margin-top:var(--s5)"><button class="btn btn-default" style="width:100%">Verify</button></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     CARD
+═══════════════════════════════════════════════════════ -->
+<section class="sec sec-alt">
+  <div class="wrap">
+    <h2 class="h2">Card</h2>
+    <p class="section-sub">Card, CardHeader, CardContent, CardFooter — the primary content container throughout the app.</p>
+    <div class="grid3" data-reveal>
+      <div class="card">
+        <div class="card-header"><div class="card-title">Patient summary</div><div class="card-desc">Last updated 2 minutes ago</div></div>
+        <div class="card-content">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+            <div class="avatar avatar-lg">AM</div>
+            <div><div style="font-weight:700;color:var(--dark)">Anika Mehta</div><div style="font-size:13px;color:var(--muted)">DOB: 14 Mar 1978 · F</div><div class="td-mono" style="margin-top:2px">HV-2026-089234</div></div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <span class="badge badge-warn">HTN</span><span class="badge badge-gray">Diabetes T2</span><span class="badge badge-ok">Follow-up</span>
+          </div>
+        </div>
+        <div class="card-footer"><button class="btn btn-default btn-sm">View record</button></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-title">Today's schedule</div><div class="card-desc">Thursday, 18 June 2026</div></div>
+        <div class="card-content" style="padding-bottom:0">
+          <div style="display:flex;flex-direction:column;gap:0">
+            <div style="display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--row)"><span class="td-mono" style="min-width:50px">09:00</span><div><div style="font-size:13.5px;font-weight:600;color:var(--dark)">Anika Mehta</div><div style="font-size:12px;color:var(--muted)">SOB follow-up</div></div><span class="badge badge-ok" style="margin-left:auto;align-self:center">Confirmed</span></div>
+            <div style="display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--row)"><span class="td-mono" style="min-width:50px">10:30</span><div><div style="font-size:13.5px;font-weight:600;color:var(--dark)">Rohan Patel</div><div style="font-size:12px;color:var(--muted)">Annual physical</div></div><span class="badge badge-warn" style="margin-left:auto;align-self:center">Waiting</span></div>
+            <div style="display:flex;gap:12px;padding:10px 0"><span class="td-mono" style="min-width:50px">14:00</span><div><div style="font-size:13.5px;font-weight:600;color:var(--dark)">Fatima Al-Noor</div><div style="font-size:12px;color:var(--muted)">Pre-op consult</div></div><span class="badge badge-gray" style="margin-left:auto;align-self:center">Upcoming</span></div>
+          </div>
+        </div>
+        <div class="card-footer"><button class="btn btn-outline btn-sm">Full schedule</button></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-title">SOAP note draft</div><div class="card-desc">AI-generated · needs review</div></div>
+        <div class="card-content">
+          <div style="display:flex;flex-direction:column;gap:10px;font-size:13px">
+            <div><span style="font-weight:700;color:var(--dark)">S</span> <span style="color:var(--body)">Patient presents with SOB, chest tightness since yesterday. Known HTN managed with metoprolol.</span></div>
+            <div><span style="font-weight:700;color:var(--dark)">O</span> <span style="color:var(--body)">BP 128/82 mmHg. HR 78 bpm. SpO2 97%. Lungs clear bilaterally.</span></div>
+            <div><span style="font-weight:700;color:var(--dark)">A</span> <span style="color:var(--body)">Atypical chest pain, likely musculoskeletal. HTN stable on current regimen.</span></div>
+            <div><span style="font-weight:700;color:var(--dark)">P</span> <span style="color:var(--body)">ECG ordered. Continue metoprolol. Follow up in 2 weeks or sooner if symptoms worsen.</span></div>
+          </div>
+        </div>
+        <div class="card-footer"><button class="btn btn-outline btn-sm">Edit</button><button class="btn btn-default btn-sm">Approve</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     ALERT
+═══════════════════════════════════════════════════════ -->
+<section class="sec sec-app">
+  <div class="wrap">
+    <h2 class="h2">Alert</h2>
+    <p class="section-sub">Contextual feedback — informational, success, warning, and destructive.</p>
+    <div style="display:flex;flex-direction:column;gap:12px;max-width:640px" data-reveal>
+      <div class="alert alert-default"><span class="alert-icon">ℹ</span><div><div class="alert-title">Session recording active</div><div class="alert-body">Ambient AI is transcribing this session. The patient has been notified.</div></div></div>
+      <div class="alert alert-ok"><span class="alert-icon">✓</span><div><div class="alert-title">SOAP note auto-generated</div><div class="alert-body">Review and approve the draft before closing the session.</div></div></div>
+      <div class="alert alert-warn"><span class="alert-icon">⚠</span><div><div class="alert-title">Abbreviation conflict detected</div><div class="alert-body">"MS" matched multiple expansions (multiple sclerosis / morphine sulfate). Please confirm the correct expansion.</div></div></div>
+      <div class="alert alert-destr"><span class="alert-icon">✕</span><div><div class="alert-title">Recording failed</div><div class="alert-body">Microphone access was denied. Check browser permissions and reload.</div></div></div>
+      <div class="alert alert-info"><span class="alert-icon">💡</span><div><div class="alert-title">Data migration available</div><div class="alert-body">Import existing patient records from your previous EHR system via our migration tool.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     PROGRESS + SKELETON
+═══════════════════════════════════════════════════════ -->
+<section class="sec sec-alt">
+  <div class="wrap">
+    <div class="grid2">
+      <div>
+        <h2 class="h2" style="margin-bottom:var(--s3)">Progress</h2>
+        <p class="section-sub">Used for file upload, migration progress, onboarding steps.</p>
+        <div class="card" data-reveal><div class="card-content" style="display:flex;flex-direction:column;gap:18px">
+          <div><div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-size:13px;font-weight:600;color:var(--dark)">Onboarding</span><span style="font-size:12px;color:var(--muted)">3 of 5 steps</span></div><div class="progress-wrap"><div class="progress-bar" style="width:60%"></div></div></div>
+          <div><div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-size:13px;font-weight:600;color:var(--dark)">EHR import</span><span style="font-size:12px;color:var(--muted)">1,847 / 2,400 records</span></div><div class="progress-wrap"><div class="progress-bar" style="width:77%"></div></div></div>
+          <div><div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-size:13px;font-weight:600;color:var(--dark)">Transcription</span><span style="font-size:12px;color:var(--muted)">100%</span></div><div class="progress-wrap"><div class="progress-bar" style="width:100%;background:var(--g)"></div></div></div>
+          <div><div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-size:13px;font-weight:600;color:var(--dark)">Uploading audio</span><span style="font-size:12px;color:var(--warn)">Slow connection</span></div><div class="progress-wrap"><div class="progress-bar" style="width:34%;background:var(--warn)"></div></div></div>
+        </div></div>
+      </div>
+      <div>
+        <h2 class="h2" style="margin-bottom:var(--s3)">Skeleton</h2>
+        <p class="section-sub">Loading state while content fetches from the API.</p>
+        <div class="card" data-reveal><div class="card-content" style="display:flex;flex-direction:column;gap:16px">
+          <div style="display:flex;align-items:center;gap:12px"><div class="skeleton" style="width:44px;height:44px;border-radius:50%"></div><div style="flex:1;display:flex;flex-direction:column;gap:8px"><div class="skeleton" style="height:14px;width:55%"></div><div class="skeleton" style="height:12px;width:38%"></div></div></div>
+          <div style="display:flex;flex-direction:column;gap:8px"><div class="skeleton" style="height:13px;width:100%"></div><div class="skeleton" style="height:13px;width:88%"></div><div class="skeleton" style="height:13px;width:72%"></div></div>
+          <div style="display:flex;gap:8px"><div class="skeleton" style="height:32px;width:90px;border-radius:var(--r3)"></div><div class="skeleton" style="height:32px;width:72px;border-radius:var(--r3)"></div></div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     TABLE + PAGINATION
+═══════════════════════════════════════════════════════ -->
+<section class="sec sec-app">
+  <div class="wrap">
+    <h2 class="h2">Table</h2>
+    <p class="section-sub">Patient lists, appointment rosters, lab results. Geist Mono for IDs and clinical values.</p>
+    <div class="tbl-wrap" data-reveal>
+      <table>
+        <thead><tr><th>Patient ID</th><th>Name</th><th>Visit type</th><th>Clinician</th><th>SOAP</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td class="td-mono">HV-2026-089234</td><td><div style="font-weight:600;color:var(--dark)">Anika Mehta</div><div style="font-size:11.5px;color:var(--muted)">DOB: 14 Mar 1978</div></td><td>SOB follow-up</td><td>Dr. R. Chen</td><td class="td-ok">✓ Reviewed</td><td><span class="badge badge-ok">Confirmed</span></td></tr>
+          <tr><td class="td-mono">HV-2026-089235</td><td><div style="font-weight:600;color:var(--dark)">Rohan Patel</div><div style="font-size:11.5px;color:var(--muted)">DOB: 22 Jul 1985</div></td><td>Annual physical</td><td>Dr. L. Okonkwo</td><td class="td-warn">⚠ Needs review</td><td><span class="badge badge-warn">Waiting</span></td></tr>
+          <tr><td class="td-mono">HV-2026-089236</td><td><div style="font-weight:600;color:var(--dark)">Fatima Al-Noor</div><div style="font-size:11.5px;color:var(--muted)">DOB: 03 Nov 1992</div></td><td>Pre-op consult</td><td>Dr. A. Mehta</td><td class="td-ok">✓ Auto-generated</td><td><span class="badge badge-gray">Upcoming</span></td></tr>
+          <tr><td class="td-mono">HV-2026-089237</td><td><div style="font-weight:600;color:var(--dark)">James Okafor</div><div style="font-size:11.5px;color:var(--muted)">DOB: 11 Apr 1967</div></td><td>HTN management</td><td>Dr. R. Chen</td><td class="td-err">✕ Failed</td><td><span class="badge badge-destr">Error</span></td></tr>
+          <tr><td class="td-mono">HV-2026-089238</td><td><div style="font-weight:600;color:var(--dark)">Priya Sharma</div><div style="font-size:11.5px;color:var(--muted)">DOB: 29 Sep 1980</div></td><td>Diabetes review</td><td>Dr. A. Mehta</td><td class="td-ok">✓ Reviewed</td><td><span class="badge badge-ok">Confirmed</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-top:16px;flex-wrap:wrap;gap:12px">
+      <div style="font-size:13px;color:var(--muted)">Showing 1–5 of 248 patients</div>
+      <div class="pagination">
+        <button class="page-btn disabled">«</button>
+        <button class="page-btn disabled">‹</button>
+        <button class="page-btn active">1</button>
+        <button class="page-btn">2</button>
+        <button class="page-btn">3</button>
+        <span style="color:var(--muted);padding:0 4px">…</span>
+        <button class="page-btn">50</button>
+        <button class="page-btn">›</button>
+        <button class="page-btn">»</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     TABS + ACCORDION
+═══════════════════════════════════════════════════════ -->
+<section class="sec sec-alt">
+  <div class="wrap">
+    <div class="grid2">
+      <div>
+        <h2 class="h2" style="margin-bottom:var(--s3)">Tabs</h2>
+        <p class="section-sub">Scrollable on mobile. Used for patient profile sections.</p>
+        <div class="card" data-reveal><div class="card-content" style="padding-bottom:0">
+          <div class="tabs-list">
+            <button class="tab active" onclick="switchTab(this,'t1')">Overview</button>
+            <button class="tab" onclick="switchTab(this,'t2')">Medical history</button>
+            <button class="tab" onclick="switchTab(this,'t3')">Prescriptions</button>
+            <button class="tab" onclick="switchTab(this,'t4')">Lab results</button>
+            <button class="tab" onclick="switchTab(this,'t5')">Documents</button>
+          </div>
+          <div id="t1" class="tab-panel active"><p style="font-size:14px;color:var(--body)">Patient demographics, allergies, and current conditions summary displayed here.</p></div>
+          <div id="t2" class="tab-panel"><p style="font-size:14px;color:var(--body)">Full medical history including diagnoses, surgeries, and family history.</p></div>
+          <div id="t3" class="tab-panel"><p style="font-size:14px;color:var(--body)">Active and past prescriptions with dosage and prescribing clinician.</p></div>
+          <div id="t4" class="tab-panel"><p style="font-size:14px;color:var(--body)">Laboratory test results with reference ranges and trend charts.</p></div>
+          <div id="t5" class="tab-panel"><p style="font-size:14px;color:var(--body)">Uploaded documents, consent forms, referral letters.</p></div>
+        </div></div>
+      </div>
+      <div>
+        <h2 class="h2" style="margin-bottom:var(--s3)">Accordion</h2>
+        <p class="section-sub">Collapsible sections for clinical form categories.</p>
+        <div class="card" data-reveal><div class="card-content">
+          <div class="accordion-item">
+            <button class="accordion-trigger open" onclick="toggleAccordion(this)">Chief complaint <span class="chevron">▼</span></button>
+            <div class="accordion-content open"><div class="accordion-body">Patient presents with shortness of breath and chest tightness since yesterday. Known history of hypertension and type 2 diabetes.</div></div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-trigger" onclick="toggleAccordion(this)">Vital signs <span class="chevron">▼</span></button>
+            <div class="accordion-content"><div class="accordion-body">BP: 128/82 mmHg · HR: 78 bpm · SpO2: 97% · Temp: 36.8°C · RR: 16/min</div></div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-trigger" onclick="toggleAccordion(this)">Current medications <span class="chevron">▼</span></button>
+            <div class="accordion-content"><div class="accordion-body">Metoprolol 25mg BID · Lisinopril 10mg QD · Metformin 500mg BID</div></div>
+          </div>
+          <div class="accordion-item" style="border-bottom:none">
+            <button class="accordion-trigger" onclick="toggleAccordion(this)">Allergies <span class="chevron">▼</span></button>
+            <div class="accordion-content"><div class="accordion-body">Penicillin (anaphylaxis) · Sulfa drugs (rash)</div></div>
+          </div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     DIALOG + SHEET + BREADCRUMB
+═══════════════════════════════════════════════════════ -->
+<section class="sec sec-app">
+  <div class="wrap">
+    <h2 class="h2">Overlays &amp; Navigation</h2>
+    <p class="section-sub">Dialog (modal), Sheet (slide-over), Breadcrumb, Dropdown.</p>
+    <div class="grid3" data-reveal>
+      <!-- Dialog trigger -->
+      <div class="card"><div class="card-header"><div class="card-title">Dialog</div><div class="card-desc">Confirmation &amp; data entry modals</div></div>
+      <div class="card-content"><button class="btn btn-default" onclick="document.getElementById('demo-dialog').classList.add('open')">Open dialog</button></div></div>
+      <!-- Sheet demo -->
+      <div class="card"><div class="card-header"><div class="card-title">Sheet</div><div class="card-desc">Slide-over panel for forms</div></div>
+      <div class="card-content">
+        <div class="sheet-demo" id="sheet-demo" onclick="this.classList.toggle('open')">
+          <span style="font-size:13px;color:var(--muted)">Click to toggle sheet</span>
+          <div class="sheet-panel"><div style="font-weight:700;font-size:14px;color:var(--dark);margin-bottom:12px">Add new patient</div><div class="field"><label class="label">Full name</label><input class="input" placeholder="John Smith"></div><div class="field"><label class="label">Date of birth</label><input class="input" type="date"></div><button class="btn btn-default btn-sm" style="width:100%;margin-top:4px">Save</button></div>
+        </div>
+      </div></div>
+      <!-- Breadcrumb + Dropdown -->
+      <div class="card"><div class="card-header"><div class="card-title">Breadcrumb &amp; Dropdown</div></div>
+      <div class="card-content">
+        <div class="caption" style="margin-bottom:8px">Breadcrumb</div>
+        <div class="breadcrumb" style="margin-bottom:var(--s5)">
+          <a href="#">Dashboard</a><span class="breadcrumb-sep">/</span>
+          <a href="#">Patients</a><span class="breadcrumb-sep">/</span>
+          <a href="#">Anika Mehta</a><span class="breadcrumb-sep">/</span>
+          <span class="breadcrumb-current">SOAP Note</span>
+        </div>
+        <div class="caption" style="margin-bottom:8px">Dropdown menu</div>
+        <div class="dropdown-demo" id="dd1">
+          <button class="btn btn-outline btn-sm" onclick="document.getElementById('dd1').classList.toggle('open')">Actions ▾</button>
+          <div class="dropdown-menu">
+            <div class="dropdown-item">✎ Edit patient</div>
+            <div class="dropdown-item">📋 Copy record ID</div>
+            <div class="dropdown-item">📤 Export PDF</div>
+            <div class="dropdown-sep"></div>
+            <div class="dropdown-item destr">🗑 Delete record</div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Dialog -->
+<div class="dialog-backdrop" id="demo-dialog" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="dialog">
+    <button class="dialog-close" onclick="document.getElementById('demo-dialog').classList.remove('open')">✕</button>
+    <div class="dialog-title">Delete patient record?</div>
+    <div class="dialog-desc">This will permanently remove all records for <strong>Anika Mehta</strong> including visit history, SOAP notes, and uploaded documents. This action cannot be undone.</div>
+    <div class="field"><label class="label">Type patient ID to confirm</label><input class="input" placeholder="HV-2026-089234"></div>
+    <div class="dialog-footer"><button class="btn btn-outline" onclick="document.getElementById('demo-dialog').classList.remove('open')">Cancel</button><button class="btn btn-destr">Delete record</button></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     AVATAR + TOOLTIP + COMMAND
+═══════════════════════════════════════════════════════ -->
+<section class="sec sec-alt">
+  <div class="wrap">
+    <div class="grid3" data-reveal>
+      <!-- Avatar -->
+      <div class="card"><div class="card-header"><div class="card-title">Avatar</div></div><div class="card-content">
+        <div class="caption" style="margin-bottom:12px">Sizes</div>
+        <div style="display:flex;align-items:flex-end;gap:14px;margin-bottom:var(--s4)">
+          <div class="avatar avatar-sm">AM</div>
+          <div class="avatar avatar-md">RC</div>
+          <div class="avatar avatar-lg">LO</div>
+          <div class="avatar avatar-xl">DR</div>
+        </div>
+        <div class="caption" style="margin-bottom:10px">Clinical team</div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;align-items:center;gap:10px"><div class="avatar avatar-md">AM</div><div><div style="font-size:13.5px;font-weight:600;color:var(--dark)">Dr. Anika Mehta</div><div style="font-size:12px;color:var(--muted)">Cardiology</div></div></div>
+          <div style="display:flex;align-items:center;gap:10px"><div class="avatar avatar-md" style="background:hsl(280,60%,88%);color:hsl(280,45%,30%)">RC</div><div><div style="font-size:13.5px;font-weight:600;color:var(--dark)">Dr. Riya Chen</div><div style="font-size:12px;color:var(--muted)">Endocrinology</div></div></div>
+          <div style="display:flex;align-items:center;gap:10px"><div class="avatar avatar-md" style="background:#FEF3E2;color:#A86B00">LO</div><div><div style="font-size:13.5px;font-weight:600;color:var(--dark)">Dr. Lena Okonkwo</div><div style="font-size:12px;color:var(--muted)">Neurology</div></div></div>
+        </div>
+      </div></div>
+      <!-- Tooltip -->
+      <div class="card"><div class="card-header"><div class="card-title">Tooltip</div></div><div class="card-content">
+        <div class="caption" style="margin-bottom:12px">Hover any button</div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px">
+          <div class="tooltip-wrap"><button class="btn btn-outline btn-sm">📋 Copy</button><div class="tooltip-tip">Copy record ID to clipboard</div></div>
+          <div class="tooltip-wrap"><button class="btn btn-outline btn-sm">🔒 Lock</button><div class="tooltip-tip">Lock session (HIPAA timeout)</div></div>
+          <div class="tooltip-wrap"><button class="btn btn-default btn-sm">⚡ Quick note</button><div class="tooltip-tip">Add a quick annotation</div></div>
+          <div class="tooltip-wrap"><button class="btn btn-destr btn-sm">🗑</button><div class="tooltip-tip">Delete this record permanently</div></div>
+        </div>
+      </div></div>
+      <!-- Command -->
+      <div class="card"><div class="card-header"><div class="card-title">Command palette</div><div class="card-desc">⌘K global search</div></div><div class="card-content" style="padding:0">
+        <div class="command-box" style="max-width:100%;border:none;border-radius:0">
+          <div class="command-input"><span class="command-search">⌕</span><input class="command-field" placeholder="Search patients, records, actions…"></div>
+          <div class="command-group-label">Recent</div>
+          <div class="command-item sel"><span class="command-item-icon">👤</span>Anika Mehta <span class="command-shortcut">HV-089234</span></div>
+          <div class="command-item"><span class="command-item-icon">👤</span>Rohan Patel <span class="command-shortcut">HV-089235</span></div>
+          <div class="command-group-label">Actions</div>
+          <div class="command-item"><span class="command-item-icon">➕</span>New patient <span class="command-shortcut">⌘N</span></div>
+          <div class="command-item"><span class="command-item-icon">📅</span>Schedule appointment <span class="command-shortcut">⌘A</span></div>
+          <div class="command-item"><span class="command-item-icon">🎙</span>Start recording <span class="command-shortcut">⌘R</span></div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     PATIENT HEADER + EDITABLE SECTION
+═══════════════════════════════════════════════════════ -->
+<section class="sec sec-app">
+  <div class="wrap">
+    <h2 class="h2">Clinical components</h2>
+    <p class="section-sub">Patient Header and Editable Section — HV-specific components used across the app.</p>
+    <div style="display:flex;flex-direction:column;gap:16px;max-width:720px" data-reveal>
+      <div class="patient-header">
+        <div class="patient-header-inner">
+          <div class="avatar avatar-xl">AM</div>
+          <div class="patient-badge" style="flex:1">
+            <div class="patient-name">Anika Mehta</div>
+            <div class="patient-meta">DOB: 14 Mar 1978 · Female · Blood type: A+</div>
+            <div class="patient-id">HV-2026-089234</div>
+            <div class="patient-pills">
+              <span class="badge badge-warn">HTN</span><span class="badge badge-gray">Diabetes T2</span><span class="badge badge-ok">Active</span>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">
+            <button class="btn btn-default btn-sm">Start session</button>
+            <button class="btn btn-outline btn-sm">View history</button>
+          </div>
+        </div>
+      </div>
+      <div class="editable-sec">
+        <div class="editable-header">
+          <div class="editable-title">Personal information</div>
+          <button class="btn btn-ghost btn-sm" style="color:var(--t)">✎ Edit</button>
+        </div>
+        <div class="editable-fields">
+          <div class="field" style="margin-bottom:0"><label class="label">First name</label><input class="input" value="Anika" readonly style="background:var(--row)"></div>
+          <div class="field" style="margin-bottom:0"><label class="label">Last name</label><input class="input" value="Mehta" readonly style="background:var(--row)"></div>
+          <div class="field" style="margin-bottom:0"><label class="label">Phone</label><input class="input" value="+1 (555) 234-5678" readonly style="background:var(--row)"></div>
+          <div class="field" style="margin-bottom:0"><label class="label">Email</label><input class="input" value="anika.mehta@email.com" readonly style="background:var(--row)"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     SIDEBAR LAYOUT + CALENDAR
+═══════════════════════════════════════════════════════ -->
+<section class="sec sec-alt">
+  <div class="wrap">
+    <div class="grid2">
+      <div>
+        <h2 class="h2" style="margin-bottom:var(--s3)">Sidebar layout</h2>
+        <p class="section-sub">Collapsible sidebar — 200px expanded, 48px icon-only on mobile.</p>
+        <div class="sidebar-demo" data-reveal>
+          <div class="sidebar">
+            <div class="sidebar-logo"><div style="width:8px;height:8px;border-radius:50%;background:var(--t)"></div>HV</div>
+            <div class="sidebar-section">Main</div>
+            <div class="sidebar-item"><span class="sidebar-icon">📊</span>Dashboard</div>
+            <div class="sidebar-item active"><span class="sidebar-icon">👥</span>Patients</div>
+            <div class="sidebar-item"><span class="sidebar-icon">📅</span>Schedule</div>
+            <div class="sidebar-item"><span class="sidebar-icon">🎙</span>Sessions</div>
+            <div class="sidebar-section">Admin</div>
+            <div class="sidebar-item"><span class="sidebar-icon">⚙</span>Settings</div>
+            <div class="sidebar-item"><span class="sidebar-icon">🔒</span>Security</div>
+          </div>
+          <div class="sidebar-content">
+            <div class="sidebar-header-bar"><div class="sidebar-page-title">Patients</div><button class="btn btn-default btn-sm">+ Add</button></div>
+            <div class="skeleton" style="height:12px;width:100%;margin-bottom:8px"></div>
+            <div class="skeleton" style="height:12px;width:82%;margin-bottom:8px"></div>
+            <div class="skeleton" style="height:12px;width:91%;margin-bottom:16px"></div>
+            <div style="display:flex;gap:8px"><div class="skeleton" style="height:28px;width:80px;border-radius:var(--r3)"></div><div class="skeleton" style="height:28px;width:64px;border-radius:var(--r3)"></div></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h2 class="h2" style="margin-bottom:var(--s3)">Calendar</h2>
+        <p class="section-sub">Date picker for appointment booking and date range selection.</p>
+        <div data-reveal>
+          <div class="cal">
+            <div class="cal-header"><button class="cal-nav">‹</button><div class="cal-month">June 2026</div><button class="cal-nav">›</button></div>
+            <div class="cal-grid">
+              <div class="cal-day-name">Su</div><div class="cal-day-name">Mo</div><div class="cal-day-name">Tu</div><div class="cal-day-name">We</div><div class="cal-day-name">Th</div><div class="cal-day-name">Fr</div><div class="cal-day-name">Sa</div>
+              <div class="cal-day other">1</div><div class="cal-day other">2</div><div class="cal-day other">3</div><div class="cal-day other">4</div><div class="cal-day other">5</div><div class="cal-day other">6</div><div class="cal-day other">7</div>
+              <div class="cal-day">8</div><div class="cal-day">9</div><div class="cal-day">10</div><div class="cal-day">11</div><div class="cal-day">12</div><div class="cal-day">13</div><div class="cal-day">14</div>
+              <div class="cal-day">15</div><div class="cal-day">16</div><div class="cal-day">17</div><div class="cal-day today">18</div><div class="cal-day selected">19</div><div class="cal-day">20</div><div class="cal-day">21</div>
+              <div class="cal-day">22</div><div class="cal-day">23</div><div class="cal-day">24</div><div class="cal-day">25</div><div class="cal-day">26</div><div class="cal-day">27</div><div class="cal-day">28</div>
+              <div class="cal-day">29</div><div class="cal-day">30</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     DARK SECTION — Stats
+═══════════════════════════════════════════════════════ -->
+<section class="sec-dark sec">
+  <div class="wrap">
+    <div class="grid2" style="align-items:center;gap:48px">
+      <div>
+        <div style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#6CB52D;margin-bottom:var(--s3)">Impact</div>
+        <h2 class="dark-h" style="margin-bottom:12px">Built for the clinic,<br>not the boardroom.</h2>
+        <p class="dark-p" style="max-width:420px">Every metric below is from production — not a pilot, not a demo environment.</p>
+      </div>
+      <div class="grid2" style="gap:20px">
+        <div style="text-align:center"><div class="stat-num">94%</div><div class="stat-lbl">documentation time saved</div></div>
+        <div style="text-align:center"><div class="stat-num">30m</div><div class="stat-lbl">per clinician per day</div></div>
+        <div style="text-align:center"><div class="stat-num">99.8%</div><div class="stat-lbl">abbreviation accuracy</div></div>
+        <div style="text-align:center"><div class="stat-num">3</div><div class="stat-lbl">products in one platform</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     SPACING + MOTION
+═══════════════════════════════════════════════════════ -->
+<section class="sec sec-alt">
+  <div class="wrap">
+    <div class="grid2">
+      <div>
+        <h2 class="h2" style="margin-bottom:var(--s3)">Spacing scale</h2>
+        <p class="section-sub">8px base unit. Slightly tighter than competitors.</p>
+        <div>
+          <div class="sp-row"><div class="sp-bar" style="width:4px"></div><span class="sp-label">sp-1 · 4px</span></div>
+          <div class="sp-row"><div class="sp-bar" style="width:8px"></div><span class="sp-label">sp-2 · 8px</span></div>
+          <div class="sp-row"><div class="sp-bar" style="width:12px"></div><span class="sp-label">sp-3 · 12px</span></div>
+          <div class="sp-row"><div class="sp-bar" style="width:16px"></div><span class="sp-label">sp-4 · 16px</span></div>
+          <div class="sp-row"><div class="sp-bar" style="width:24px"></div><span class="sp-label">sp-5 · 24px</span></div>
+          <div class="sp-row"><div class="sp-bar" style="width:32px"></div><span class="sp-label">sp-6 · 32px</span></div>
+          <div class="sp-row"><div class="sp-bar" style="width:48px"></div><span class="sp-label">sp-7 · 48px</span></div>
+          <div class="sp-row"><div class="sp-bar" style="width:64px"></div><span class="sp-label">sp-8 · 64px</span></div>
+          <div class="sp-row"><div class="sp-bar" style="width:96px"></div><span class="sp-label">sp-9 · 96px</span></div>
+        </div>
+      </div>
+      <div>
+        <h2 class="h2" style="margin-bottom:var(--s3)">Motion</h2>
+        <p class="section-sub">Intentional — 150–250ms. Precision over theater.</p>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div class="card"><div class="card-content" style="display:flex;align-items:center;gap:14px">
+            <div style="width:36px;height:36px;border-radius:50%;background:var(--t);animation:hv-fade-up 1.6s var(--ease) infinite alternate;flex-shrink:0"></div>
+            <div><div style="font-size:13px;font-weight:700;color:var(--dark)">fadeUp (enter)</div><div class="caption">160ms · ease-out · opacity + translateY</div></div>
+          </div></div>
+          <div class="card"><div class="card-content" style="display:flex;align-items:center;gap:14px">
+            <div style="width:36px;height:36px;border-radius:50%;background:var(--t);animation:hv-pulse 2s ease infinite;flex-shrink:0"></div>
+            <div><div style="font-size:13px;font-weight:700;color:var(--dark)">pulse (status dots)</div><div class="caption">2s · ease · scale + opacity</div></div>
+          </div></div>
+          <div class="card"><div class="card-content" style="display:flex;align-items:center;gap:14px">
+            <div style="width:36px;height:36px;border-radius:50%;background:var(--g);animation:hv-float 4s ease-in-out infinite;flex-shrink:0"></div>
+            <div><div style="font-size:13px;font-weight:700;color:var(--dark)">float (UI mockup)</div><div class="caption">7s · ease-in-out · translateY ±12px</div></div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Mode toggle -->
+<button class="mode-btn" onclick="document.body.classList.toggle('dark');this.textContent=document.body.classList.contains('dark')?'☀ Light':'◐ Dark'">◐ Dark</button>
+
+<style>@keyframes spin{to{transform:rotate(360deg)}}</style>
+<script>
+// Scroll reveal
+const ro=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');ro.unobserve(e.target)}})},{threshold:.08});
+document.querySelectorAll('[data-reveal]').forEach(el=>ro.observe(el));
+
+// Tabs
+function switchTab(btn,id){
+  const tabs=btn.closest('.card').querySelectorAll('.tab');
+  const panels=btn.closest('.card').querySelectorAll('.tab-panel');
+  tabs.forEach(t=>t.classList.remove('active'));
+  panels.forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(id).classList.add('active');
+}
+
+// Accordion
+function toggleAccordion(btn){
+  const content=btn.nextElementSibling;
+  btn.classList.toggle('open');
+  content.classList.toggle('open');
+}
+
+// Close dropdown on outside click
+document.addEventListener('click',e=>{
+  document.querySelectorAll('.dropdown-demo.open').forEach(d=>{
+    if(!d.contains(e.target))d.classList.remove('open');
+  });
+});
+</script>
+</body>
+</html>

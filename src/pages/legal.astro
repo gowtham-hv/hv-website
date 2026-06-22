@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Legal & Privacy" active="legal">
+  <section style="max-width: 760px; margin: 0 auto; padding: 64px 32px 104px;">
+    <div class="anim-fade-up" style="display: inline-flex; background: var(--green-bg); border: 1px solid var(--green-border); color: var(--green); font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 7px 14px; border-radius: 999px;">Legal</div>
+    <h1 class="anim-fade-up-1" style="font-family: 'Sora', sans-serif; font-size: 42px; font-weight: 700; color: var(--text); margin: 18px 0 0;">Legal &amp; privacy</h1>
+    <p style="font-size: 16px; color: var(--text-muted); margin: 12px 0 40px;">Last updated: June 2026</p>
+
+    <div class="prose">
+      <h2>Privacy Policy</h2>
+      <p>Healthy Vignettes ("we", "us") operates a HIPAA-aligned clinical operations platform. This policy describes how we collect, use, and protect information.</p>
+
+      <h3>What we collect</h3>
+      <ul>
+        <li>Account information (name, email, organisation) provided at registration.</li>
+        <li>Usage data (page visits, feature interactions) for product improvement.</li>
+        <li>PHI (Protected Health Information) that you or your organisation enters into the platform — governed by our BAA for covered entities.</li>
+      </ul>
+
+      <h3>How we use it</h3>
+      <ul>
+        <li>To operate and improve the platform.</li>
+        <li>To provide customer support.</li>
+        <li>To comply with legal obligations.</li>
+        <li>We do not sell your data or use PHI to train AI models without explicit consent.</li>
+      </ul>
+
+      <h3>Security</h3>
+      <p>All data is encrypted at rest (AES-256) and in transit (TLS 1.3). Access is role-gated and every action is audit-logged. We offer a BAA for Pro and Enterprise customers.</p>
+
+      <h3>Data retention</h3>
+      <p>We retain account data for as long as you maintain an active subscription. PHI retention follows the terms of your BAA. You may request deletion at any time by contacting us.</p>
+
+      <h2>Terms of Service</h2>
+      <p>By using Healthy Vignettes you agree to use the platform in accordance with applicable laws, including HIPAA where applicable. You are responsible for maintaining the confidentiality of your credentials.</p>
+
+      <h3>Prohibited uses</h3>
+      <ul>
+        <li>Attempting to access data outside your authorised role.</li>
+        <li>Reverse-engineering or extracting the underlying AI models.</li>
+        <li>Using the platform for purposes that violate applicable law.</li>
+      </ul>
+
+      <h3>Liability</h3>
+      <p>Healthy Vignettes provides clinical documentation tools. Clinicians remain responsible for all clinical decisions. The platform does not provide medical advice.</p>
+
+      <h2>Contact</h2>
+      <p>For privacy requests, data deletion, or legal enquiries: <a href="mailto:info@healthyvignettes.com">info@healthyvignettes.com</a></p>
+    </div>
+  </section>
+</BaseLayout>

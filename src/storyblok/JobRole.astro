@@ -1,0 +1,45 @@
+---
+import { storyblokEditable } from '@storyblok/astro';
+import { marked } from 'marked';
+
+const { blok } = Astro.props;
+// Storyblok "jobRole" content type fields:
+//   title (text), team (text), location (text), type (text), summary (textarea),
+//   stack (comma text), responsibilities (markdown), requirements (markdown)
+const stack = Array.isArray(blok.stack) ? blok.stack : String(blok.stack || '').split(',').map((s: string) => s.trim()).filter(Boolean);
+const responsibilities = blok.responsibilities ? marked.parse(blok.responsibilities) : '';
+const requirements = blok.requirements ? marked.parse(blok.requirements) : '';
+---
+<div {...storyblokEditable(blok)} class="glow-hover" style="background: #FFFFFF; border: 1px solid #D4D9CE; border-radius: 20px; padding: 36px 38px; scroll-margin-top: 92px;">
+  <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap;">
+    <div>
+      <h3 style="font-family: 'Sora', sans-serif; font-size: 24px; line-height: 1.2; letter-spacing: -0.015em; font-weight: 700; color: #141A0E; margin: 0;">{blok.title}</h3>
+      <div style="display: flex; align-items: center; gap: 10px; margin-top: 10px; flex-wrap: wrap;">
+        {blok.team && <span style="font-size: 12.5px; font-weight: 700; color: #2E6B1A; background: #E8F0E2; border-radius: 999px; padding: 4px 12px;">{blok.team}</span>}
+        {blok.location && <span style="font-size: 12.5px; font-weight: 700; color: #51564E; background: #F1F3EC; border-radius: 999px; padding: 4px 12px;">{blok.location}</span>}
+        {blok.type && <span style="font-size: 12.5px; font-weight: 700; color: #51564E; background: #F1F3EC; border-radius: 999px; padding: 4px 12px;">{blok.type}</span>}
+      </div>
+    </div>
+    <a href={`mailto:info@healthyvignettes.com?subject=Application: ${blok.title}`} style="white-space: nowrap; background: #2E6B1A; color: #FFFFFF; font-size: 14.5px; font-weight: 700; text-decoration: none; padding: 12px 22px; border-radius: 999px;">Apply</a>
+  </div>
+  {blok.summary && <p style="font-size: 16px; line-height: 1.7; color: #5A6352; margin: 20px 0 0;">{blok.summary}</p>}
+  {stack.length > 0 && (
+    <div style="display: flex; flex-wrap: wrap; gap: 7px; margin-top: 20px;">
+      {stack.map((s: string) => <span style="font-size: 12px; font-weight: 700; color: #3A403A; background: #EEF1EB; border: 1px solid #D4D9CE; border-radius: 8px; padding: 5px 11px;">{s}</span>)}
+    </div>
+  )}
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 28px;">
+    {responsibilities && (
+      <div>
+        <div style="font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #9AA092; margin-bottom: 12px;">What you'll do</div>
+        <div class="prose" set:html={responsibilities}></div>
+      </div>
+    )}
+    {requirements && (
+      <div>
+        <div style="font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #9AA092; margin-bottom: 12px;">What we're looking for</div>
+        <div class="prose" set:html={requirements}></div>
+      </div>
+    )}
+  </div>
+</div>

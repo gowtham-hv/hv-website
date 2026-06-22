@@ -1,0 +1,204 @@
+---
+import Icon from './Icon.astro';
+interface Props { active?: string; }
+const { active = '' } = Astro.props;
+const navLink = (page: string) => active === page
+  ? 'text-decoration: none; padding: 9px 13px; border-radius: 9px; font-size: 14.5px; font-weight: 600; color: var(--green); background: var(--green-bg);'
+  : 'text-decoration: none; padding: 9px 13px; border-radius: 9px; font-size: 14.5px; font-weight: 600; color: var(--text-body); transition: color 0.2s;';
+---
+<nav data-navbar style="font-family: 'Instrument Sans', 'Helvetica Neue', sans-serif; background: var(--nav-bg); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 50; transition: box-shadow 0.35s ease, background 0.35s ease;">
+  <div style="max-width: 1180px; margin: 0 auto; padding: 0 32px; height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 20px;">
+    <a href="/" style="display: flex; align-items: center; text-decoration: none; flex-shrink: 0;">
+      <img src="/logo-light.png" alt="Healthy Vignettes" class="nav-logo" style="height: 38px; display: block;" />
+    </a>
+
+    <div class="nav-center" style="display: flex; align-items: center; gap: 4px;">
+      <a href="/platform" style={navLink('platform')} onmouseover={active!=='platform'?"this.style.color='var(--green)';this.style.background='var(--green-bg)'":''} onmouseout={active!=='platform'?"this.style.color='var(--text-body)';this.style.background=''":''}>Platform</a>
+      <a href="/ambient-ai" style={navLink('ai')} onmouseover={active!=='ai'?"this.style.color='var(--green)';this.style.background='var(--green-bg)'":''} onmouseout={active!=='ai'?"this.style.color='var(--text-body)';this.style.background=''":''}>Ambient AI</a>
+      <a href="/pricing" style={navLink('pricing')} onmouseover={active!=='pricing'?"this.style.color='var(--green)';this.style.background='var(--green-bg)'":''} onmouseout={active!=='pricing'?"this.style.color='var(--text-body)';this.style.background=''":''}>Plans</a>
+
+      <!-- Resources dropdown -->
+      <div class="dd-trigger" style="position: relative;">
+        <div style="padding: 9px 13px; border-radius: 9px; font-size: 14.5px; font-weight: 700; color: var(--text-body); cursor: default; user-select: none;">
+          Resources <span class="dd-caret" style="font-size: 10px; color: var(--text-muted);">▾</span>
+        </div>
+        <div class="dd-menu" style="position: absolute; top: 100%; left: 0; padding-top: 12px; width: 290px; z-index: 100;">
+          <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 24px 56px -24px rgba(31,58,14,0.3); padding: 8px; display: flex; flex-direction: column;">
+            <a class="dd-item" href="/features" style="display: flex; gap: 12px; align-items: flex-start; text-decoration: none; padding: 12px 13px; border-radius: 11px; transition: background 0.15s;">
+              <span style="width: 34px; height: 34px; border-radius: 9px; background: var(--green-bg); color: var(--green); font-family: 'Sora',sans-serif; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">≣</span>
+              <span>
+                <span style="display: block; font-size: 14px; font-weight: 600; color: var(--text);">Feature documentation</span>
+                <span style="display: block; font-size: 12.5px; color: var(--text-muted); margin-top: 1px;">The complete capability catalog</span>
+              </span>
+            </a>
+            <a class="dd-item" href="/blog" style="display: flex; gap: 12px; align-items: flex-start; text-decoration: none; padding: 12px 13px; border-radius: 11px; transition: background 0.15s;">
+              <span style="width: 34px; height: 34px; border-radius: 9px; background: var(--green-bg); color: var(--green); font-family: 'Sora',sans-serif; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">B</span>
+              <span><span style="display: block; font-size: 14px; font-weight: 600; color: var(--text);">Blog</span><span style="display: block; font-size: 12.5px; color: var(--text-muted); margin-top: 1px;">Product notes &amp; clinical AI thinking</span></span>
+            </a>
+            <a class="dd-item" href="/knowledge-base" style="display: flex; gap: 12px; align-items: flex-start; text-decoration: none; padding: 12px 13px; border-radius: 11px; transition: background 0.15s;">
+              <span style="width: 34px; height: 34px; border-radius: 9px; background: var(--green-bg); color: var(--green); font-family: 'Sora',sans-serif; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">?</span>
+              <span>
+                <span style="display: block; font-size: 14px; font-weight: 600; color: var(--text);">Knowledge base</span>
+                <span style="display: block; font-size: 12.5px; color: var(--text-muted); margin-top: 1px;">Guides, how-tos &amp; FAQs</span>
+              </span>
+            </a>
+            <a class="dd-item" href="/security" style="display: flex; gap: 12px; align-items: flex-start; text-decoration: none; padding: 12px 13px; border-radius: 11px; transition: background 0.15s;">
+              <span style="width: 34px; height: 34px; border-radius: 9px; background: var(--green-bg); color: var(--green); font-family: 'Sora',sans-serif; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">◇</span>
+              <span><span style="display: block; font-size: 14px; font-weight: 600; color: var(--text);">Security &amp; trust</span><span style="display: block; font-size: 12.5px; color: var(--text-muted); margin-top: 1px;">HIPAA posture &amp; data handling</span></span>
+            </a>
+            <a class="dd-item" href="/design-system" style="display: flex; gap: 12px; align-items: flex-start; text-decoration: none; padding: 12px 13px; border-radius: 11px; transition: background 0.15s;">
+              <span style="width: 34px; height: 34px; border-radius: 9px; background: var(--green-bg); color: var(--green); font-family: 'Sora',sans-serif; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">◈</span>
+              <span><span style="display: block; font-size: 14px; font-weight: 600; color: var(--text);">Style guide</span><span style="display: block; font-size: 12.5px; color: var(--text-muted); margin-top: 1px;">Colors, type, tokens &amp; components</span></span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Company dropdown -->
+      <div class="dd-trigger" style="position: relative;">
+        <div style="padding: 9px 13px; border-radius: 9px; font-size: 14.5px; font-weight: 700; color: var(--text-body); cursor: default; user-select: none;">
+          Company <span class="dd-caret" style="font-size: 10px; color: var(--text-muted);">▾</span>
+        </div>
+        <div class="dd-menu" style="position: absolute; top: 100%; left: 0; padding-top: 12px; width: 210px; z-index: 100;">
+          <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 24px 56px -24px rgba(31,58,14,0.3); padding: 8px; display: flex; flex-direction: column;">
+            <a class="dd-item" href="/company" style="text-decoration: none; padding: 11px 13px; border-radius: 11px; font-size: 14px; font-weight: 700; color: var(--text); transition: background 0.15s;">About us</a>
+            <a class="dd-item" href="/careers" style="text-decoration: none; padding: 11px 13px; border-radius: 11px; font-size: 14px; font-weight: 700; color: var(--text); transition: background 0.15s;">Careers</a>
+            <a class="dd-item" href="/legal" style="text-decoration: none; padding: 11px 13px; border-radius: 11px; font-size: 14px; font-weight: 700; color: var(--text); transition: background 0.15s;">Legal &amp; privacy</a>
+            <a class="dd-item" href="/contact" style="text-decoration: none; padding: 11px 13px; border-radius: 11px; font-size: 14px; font-weight: 700; color: var(--text); transition: background 0.15s;">Contact</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Auth area: toggle + switches between guest and signed-in views -->
+    <div style="display: flex; align-items: center; gap: 12px; flex-shrink: 0;">
+    <button id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode"
+      style="display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--text-body); cursor: pointer; flex-shrink: 0; transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;"
+      onmouseover="this.style.color='var(--green)'; this.style.borderColor='var(--green-border)'; this.style.background='var(--green-bg)'"
+      onmouseout="this.style.color='var(--text-body)'; this.style.borderColor='var(--border)'; this.style.background='transparent'">
+      <Icon name="moon" size={18} class="theme-icon-moon" />
+      <Icon name="sun" size={18} class="theme-icon-sun" />
+    </button>
+    <div id="nav-auth-guest" class="nav-auth" style="display: flex; align-items: center; gap: 12px; flex-shrink: 0;">
+      <a href="/signin" style="font-size: 14.5px; font-weight: 600; color: var(--text); text-decoration: none; padding: 9px 14px;">Sign in</a>
+      <a href="/signup" style="font-size: 14.5px; font-weight: 700; color: #FFFFFF; text-decoration: none; background: #2E6B1A; padding: 10px 18px; border-radius: 999px; transition: background 0.2s ease;"
+         onmouseover="this.style.background='#1F3A0E'" onmouseout="this.style.background='var(--green)'">Get access</a>
+    </div>
+    <div id="nav-auth-user" class="nav-auth" style="display: none; align-items: center; gap: 12px; flex-shrink: 0;">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <div id="nav-user-avatar" style="width: 32px; height: 32px; border-radius: 50%; background: var(--green-bg); border: 1.5px solid var(--green-border); display: flex; align-items: center; justify-content: center; font-family: 'Sora',sans-serif; font-size: 13px; font-weight: 700; color: var(--green);">?</div>
+        <div>
+          <div id="nav-user-name" style="font-size: 13.5px; font-weight: 700; color: var(--text); line-height: 1.2;"></div>
+          <div id="nav-user-role" style="font-size: 11.5px; color: var(--text-muted); line-height: 1.2;"></div>
+        </div>
+      </div>
+      <a href="/api/auth/signout" style="font-size: 13px; font-weight: 600; color: var(--text-muted); text-decoration: none; padding: 8px 12px; border-radius: 9px; border: 1px solid var(--border); transition: color 0.15s, border-color 0.15s;"
+         onmouseover="this.style.color='#8B2020'; this.style.borderColor='#FACDC7'" onmouseout="this.style.color='var(--text-muted)'; this.style.borderColor='var(--border)'">Sign out</a>
+    </div>
+    <button id="nav-burger" class="nav-burger" type="button" aria-label="Open menu" aria-expanded="false"
+      style="display: none; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--text); cursor: pointer; flex-shrink: 0;">
+      <Icon name="menu" size={20} class="burger-open" />
+      <Icon name="x" size={20} class="burger-close" style="display:none" />
+    </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu panel -->
+  <div id="nav-mobile" class="nav-mobile" style="display: none; border-top: 1px solid var(--border); background: var(--surface); padding: 14px 20px 22px;">
+    <div style="display: flex; flex-direction: column;">
+      <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin: 6px 0 4px;">Product</span>
+      <a href="/platform" class="m-link">Platform</a>
+      <a href="/ambient-ai" class="m-link">Ambient AI</a>
+      <a href="/pricing" class="m-link">Plans</a>
+      <a href="/features" class="m-link">Features</a>
+      <a href="/security" class="m-link">Security</a>
+      <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin: 14px 0 4px;">Resources</span>
+      <a href="/blog" class="m-link">Blog</a>
+      <a href="/knowledge-base" class="m-link">Knowledge base</a>
+      <a href="/design-system" class="m-link">Style guide</a>
+      <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin: 14px 0 4px;">Company</span>
+      <a href="/company" class="m-link">About us</a>
+      <a href="/careers" class="m-link">Careers</a>
+      <a href="/contact" class="m-link">Contact</a>
+      <div style="display: flex; gap: 12px; margin-top: 20px;">
+        <a href="/signin" style="flex: 1; text-align: center; font-size: 15px; font-weight: 700; color: var(--text); text-decoration: none; padding: 12px; border-radius: 999px; border: 1px solid var(--border);">Sign in</a>
+        <a href="/signup" style="flex: 1; text-align: center; font-size: 15px; font-weight: 700; color: #FFFFFF; text-decoration: none; background: var(--green); padding: 12px; border-radius: 999px;">Get access</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<style>
+  .nav-burger { display: none; }
+  @media (max-width: 900px) {
+    .nav-center, .nav-auth { display: none !important; }
+    .nav-burger { display: inline-flex !important; }
+  }
+  @media (min-width: 901px) {
+    .nav-mobile { display: none !important; }
+  }
+  .nav-mobile .m-link {
+    font-size: 16px; font-weight: 700; color: var(--text); text-decoration: none;
+    padding: 11px 4px; border-bottom: 1px solid var(--border-2); transition: color 0.15s;
+  }
+  .nav-mobile .m-link:hover { color: var(--green); }
+  .nav-burger:hover { border-color: var(--green-border); color: var(--green); }
+</style>
+
+<script>
+  function getHvUser() {
+    try {
+      const match = document.cookie.match(/(?:^|;\s*)hv_token=([^;]+)/);
+      if (!match) return null;
+      const [, payload] = match[1].split('.');
+      if (!payload) return null;
+      const padded = payload.replace(/-/g, '+').replace(/_/g, '/');
+      return JSON.parse(atob(padded + '=='.slice((padded.length + 3) % 4)));
+    } catch {
+      return null;
+    }
+  }
+
+  const user = getHvUser();
+  const guestEl = document.getElementById('nav-auth-guest');
+  const userEl = document.getElementById('nav-auth-user');
+  const nameEl = document.getElementById('nav-user-name');
+  const roleEl = document.getElementById('nav-user-role');
+  const avatarEl = document.getElementById('nav-user-avatar');
+
+  if (user && user.name) {
+    if (guestEl) guestEl.style.display = 'none';
+    if (userEl) userEl.style.display = 'flex';
+    if (nameEl) nameEl.textContent = user.name;
+    if (roleEl) roleEl.textContent = user.role || '';
+    if (avatarEl) avatarEl.textContent = user.name.charAt(0).toUpperCase();
+  }
+
+  // Mobile menu open/close
+  const burger = document.getElementById('nav-burger');
+  const mobile = document.getElementById('nav-mobile');
+  if (burger && mobile) {
+    const openIcon = burger.querySelector('.burger-open');
+    const closeIcon = burger.querySelector('.burger-close');
+    burger.addEventListener('click', () => {
+      const open = mobile.style.display === 'block';
+      mobile.style.display = open ? 'none' : 'block';
+      burger.setAttribute('aria-expanded', open ? 'false' : 'true');
+      burger.setAttribute('aria-label', open ? 'Open menu' : 'Close menu');
+      if (openIcon) openIcon.style.display = open ? 'inline-block' : 'none';
+      if (closeIcon) closeIcon.style.display = open ? 'none' : 'inline-block';
+    });
+  }
+
+  // Theme toggle — flips <html data-theme> + design-system's data-ds-theme, persists choice.
+  const themeToggle = document.getElementById('theme-toggle');
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      const root = document.documentElement;
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      root.setAttribute('data-ds-theme', next);
+      try { localStorage.setItem('hv-theme', next); } catch (e) {}
+    });
+  }
+</script>

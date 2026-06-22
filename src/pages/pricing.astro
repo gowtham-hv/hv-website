@@ -1,0 +1,161 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const plans = [
+  {
+    name: 'Core',
+    price: 'Contact us',
+    desc: 'Digital records and smart scheduling for clinics that are moving away from paper.',
+    color: 'var(--surface-2)',
+    features: [
+      'Patient registration and full profiles',
+      'Appointment booking with slot management',
+      'Role-based access — every seat sees the right thing',
+      'Every sensitive action audit-logged automatically',
+      'HIPAA-aligned from day one',
+      'Email support',
+    ],
+    cta: 'Get started',
+    ctaStyle: 'background: var(--text); color: var(--bg);',
+  },
+  {
+    name: 'Pro',
+    price: 'Contact us',
+    desc: 'The full AI clinical workspace — so doctors spend the consult with the patient, not the keyboard.',
+    color: 'var(--green-bg)',
+    featured: true,
+    features: [
+      'Everything in Core',
+      'Ambient AI that transcribes and writes the note',
+      'Medical abbreviations expanded inline as you speak',
+      'Notes that never overwrite a clinician\'s edits',
+      'Structured SOAP notes ready at session end',
+      'Lab and document scanning built in',
+      'Staff scheduling and shift coverage',
+      'BAA available',
+      'Priority support',
+    ],
+    cta: 'Book a demo',
+    ctaStyle: 'background: #2E6B1A; color: #FFFFFF;',
+  },
+  {
+    name: 'Enterprise',
+    price: 'Contact us',
+    desc: 'For clinic groups that need advanced AI intelligence, single sign-on, and custom workflows.',
+    color: '#1F3A0E',
+    dark: true,
+    features: [
+      'Everything in Pro',
+      'AI-suggested follow-up questions during consults',
+      'Custom form schemas for your specialties',
+      'Single sign-on (SSO)',
+      'Data residency and compliance options',
+      'Dedicated Customer Success Manager',
+      'SLA-backed uptime guarantee',
+    ],
+    cta: 'Talk to sales',
+    ctaStyle: 'background: var(--green-light); color: #FFFFFF;',
+  },
+];
+
+const comparison = [
+  { name: 'Patient records & scheduling',          c: '✓', p: '✓', e: '✓' },
+  { name: 'All four role workspaces',              c: '✓', p: '✓', e: '✓' },
+  { name: 'Role-based access',                     c: '✓', p: '✓', e: '✓' },
+  { name: 'Audit logging on every action',         c: '✓', p: '✓', e: '✓' },
+  { name: 'HIPAA-aligned posture',                 c: '✓', p: '✓', e: '✓' },
+  { name: 'Ambient AI transcription',              c: '—', p: '✓', e: '✓' },
+  { name: 'Live abbreviation expansion',           c: '—', p: '✓', e: '✓' },
+  { name: 'Structured note generation',            c: '—', p: '✓', e: '✓' },
+  { name: 'Lab & document scanning',               c: '—', p: '✓', e: '✓' },
+  { name: 'Staff scheduling & coverage',           c: '—', p: '✓', e: '✓' },
+  { name: 'BAA available',                         c: '—', p: '✓', e: '✓' },
+  { name: 'Priority support',                      c: '—', p: '✓', e: '✓' },
+  { name: 'AI follow-up suggestions',              c: '—', p: '—', e: '✓' },
+  { name: 'Custom specialty forms',                c: '—', p: '—', e: '✓' },
+  { name: 'Single sign-on (SSO)',                  c: '—', p: '—', e: '✓' },
+  { name: 'Data residency options',                c: '—', p: '—', e: '✓' },
+  { name: 'Dedicated CSM + SLA uptime',            c: '—', p: '—', e: '✓' },
+];
+
+const faqs = [
+  { q: 'How is pricing structured?', a: 'All plans are priced per clinic seat (provider + support staff) per month, with volume discounts for larger teams. Contact us for a custom quote.' },
+  { q: 'Is there a minimum contract?', a: 'Monthly terms have no minimum — cancel anytime. Annual terms are billed up front at a discount. Enterprise agreements are annual with volume tiers.' },
+  { q: 'Do we need to sign a BAA?', a: 'Pro and Enterprise plans include a BAA for covered entities. Core does not include PHI workflows that require a BAA.' },
+  { q: 'Can we migrate from another platform?', a: 'Yes — we have a structured onboarding process. Our implementation team handles data migration and staff training.' },
+  { q: 'What support is included?', a: 'Core includes email support. Pro includes priority support. Enterprise includes a dedicated Customer Success Manager and SLA-backed response times.' },
+];
+---
+<BaseLayout title="Plans & Pricing" active="pricing">
+
+  <!-- HERO -->
+  <header style="position: relative;">
+    <div style="position: absolute; top: -180px; left: -140px; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(140,198,62,0.13) 0%, rgba(140,198,62,0) 65%); pointer-events: none;"></div>
+    <div style="max-width: 1180px; margin: 0 auto; padding: 76px 32px 52px; position: relative; text-align: center;">
+      <div class="anim-fade-up" style="display: inline-flex; background: var(--green-bg); border: 1px solid var(--green-border); color: var(--green); font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 7px 14px; border-radius: 999px;">Plans</div>
+      <h1 class="anim-fade-up-1" style="font-family: 'Sora', sans-serif; font-size: 48px; line-height: 1.08; letter-spacing: -0.025em; font-weight: 700; color: var(--text); margin: 18px 0 0;">Simple plans, <span class="gradient-text">no surprises</span></h1>
+      <p class="anim-fade-up-2" style="font-size: 18px; line-height: 1.6; color: var(--text-body); max-width: 520px; margin: 16px auto 0;">Every plan includes unlimited support-staff seats. You pay for providers, not overhead.</p>
+    </div>
+  </header>
+
+  <!-- PLAN CARDS -->
+  <section style="padding: 32px 0 72px;">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 0 32px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;">
+      {plans.map((plan, i) => (
+        <div class="lift" data-reveal style={`--reveal-delay: ${i * 0.1}s; background: ${plan.color}; border-radius: 22px; padding: 36px 32px; position: relative; overflow: hidden;${plan.featured ? ' border: 2px solid var(--green-light); box-shadow: 0 24px 60px -30px rgba(108,181,45,0.5);' : ' border: 1px solid var(--border);'}`}>
+          {plan.featured && (
+            <div style="position: absolute; top: 18px; right: 18px; font-size: 11px; font-weight: 700; background: var(--green-light); color: #FFFFFF; padding: 4px 10px; border-radius: 999px; letter-spacing: 0.06em; text-transform: uppercase;">Most popular</div>
+          )}
+          <div style={`font-family: 'Sora', sans-serif; font-size: 22px; font-weight: 700; color: ${plan.dark ? '#F4F9EC' : '#141A0E'}; margin-bottom: 6px;`}>{plan.name}</div>
+          <p style={`font-size: 14px; line-height: 1.6; color: ${plan.dark ? '#B9C9A6' : 'var(--text-body)'}; margin: 0 0 24px;`}>{plan.desc}</p>
+          <a href="/contact" style={`display: block; text-align: center; font-size: 15px; font-weight: 700; text-decoration: none; padding: 13px 20px; border-radius: 999px; margin-bottom: 28px; ${plan.ctaStyle}`}>{plan.cta}</a>
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            {plan.features.map(f => (
+              <div style="display: flex; align-items: flex-start; gap: 9px;">
+                <span style={`font-size: 13px; font-weight: 700; color: ${plan.dark ? 'var(--green-light)' : 'var(--green)'}; flex-shrink: 0; margin-top: 1px;`}>✓</span>
+                <span style={`font-size: 14px; color: ${plan.dark ? 'var(--green-bg)' : 'var(--text-body)'}; font-weight: 700;`}>{f}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+    <div style="text-align: center; font-size: 13.5px; color: var(--text-muted); font-weight: 700; margin-top: 24px;">No per-patient charges · Unlimited support-staff seats · Cancel anytime on monthly terms</div>
+  </section>
+
+  <!-- COMPARISON TABLE -->
+  <section style="padding: 56px 0 80px; background: var(--surface-2);">
+    <div style="max-width: 900px; margin: 0 auto; padding: 0 32px;">
+      <h2 style="font-family: 'Sora', sans-serif; font-size: 30px; font-weight: 700; color: var(--text); margin: 0 0 32px; text-align: center;">Feature comparison</h2>
+      <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden;">
+        <div style="display: grid; grid-template-columns: 1fr 80px 80px 100px; gap: 0; padding: 14px 24px; border-bottom: 2px solid var(--border); font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted);">
+          <span>Feature</span><span style="text-align:center;">Core</span><span style="text-align:center;">Pro</span><span style="text-align:center;">Enterprise</span>
+        </div>
+        {comparison.map((row, i) => (
+          <div style={`display: grid; grid-template-columns: 1fr 80px 80px 100px; gap: 0; padding: 13px 24px; font-size: 14px; border-bottom: 1px solid var(--surface-2); ${i % 2 === 0 ? 'background: var(--bg);' : ''}`}>
+            <span style="font-weight: 700; color: var(--text);">{row.name}</span>
+            <span style={`text-align:center; font-weight: 700; color: ${row.c === '✓' ? 'var(--green)' : 'var(--border)'};`}>{row.c}</span>
+            <span style={`text-align:center; font-weight: 700; color: ${row.p === '✓' ? 'var(--green)' : 'var(--border)'};`}>{row.p}</span>
+            <span style={`text-align:center; font-weight: 700; color: ${row.e === '✓' ? 'var(--green)' : 'var(--border)'};`}>{row.e}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section style="padding: 72px 0 96px;">
+    <div style="max-width: 720px; margin: 0 auto; padding: 0 32px;">
+      <h2 style="font-family: 'Sora', sans-serif; font-size: 30px; font-weight: 700; color: var(--text); margin: 0 0 36px; text-align: center;">Common questions</h2>
+      <div style="display: flex; flex-direction: column; gap: 16px;">
+        {faqs.map(faq => (
+          <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px 28px;">
+            <div style="font-family: 'Sora', sans-serif; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 10px;">{faq.q}</div>
+            <p style="font-size: 15px; line-height: 1.65; color: var(--text-body); margin: 0;">{faq.a}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>

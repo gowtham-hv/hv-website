@@ -1,0 +1,311 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+
+const ticker = ['Patient Registration','Appointment Scheduling','Live Transcription','Abbreviation Expansion','SOAP Notes','Prescriptions','Test Orders','Work Scheduling','Audit Logs','OCR Documents'];
+---
+<BaseLayout title="Run the clinic. The paperwork writes itself." active="home">
+
+  <!-- HERO -->
+  <header id="top" style="position: relative; overflow: hidden;">
+    <!-- Ghost watermark -->
+    <div class="ghost-text" style="top: 36px; left: -10px; font-size: 200px;">CARE</div>
+    <!-- Animated mesh orbs -->
+    <div class="orb orb-drift" style="top: -200px; right: -180px; width: 720px; height: 720px; border-radius: 50%; background: radial-gradient(circle, rgba(140,198,62,0.18) 0%, rgba(140,198,62,0) 65%);"></div>
+    <div class="orb orb-float" style="bottom: -260px; left: -220px; width: 640px; height: 640px; border-radius: 50%; background: radial-gradient(circle, rgba(199,160,107,0.12) 0%, rgba(199,160,107,0) 65%);"></div>
+
+    <div style="max-width: 1180px; margin: 0 auto; padding: 84px 32px 100px; display: grid; grid-template-columns: 1.02fr 1fr; gap: 56px; align-items: center; position: relative; z-index: 2;">
+      <div>
+        <div class="anim-fade-up shimmer-border" style="display: inline-flex; align-items: center; gap: 8px; color: var(--green); font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 7px 14px; border-radius: 999px;">
+          <span style="width: 7px; height: 7px; border-radius: 50%; background: var(--green-light); animation: hvPulse 2s ease infinite;"></span>
+          AI-native clinical operations
+        </div>
+        <h1 class="anim-fade-up-1" style="font-family: 'Sora', sans-serif; font-size: 58px; line-height: 1.06; letter-spacing: -0.025em; font-weight: 700; color: var(--text); margin: 22px 0 0;">
+          Run the clinic.<br>The paperwork <span class="gradient-text">writes itself.</span>
+        </h1>
+        <p class="anim-fade-up-2" style="font-size: 19px; line-height: 1.65; color: var(--text-body); max-width: 520px; margin: 22px 0 0;">
+          Healthy Vignettes unifies patient registration, scheduling, and live clinical sessions — with ambient AI that transcribes, expands abbreviations, and drafts SOAP notes while you focus on the patient.
+        </p>
+        <div class="anim-fade-up-3 cta-row" style="display: flex; align-items: center; gap: 14px; margin-top: 34px;">
+          <a href="/contact" class="btn-shine" style="background: #2E6B1A; color: #FFFFFF; font-size: 16px; font-weight: 700; text-decoration: none; padding: 15px 28px; border-radius: 999px; transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;"
+             onmouseover="this.style.background='#2F6113'; this.style.transform='translateY(-2px)'; this.style.boxShadow='0 16px 36px -14px rgba(62,122,30,0.7)'" onmouseout="this.style.background='var(--green)'; this.style.transform=''; this.style.boxShadow=''">Book a demo</a>
+          <a href="/platform" style="color: var(--text); font-size: 16px; font-weight: 700; text-decoration: none; padding: 15px 24px; border-radius: 999px; border: 1.5px solid var(--border); transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;"
+             onmouseover="this.style.borderColor='var(--green-light)'; this.style.background='var(--surface-2)'; this.style.transform='translateY(-2px)'" onmouseout="this.style.borderColor='var(--border)'; this.style.background=''; this.style.transform=''">Explore the platform</a>
+        </div>
+        <div class="anim-fade-up-4" style="display: flex; align-items: center; gap: 20px; margin-top: 30px; font-size: 13.5px; color: var(--text-muted); font-weight: 700;">
+          <span>HIPAA-ready</span>
+          <span style="width: 4px; height: 4px; border-radius: 50%; background: var(--border);"></span>
+          <span>Role-based access</span>
+          <span style="width: 4px; height: 4px; border-radius: 50%; background: var(--border);"></span>
+          <span>Every action audit-logged</span>
+        </div>
+      </div>
+
+      <!-- Live session mock — layered hero visual -->
+      <div class="anim-fade-up-2" style="position: relative; animation: hvFloat 7s ease-in-out infinite;">
+
+        <!-- Ambient glow behind card -->
+        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 340px; height: 340px; border-radius: 50%; background: radial-gradient(circle, rgba(74,155,34,0.18) 0%, rgba(74,155,34,0) 70%); pointer-events: none;"></div>
+
+        <!-- Shadow block -->
+        <div style="position: absolute; inset: 48px -24px -24px 48px; background: #1F3A0E; border-radius: 22px; opacity: 0.07;"></div>
+
+        <!-- Main card -->
+        <div style="position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; box-shadow: 0 32px 80px -32px rgba(20,26,14,0.36); overflow: hidden;">
+
+          <!-- Window chrome -->
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: 13px 18px; border-bottom: 1px solid var(--border-2); background: linear-gradient(to bottom, var(--surface-2), var(--surface-2));">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span style="width: 10px; height: 10px; border-radius: 50%; background: #FBCFC9;"></span>
+              <span style="width: 10px; height: 10px; border-radius: 50%; background: #FDEBC5;"></span>
+              <span style="width: 10px; height: 10px; border-radius: 50%; background: var(--green-border);"></span>
+              <span style="font-family: 'Sora', sans-serif; font-size: 12.5px; font-weight: 600; color: var(--text-body); margin-left: 8px;">Dr. Mehta · Room 3 · Cardiology</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 6px; background: rgba(217,72,43,0.08); border: 1px solid rgba(217,72,43,0.18); border-radius: 999px; padding: 4px 11px;">
+              <span style="width: 7px; height: 7px; border-radius: 50%; background: #D9482B; animation: hvPulse 1.6s ease infinite; flex-shrink: 0;"></span>
+              <span style="font-size: 11px; font-weight: 700; color: #B23A20; letter-spacing: 0.06em;">RECORDING</span>
+            </div>
+          </div>
+
+          <!-- Transcript section -->
+          <div style="padding: 16px 18px 12px; border-bottom: 1px solid var(--surface-2);">
+            <div style="font-size: 10.5px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.09em; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+              Live transcript
+              <span style="display: inline-flex; align-items: center; gap: 4px; background: var(--green-bg); border-radius: 999px; padding: 2px 8px; font-size: 9.5px; font-weight: 700; color: var(--green); border: 1px solid var(--green-border);">AI annotating</span>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 9px;">
+              <div style="display: flex; gap: 8px; align-items: flex-start; animation: hvFadeUp 0.5s ease 0.4s both;">
+                <div style="width: 22px; height: 22px; border-radius: 6px; background: #2E6B1A; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px;">
+                  <span style="font-family: 'Sora', sans-serif; font-size: 9px; font-weight: 800; color: #fff;">Dr</span>
+                </div>
+                <span style="font-size: 13px; color: var(--text-body); line-height: 1.55;">Patient presents with SOB <span style="display: inline-flex; align-items: center; background: var(--green-bg); color: var(--green); font-size: 10px; font-weight: 700; border-radius: 4px; padding: 1px 6px; margin-left: 4px; border: 1px solid var(--green-border);">shortness of breath</span></span>
+              </div>
+              <div style="display: flex; gap: 8px; align-items: flex-start; animation: hvFadeUp 0.5s ease 0.8s both;">
+                <div style="width: 22px; height: 22px; border-radius: 6px; background: #2E6B1A; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px;">
+                  <span style="font-family: 'Sora', sans-serif; font-size: 9px; font-weight: 800; color: #fff;">Dr</span>
+                </div>
+                <span style="font-size: 13px; color: var(--text-body); line-height: 1.55;">HTN <span style="display: inline-flex; background: var(--green-bg); color: var(--green); font-size: 10px; font-weight: 700; border-radius: 4px; padding: 1px 6px; margin: 0 3px; border: 1px solid var(--green-border);">hypertension</span>, BID metoprolol <span style="display: inline-flex; background: var(--green-bg); color: var(--green); font-size: 10px; font-weight: 700; border-radius: 4px; padding: 1px 6px; margin-left: 3px; border: 1px solid var(--green-border);">twice daily</span></span>
+              </div>
+              <div style="display: flex; gap: 8px; align-items: flex-start; animation: hvFadeUp 0.5s ease 1.2s both;">
+                <div style="width: 22px; height: 22px; border-radius: 6px; background: var(--text-muted); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px;">
+                  <span style="font-family: 'Sora', sans-serif; font-size: 9px; font-weight: 800; color: #fff;">Pt</span>
+                </div>
+                <span style="font-size: 13px; color: var(--text-body); line-height: 1.55; font-style: italic;">Chest tightness since yesterday, worse on exertion</span>
+              </div>
+            </div>
+            <!-- Waveform -->
+            <div style="display: flex; align-items: center; gap: 4px; margin-top: 14px; padding: 8px 12px; background: var(--surface-2); border-radius: 8px; border: 1px solid var(--border-2);">
+              {[13,20,26,18,22,15,24,19,16,23,14].map((h, i) => (
+                <span style={`display: inline-block; width: 3px; background: linear-gradient(to top, #2E6B1A, var(--green-light)); border-radius: 2px; height: ${h}px; transform-origin: bottom; animation: hvWave ${[1.1,1.3,1.0,1.4,1.2,0.9,1.35,1.15,1.05,1.25,1.0][i % 11]}s ease infinite; animation-delay: ${i * 0.06}s;`}></span>
+              ))}
+              <span style="font-size: 11.5px; color: var(--text-muted); font-weight: 700; margin-left: 8px; flex-shrink: 0;">Transcribing live...</span>
+            </div>
+          </div>
+
+          <!-- AI draft SOAP note preview -->
+          <div style="padding: 14px 18px; background: linear-gradient(to bottom, var(--surface-2), var(--surface-2)); animation: hvFadeUp 0.5s ease 1.6s both;">
+            <div style="font-size: 10.5px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.09em; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between;">
+              AI draft · SOAP note
+              <span style="font-size: 10px; font-weight: 700; color: var(--green); background: var(--green-bg); border-radius: 4px; padding: 2px 7px; border: 1px solid var(--green-border); animation: hvGlowPulse 2.4s ease infinite;">generating...</span>
+            </div>
+            <div style="display: grid; grid-template-columns: 14px 1fr; gap: 4px 10px;">
+              {[
+                ['S', 'Chest tightness, SOB on exertion, onset yesterday'],
+                ['O', 'BP 128/84 · HR 76 · SpO₂ 98% · Exam pending'],
+                ['A', 'Suspected hypertensive urgency, r/o ACS'],
+              ].map(([letter, text]) => (
+                <>
+                  <span style="font-family: 'Sora', sans-serif; font-size: 12px; font-weight: 800; color: var(--green); line-height: 1.65;">{letter}</span>
+                  <span style="font-size: 12px; color: var(--text-body); line-height: 1.65;">{text}</span>
+                </>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating "saved" chip top-right -->
+        <div style="position: absolute; top: -14px; right: 18px; display: flex; align-items: center; gap: 6px; background: #141A0E; border-radius: 999px; padding: 7px 14px; box-shadow: 0 8px 24px -8px rgba(20,26,14,0.5); animation: hvFadeUp 0.5s ease 2.0s both;">
+          <span style="width: 7px; height: 7px; border-radius: 50%; background: var(--green-light); animation: hvPulse 2.2s ease infinite; flex-shrink: 0;"></span>
+          <span style="font-family: 'Sora', sans-serif; font-size: 11.5px; font-weight: 700; color: #C4D9B0; white-space: nowrap;">HIPAA-safe · all actions logged</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MARQUEE TICKER -->
+  <section style="border-top: 1px solid var(--border-2); border-bottom: 1px solid var(--border-2); background: var(--surface); backdrop-filter: blur(4px); padding: 20px 0; overflow: hidden;" class="marquee-mask marquee-pause">
+    <div class="marquee">
+      {[...ticker, ...ticker].map(item => (
+        <span style="display: inline-flex; align-items: center; gap: 40px; padding: 0 20px; font-size: 13.5px; font-weight: 700; color: var(--text-muted); white-space: nowrap;">
+          {item}
+          <span style="width: 5px; height: 5px; border-radius: 50%; background: var(--green-light);"></span>
+        </span>
+      ))}
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section style="padding: 88px 0 72px; position: relative;">
+    <div data-reveal style="max-width: 1180px; margin: 0 auto; padding: 0 32px; text-align: center;">
+      <div style="display: inline-flex; background: var(--green-bg); border: 1px solid var(--green-border); color: var(--green); font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 7px 14px; border-radius: 999px;">What we build</div>
+      <h2 style="font-family: 'Sora', sans-serif; font-size: 44px; line-height: 1.1; letter-spacing: -0.025em; font-weight: 700; color: var(--text); margin: 18px 0 0;">Healthcare infrastructure,<br>end to end</h2>
+      <p style="font-size: 18px; line-height: 1.6; color: var(--text-body); max-width: 560px; margin: 16px auto 0;">One company building the EHR, the migration tooling, and the hiring platform so clinics can move fast without breaking compliance.</p>
+    </div>
+
+    <div style="max-width: 1180px; margin: 52px auto 0; padding: 0 32px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px;">
+      {[
+        {
+          icon: 'hospital',
+          label: 'EHR Platform',
+          color: 'var(--green)',
+          bg: 'var(--green-bg)',
+          desc: 'A full-featured electronic health record system with ambient AI, SOAP notes, scheduling, patient management, and role-based workflows for every seat in the clinic.',
+          cta: 'Explore the platform',
+          href: '/platform',
+        },
+        {
+          icon: 'arrow-left-right',
+          label: 'Data Migration',
+          color: 'var(--accent-blue-text)',
+          bg: 'var(--accent-blue-bg)',
+          desc: 'Move your clinical data from any legacy EHR to Healthy Vignettes — or between EHR vendors — without data loss, downtime, or compliance risk. We handle the mapping, validation, and cutover.',
+          cta: 'Talk to us',
+          href: '/contact',
+        },
+        {
+          icon: 'users',
+          label: 'Healthcare Hiring',
+          color: 'var(--accent-orange-text)',
+          bg: 'var(--accent-orange-bg)',
+          desc: 'A purpose-built hiring platform for clinical teams. Post roles, screen candidates against credentialing requirements, coordinate interviews, and onboard directly into your EHR workspace.',
+          cta: 'Learn more',
+          href: '/contact',
+        },
+      ].map((s, i) => (
+        <div class="lift glow-hover" data-reveal style={`--reveal-delay: ${i * 0.1}s; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 32px; display: flex; flex-direction: column;`}>
+          <div style={`width: 52px; height: 52px; border-radius: 14px; background: ${s.bg}; color: ${s.color}; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; flex-shrink: 0;`}><Icon name={s.icon} size={26} /></div>
+          <div style={`font-family: 'Sora', sans-serif; font-size: 20px; font-weight: 700; color: ${s.color}; margin-bottom: 10px; letter-spacing: -0.01em;`}>{s.label}</div>
+          <p style="font-size: 14.5px; line-height: 1.7; color: var(--text-body); margin: 0; flex: 1;">{s.desc}</p>
+          <a href={s.href} class="hv-link" style={`margin-top: 22px; font-size: 14px; color: ${s.color};`}>{s.cta} →</a>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- ROLES -->
+  <section style="padding: 96px 0 64px; position: relative;">
+    <div data-reveal style="max-width: 1180px; margin: 0 auto; padding: 0 32px; text-align: center;">
+      <div style="display: inline-flex; background: var(--green-bg); border: 1px solid var(--green-border); color: var(--green); font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 7px 14px; border-radius: 999px;">One platform, every role</div>
+      <h2 style="font-family: 'Sora', sans-serif; font-size: 44px; line-height: 1.1; letter-spacing: -0.025em; font-weight: 700; color: var(--text); margin: 18px 0 0;">Every seat gets a workspace built for it</h2>
+      <p style="font-size: 18px; line-height: 1.6; color: var(--text-body); max-width: 580px; margin: 16px auto 0;">Admin, receptionist, nurse, or doctor — everyone sees exactly what they need.</p>
+    </div>
+    <div style="max-width: 1180px; margin: 48px auto 0; padding: 0 32px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px;">
+      {[
+        { href: '/platform', icon: 'stethoscope', role: 'Doctor', bg: 'var(--green-bg)', color: 'var(--green)', desc: 'Live transcription, SOAP review, prescriptions, and a chart that writes itself during the consult.' },
+        { href: '/platform', icon: 'activity', role: 'Nurse', bg: 'var(--accent-blue-bg)', color: 'var(--accent-blue-text)', desc: 'Department queue, session start, report uploads, and vitals capture in one view.' },
+        { href: '/platform', icon: 'calendar', role: 'Receptionist', bg: 'var(--accent-orange-bg)', color: 'var(--accent-orange-text)', desc: 'Patient registration, appointment booking, rescheduling, and intake — without the friction.' },
+        { href: '/platform', icon: 'settings', role: 'Admin', bg: 'var(--accent-purple-bg)', color: 'var(--accent-purple-text)', desc: 'Departments, slots, staff schedules, permissions, and a full audit trail in one dashboard.' },
+      ].map((r, i) => (
+        <a href={r.href} class="lift" data-reveal style={`--reveal-delay: ${i * 0.08}s; background: ${r.bg}; border-radius: 18px; padding: 28px; text-decoration: none; display: block;`}>
+          <div style={`width: 46px; height: 46px; border-radius: 12px; background: var(--surface); color: ${r.color}; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; box-shadow: 0 6px 16px -8px rgba(var(--shadow-rgb),0.25);`}><Icon name={r.icon} size={24} /></div>
+          <div style={`font-family: 'Sora', sans-serif; font-size: 18px; font-weight: 700; color: ${r.color}; margin-bottom: 8px;`}>{r.role}</div>
+          <p style="font-size: 14px; line-height: 1.6; color: var(--text-body); margin: 0;">{r.desc}</p>
+        </a>
+      ))}
+    </div>
+    <div data-reveal style="text-align: center; margin-top: 40px;">
+      <a href="/platform" class="hv-link" style="font-size: 15px; color: var(--green);">See the full platform →</a>
+    </div>
+  </section>
+
+  <!-- AI SECTION -->
+  <section style="padding: 80px 0; background: var(--surface-2); position: relative; overflow: hidden;">
+    <div class="ghost-text ghost-text-fill" style="bottom: -30px; right: 20px; font-size: 160px;">AI</div>
+    <div style="max-width: 1180px; margin: 0 auto; padding: 0 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; position: relative; z-index: 1;">
+      <div data-reveal="left">
+        <div style="display: inline-flex; background: var(--green-bg); border: 1px solid var(--green-border); color: var(--green); font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 7px 14px; border-radius: 999px;">Ambient AI</div>
+        <h2 style="font-family: 'Sora', sans-serif; font-size: 40px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 700; color: var(--text); margin: 18px 0 0;">More than a scribe. A second set of hands.</h2>
+        <p style="font-size: 17px; line-height: 1.65; color: var(--text-body); margin: 16px 0 0;">Live transcription with inline abbreviation expansion. Conflict-safe autofill that never overwrites your edits. Leading question recommendations. Structured SOAP generation.</p>
+        <div style="display: flex; flex-direction: column; gap: 14px; margin-top: 28px;">
+          {[
+            { icon: 'mic', text: 'Clinicians speak naturally — the chart fills itself.' },
+            { icon: 'shield-check', text: 'Your edits always win. AI never overwrites your work.' },
+            { icon: 'clipboard-list', text: 'Structured notes ready when the session ends.' },
+            { icon: 'file-text', text: 'Lab reports and documents pulled in automatically.' },
+          ].map(item => (
+            <div style="display: flex; align-items: center; gap: 13px; padding: 14px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;"
+                 onmouseover="this.style.borderColor='var(--green-border)'; this.style.boxShadow='0 12px 28px -16px rgba(var(--shadow-rgb),0.35)'; this.style.transform='translateX(3px)'" onmouseout="this.style.borderColor='var(--border)'; this.style.boxShadow='none'; this.style.transform=''">
+              <span style="flex-shrink: 0; width: 38px; height: 38px; border-radius: 10px; background: var(--green-bg); color: var(--green); display: inline-flex; align-items: center; justify-content: center;"><Icon name={item.icon} size={19} /></span>
+              <span style="font-size: 15px; color: var(--text); font-weight: 600; line-height: 1.45;">{item.text}</span>
+            </div>
+          ))}
+        </div>
+        <a href="/ambient-ai" class="hv-link" style="margin-top: 28px; font-size: 15px; color: var(--green);">Explore Ambient AI →</a>
+      </div>
+
+      <div data-reveal="right" class="glow-hover" style="background: var(--surface); border: 1px solid var(--border); border-radius: 18px; box-shadow: 0 20px 56px -24px rgba(var(--shadow-rgb),0.18); overflow: hidden;">
+        <div style="display: flex; align-items: center; justify-content: space-between; padding: 15px 20px; border-bottom: 1px solid var(--border-2); background: var(--surface-2);">
+          <span style="display: inline-flex; align-items: center; gap: 8px; font-family: 'Sora', sans-serif; font-size: 13px; font-weight: 700; color: var(--text);"><span style="color: var(--green); display: inline-flex;"><Icon name="book-open" size={17} /></span>Clinical lexicon</span>
+          <span style="display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 700; color: var(--green); background: var(--green-bg); border: 1px solid var(--green-border); border-radius: 999px; padding: 3px 9px;">
+            <span style="width: 6px; height: 6px; border-radius: 50%; background: var(--green-light); animation: hvPulse 1.8s ease infinite;"></span>Expanding
+          </span>
+        </div>
+        <div style="padding: 6px 20px 2px;">
+          {[
+            { abbr: 'SOB', full: 'shortness of breath' },
+            { abbr: 'HTN', full: 'hypertension' },
+            { abbr: 'BID', full: 'twice daily' },
+            { abbr: 'c/o', full: 'complains of' },
+            { abbr: 'PMH', full: 'past medical history' },
+          ].map(({ abbr, full }, i) => (
+            <div style={`display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--surface-2); animation: hvFadeUp 0.5s ease ${i * 0.1}s both;`}>
+              <code style="font-family: var(--font-mono), 'Geist Mono', monospace; font-size: 13px; font-weight: 600; color: var(--green); background: var(--green-bg); border: 1px solid var(--green-border); padding: 3px 9px; border-radius: 6px; min-width: 50px; text-align: center; flex-shrink: 0;">{abbr}</code>
+              <span style="color: var(--text-muted); font-weight: 700; flex-shrink: 0;">→</span>
+              <span style="font-size: 14px; color: var(--text); font-weight: 600;">{full}</span>
+            </div>
+          ))}
+        </div>
+        <div style="padding: 14px 20px; background: var(--surface-2); border-top: 1px solid var(--border-2); display: flex; align-items: center; gap: 10px;">
+          <span style="font-family: 'Sora', sans-serif; font-size: 21px; font-weight: 800; color: var(--green); flex-shrink: 0;">159+</span>
+          <span style="font-size: 12px; color: var(--text-muted); font-weight: 600; line-height: 1.4;">ISMP-safe entries · sourced from clinical review, not synthetic data</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section style="padding: 96px 0;">
+    <div data-reveal style="max-width: 1180px; margin: 0 auto; padding: 0 32px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; text-align: center;">
+      {[
+        { stat: '4', label: 'Roles on one platform' },
+        { stat: '2+ hrs', label: 'Saved per clinician daily' },
+        { stat: '100%', label: 'Sensitive actions audited' },
+        { stat: 'HIPAA', label: 'Aligned by design' },
+      ].map((s, i) => (
+        <div data-reveal style={`--reveal-delay: ${i * 0.1}s;`}>
+          <div class="gradient-text" style="font-family: 'Sora', sans-serif; font-size: 44px; font-weight: 800; letter-spacing: -0.02em;">{s.stat}</div>
+          <div style="font-size: 14.5px; color: var(--text-muted); font-weight: 700; margin-top: 6px;">{s.label}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="padding: 0 0 104px;">
+    <div data-reveal="scale" style="max-width: 1180px; margin: 0 auto; padding: 0 32px;">
+      <div style="background: #1F3A0E; border-radius: 24px; padding: 72px 56px; text-align: center; position: relative; overflow: hidden;">
+        <div class="bg-grid" style="position: absolute; inset: 0; opacity: 0.4;"></div>
+        <div class="orb orb-drift" style="top: -140px; left: 50%; transform: translateX(-50%); width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(140,198,62,0.28) 0%, rgba(140,198,62,0) 70%);"></div>
+        <h2 style="font-family: 'Sora', sans-serif; font-size: 42px; line-height: 1.12; letter-spacing: -0.02em; font-weight: 700; color: #F4F9EC; margin: 0; position: relative;">Ready to see more?</h2>
+        <p style="font-size: 17px; line-height: 1.65; color: #B9C9A6; margin: 16px auto 0; max-width: 480px; position: relative;">Get access to our full feature catalog, knowledge base, and documentation. No team size questions — just tell us your role.</p>
+        <div style="position: relative; margin-top: 36px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;">
+          <a href="/signup" style="background: var(--green-light); color: #FFFFFF; font-size: 16px; font-weight: 700; text-decoration: none; padding: 15px 30px; border-radius: 999px; transition: transform 0.25s, box-shadow 0.25s;"
+             onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 16px 36px -14px rgba(108,181,45,0.6)'" onmouseout="this.style.transform=''; this.style.boxShadow=''">Request access</a>
+          <a href="/contact" style="background: rgba(255,255,255,0.1); color: #F4F9EC; font-size: 16px; font-weight: 700; text-decoration: none; padding: 15px 30px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,0.18); transition: background 0.25s;"
+             onmouseover="this.style.background='rgba(255,255,255,0.18)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'">Book a demo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>

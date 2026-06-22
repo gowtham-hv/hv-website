@@ -1,0 +1,16 @@
+---
+import { getStories } from '../../lib/storyblok';
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import { marked } from 'marked';
+
+export async function getStaticPaths() {
+  const stories = await getStories('blog/');
+  return stories.map((s: any) => ({ params: { slug: s.slug }, props: { data: s.content } }));
+}
+
+const { data } = Astro.props;
+const html = data.body ? marked.parse(data.body) : '';
+---
+<BlogLayout post={{ data }}>
+  <Fragment set:html={html} />
+</BlogLayout>

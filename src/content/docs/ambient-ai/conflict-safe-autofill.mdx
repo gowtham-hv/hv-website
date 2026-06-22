@@ -1,0 +1,39 @@
+---
+title: How conflict-safe autofill works
+description: Understanding safe patches, conflict cards, and why the AI never silently overwrites a clinician's edit.
+category: Ambient AI
+order: 2
+---
+
+Conflict-safe autofill is the mechanism that lets AI suggestions fill your clinical forms without ever overwriting something you've already written.
+
+## Two types of suggestions
+
+**Safe patches** — suggestions for fields the clinician hasn't edited yet. These apply automatically. You'll see form fields populate as the transcript builds. No action required.
+
+**Conflict patches** — suggestions that would change a field the clinician has already typed in. These never apply silently. Instead, a conflict card appears.
+
+## Conflict cards
+
+A conflict card shows:
+- The field name
+- What you wrote
+- What the AI suggests
+- **Keep** — dismiss this suggestion for the current AI cycle
+- **Override** — replace your text with the AI suggestion
+
+If you choose **Keep**, the AI will not suggest the same change again in this cycle. If new transcript arrives and the AI's view changes, a new card may appear.
+
+## Why human edits are never overwritten
+
+The core invariant: **if a human has typed in a field, the AI cannot touch it without explicit confirmation.**
+
+This is a patient safety design decision, not just a UX preference. A clinician's edit may reflect information the AI doesn't have — something said off-mic, a prior history, a known contraindication. Silently overriding that edit is a clinical risk.
+
+## Realtime vs. end-of-session
+
+Conflict cards appear in real time during the session as new transcript arrives. At the end of the session, any unresolved cards are still visible in the reconcile view — you can decide on them before completing the note.
+
+## Feature flags
+
+Realtime autofill can be toggled via the feature flag `REALTIME_AUTOFILL_ENABLED`. If disabled, AI suggestions are only applied at session end during the reconcile step.

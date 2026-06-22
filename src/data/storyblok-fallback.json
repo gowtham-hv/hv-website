@@ -1,0 +1,977 @@
+[
+  {
+    "name": "Why our AI never overwrites a clinician's note",
+    "slug": "conflict-safe-autofill",
+    "full_slug": "blog/conflict-safe-autofill",
+    "content": {
+      "component": "blogPost",
+      "title": "Why our AI never overwrites a clinician's note",
+      "excerpt": "The design decisions behind conflict-safe autofill — and why \"the human edit always wins\" is a safety feature, not a limitation.",
+      "author": "Dr. Anika Mehta",
+      "authorInitials": "AM",
+      "date": "Jun 12, 2026",
+      "category": "Clinical AI",
+      "readTime": "8 min read",
+      "featured": true,
+      "body": "When we started building the AI autofill layer for Healthy Vignettes, the tempting design was also the naive one: let the AI fill in the form, and if the clinician disagrees, they can just edit it.\n\nWe shipped that for about two weeks before we realised it was wrong.\n\n## The problem with overwrite-as-default\n\nImagine a doctor is midway through documenting a consultation. They type \"patient denies chest pain\" in the presenting complaint field. Two seconds later, the AI — processing the most recent transcript line — patches the field to \"chest tightness and palpitations.\"\n\nThe clinician glances down. The field says chest tightness. They nod and move on.\n\nExcept they wrote \"denies chest pain.\" The AI disagreed. The AI won. And nobody noticed.\n\nIn clinical software, that's not a UX bug. It's a patient safety risk.\n\n## What conflict-safe autofill actually means\n\nThe rule we settled on is simple: **if a human has typed something, the AI cannot touch it.**\n\nWhen the AI generates a suggestion for a field the clinician has already edited, instead of overwriting it, a \"conflict card\" appears at the top of the form. It shows:\n\n- What the clinician wrote\n- What the AI suggests\n- Two buttons: **Keep** (dismiss the suggestion for this cycle) or **Override** (replace with the AI value)\n\nThe clinician is always in control. The AI is always making a case, not a decision.\n\n## Safe patches vs. conflict patches\n\nWe distinguish between two kinds of AI suggestions:\n\n**Safe patches** are suggestions to fields the clinician hasn't touched yet. These apply automatically — they're just filling in blank space. No card, no prompt.\n\n**Conflict patches** are suggestions that would change something the clinician has already written. These always surface a card. They never apply silently.\n\nThe result is an autofill experience that's genuinely helpful — AI fills the easy stuff, and flags the interesting differences — without ever surprising a clinician with an edit they didn't make.\n\n## Why \"the human always wins\" is a feature\n\nSome people ask: \"What if the AI is right and the doctor is wrong?\" \n\nThe answer is: that's the doctor's call. The AI doesn't know what happened in that room. The transcript is a transcription, not a clinical record. The doctor's edit might reflect context the AI doesn't have — something said off-mic, a prior consultation, a patient's known allergy.\n\nWe built the AI to **assist judgment**, not to **replace it**. The conflict card exists so the AI can say \"I noticed something\" without shouting over the clinician to fix it.\n\n## What this looks like in practice\n\nDuring a live session, you'll see the AI steadily filling fields as the transcript builds. Fields you haven't touched fill in; you can glance at them and keep moving. If you've written something yourself, that field is yours. The AI will only surface a card if it has a meaningfully different suggestion.\n\nAt the end of a session, any unresolved conflict cards are still there — you can decide whether to accept or dismiss them before completing the note.\n\nThe goal is a form that's 90% done before you pick up the keyboard, with every AI decision visible and reversible.\n\n---\n\n*Conflict-safe autofill is available on Pro and Enterprise plans. [See all AI features →](/features#ambient-ai)*",
+      "glyph": "SOAP",
+      "coverColor": "linear-gradient(135deg, #1F3A0E 0%, #2F5417 100%)"
+    }
+  },
+  {
+    "name": "Introducing structured SOAP notes",
+    "slug": "soap-notes-launch",
+    "full_slug": "blog/soap-notes-launch",
+    "content": {
+      "component": "blogPost",
+      "title": "Introducing structured SOAP notes",
+      "excerpt": "Subjective, Objective, Assessment, Plan — four discrete fields alongside your narrative notes, auto-generated from the transcript and reviewable before you complete the session.",
+      "author": "Healthy Vignettes Team",
+      "authorInitials": "HV",
+      "date": "Jun 5, 2026",
+      "category": "Product",
+      "readTime": "5 min read",
+      "featured": false,
+      "body": "We've shipped structured SOAP notes to all Pro and Enterprise accounts.\n\nHere's what's new, what didn't change, and why we built it this way.\n\n## What's new\n\nEvery consultation now has four additional fields alongside the existing narrative note:\n\n- **Subjective** — the patient's reported symptoms and history\n- **Objective** — clinician observations, vitals, exam findings\n- **Assessment** — diagnosis and clinical reasoning\n- **Plan** — next steps, prescriptions, referrals, follow-up\n\nThese fields are populated by the AI at the end of the session using the transcript, session vitals, nurse-captured forms, and any test orders created during the consult.\n\n## The session-end review dialog\n\nWhen a doctor clicks **Complete Session**, instead of a simple confirmation, a SOAP review dialog now opens.\n\nThe dialog shows the AI-generated SOAP draft. The doctor can:\n\n1. **Accept as-is** — save the SOAP and complete the session\n2. **Edit** — modify any of the four fields before saving\n3. **Regenerate** — ask the AI for a fresh draft (useful if the first attempt missed something)\n4. **Skip** — complete the session without a SOAP note\n\nNothing is forced. SOAP is additive — it enriches the record but doesn't replace the narrative note.\n\n## What didn't change\n\nThe free-text narrative consult note is exactly as it was. SOAP is a parallel structure. If your workflow doesn't include SOAP, nothing about your session flow changes.\n\nExisting consultations are unaffected. The new fields simply remain empty for completed sessions that predate this release.\n\n## Why we built it this way\n\nThe clinical community is split on SOAP. Some doctors find structured documentation genuinely useful for clarity and handoffs. Others prefer narrative. We didn't want to pick a side.\n\nThe additive design means:\n- Clinics that want SOAP get it, auto-populated, with a review step\n- Clinics that don't want it don't have to think about it\n- Either way, the narrative note is the canonical record\n\nThe session-end review dialog was the critical piece. Generating SOAP silently in the background and storing it without a clinician ever seeing it felt wrong — especially given how much variation there is in what \"assessment\" means to different specialties. The review step makes the AI's role visible and the doctor's sign-off explicit.\n\n## Abbreviation annotation in SOAP generation\n\nOne detail worth calling out: the SOAP generation uses the same annotated transcript we use for form autofill. Every abbreviation is already expanded before the LLM sees the text — so the AI is working with \"shortness of breath\" and \"hypertension\", not \"SOB\" and \"HTN\".\n\nThis consistently produces more coherent SOAP output, especially for specialties that rely heavily on clinical shorthand.\n\n---\n\n*SOAP notes are available on Pro and Enterprise plans. Apply migration v48 to enable the new fields. [See all features →](/features#documentation)*",
+      "glyph": "S·O·A·P",
+      "coverColor": "linear-gradient(135deg, #2F5417 0%, #3E7A1E 100%)"
+    }
+  },
+  {
+    "name": "Signing in with OTP",
+    "slug": "otp-sign-in",
+    "full_slug": "docs/account-security/otp-sign-in",
+    "content": {
+      "component": "docArticle",
+      "title": "Signing in with OTP",
+      "description": "How OTP-verified sign-in works and how to troubleshoot login issues.",
+      "category": "Account & security",
+      "order": "1",
+      "body": "Every sign-in to Healthy Vignettes requires a one-time password (OTP) verification step. There is no password-only access to patient data.\n\n## How sign-in works\n\n1. Enter your email and password.\n2. The system sends a one-time password to your registered contact.\n3. Enter the OTP to complete sign-in.\n4. You're routed to your role's dashboard (admin, receptionist, nurse, or doctor).\n\nBehind the scenes, your session token is AES-encrypted and sent on each request — and every sign-in (OTP verification) is recorded in the audit log.\n\n## Troubleshooting\n\n**Didn't receive the OTP?**\n- Check the contact method on file with your admin.\n- Wait a moment and request a new code.\n\n**OTP expired?**\n- Codes are time-limited. Request a fresh one and enter it promptly.\n\n**Locked out?**\n- Contact your clinic admin to confirm your account is active and your contact details are correct.\n\n## Why OTP is required\n\nFor HIPAA-aligned access control, a password alone is not enough to reach PHI. OTP adds a second factor on every login, and the audit log records each verified sign-in.\n\nSee also: [Session timeout and automatic logout](/knowledge-base/account-security/session-timeout)."
+    }
+  },
+  {
+    "name": "How we keep PHI out of logs",
+    "slug": "phi-safe-logging",
+    "full_slug": "docs/account-security/phi-safe-logging",
+    "content": {
+      "component": "docArticle",
+      "title": "How we keep PHI out of logs",
+      "description": "Our logging posture — what's recorded, what's never recorded, and why.",
+      "category": "Account & security",
+      "order": "3",
+      "body": "Protected Health Information (PHI) must never leak into application logs or error reports. Healthy Vignettes is built so that logs capture *intent*, not *content*.\n\n## What is logged\n\n- The **action** taken (e.g. \"consult note updated\", \"appointment rescheduled\")\n- The **user** who performed it\n- The **timestamp**\n- The affected **resource ID** (e.g. visit #4821)\n- A **request ID** (`X-Request-Id`) that links the log entry to the API call for traceability\n\n## What is never logged\n\n- The **content** of clinical notes, transcripts, or SOAP fields\n- Patient demographics in error payloads\n- Any PHI in log streams\n\nLogger and audit utilities enforce this — error envelopes are structured to exclude PHI by design.\n\n## Audit log vs. application log\n\n- The **audit log** is the reviewable, admin-facing record of sensitive actions. See [Reviewing audit logs](/knowledge-base/administration/audit-logs).\n- **Application logs** are for engineers debugging the system — and are held to the same no-PHI standard.\n\n## Request IDs\n\nEvery request returns an `X-Request-Id`. If something goes wrong, support can trace the exact request through the logs using that ID — without ever needing the patient's data."
+    }
+  },
+  {
+    "name": "Session timeout and automatic logout",
+    "slug": "session-timeout",
+    "full_slug": "docs/account-security/session-timeout",
+    "content": {
+      "component": "docArticle",
+      "title": "Session timeout and automatic logout",
+      "description": "How idle sessions are automatically ended for HIPAA compliance, and how to configure the timeout.",
+      "category": "Account & security",
+      "order": "2",
+      "body": "To protect patient data on shared or unattended devices, Healthy Vignettes automatically logs out idle sessions.\n\n## How it works\n\nThe **SessionIdleGuard** watches for activity. After a configurable period with no interaction, the session is terminated and you're returned to the sign-in screen. Any unsaved work prompts before logout where possible.\n\n## Configuring the timeout\n\nAdmins set the idle timeout in **Settings → Security**. The default is 30 minutes. Shorter windows are recommended for clinics with shared workstations at the front desk.\n\n## Why this matters\n\nA clinician who walks away from a logged-in workstation is a common real-world PHI exposure risk. Automatic logout closes that gap without relying on staff to remember to sign out.\n\n## Staying signed in during a session\n\nActive use — typing, clicking, recording a session — counts as activity and keeps the session alive. The timeout only triggers after genuine inactivity.\n\nSee also: [Signing in with OTP](/knowledge-base/account-security/otp-sign-in)."
+    }
+  },
+  {
+    "name": "Reviewing audit logs",
+    "slug": "audit-logs",
+    "full_slug": "docs/administration/audit-logs",
+    "content": {
+      "component": "docArticle",
+      "title": "Reviewing audit logs",
+      "description": "How to access and interpret the audit trail for compliance and security review.",
+      "category": "Administration",
+      "order": "1",
+      "body": "Every sensitive action in Healthy Vignettes is automatically logged. Admins can review these logs at any time.\n\n## Accessing audit logs\n\nNavigate to **Admin → Audit logs**.\n\nYou'll see a reverse-chronological list of all logged actions across the clinic, with:\n- **Action** — what was done (e.g. \"Patient profile updated\", \"Appointment rescheduled\")\n- **User** — who performed the action\n- **Timestamp** — exact date and time\n- **Resource ID** — the affected record's identifier\n\n## What gets logged\n\nAll sensitive actions are logged, including:\n- Patient record creates and updates\n- Appointment creates, edits, and cancellations\n- Session starts and completions\n- Report uploads\n- Consult note, prescription, and test order creates\n- OTP verifications (sign-in events)\n- Permission changes\n- Audit log views (meta-logging)\n\n## Filtering\n\nUse the date range filter and role filter to narrow results. You can search by user email or resource type.\n\n## Export\n\nClick **Export CSV** to download the audit log for a given date range. This is suitable for compliance review and BAA reporting.\n\n## What is not logged\n\n- The content of clinical notes (to avoid PHI in log streams)\n- Read-only page views (e.g. viewing a patient profile is not logged; only changes are)\n\nFor a full description of our logging posture and HIPAA alignment, see the [Security page](/security)."
+    }
+  },
+  {
+    "name": "Managing departments and sub-departments",
+    "slug": "departments",
+    "full_slug": "docs/administration/departments",
+    "content": {
+      "component": "docArticle",
+      "title": "Managing departments and sub-departments",
+      "description": "How to create and configure your clinic's department structure.",
+      "category": "Administration",
+      "order": "2",
+      "body": "Departments are the organisational backbone of the scheduling system. Patients are booked into departments, doctors are assigned to departments, and nurses see a department-scoped queue.\n\n## Creating a department\n\n1. Admin → **Departments → New department**.\n2. Enter the department name (e.g. \"General Practice\").\n3. Save.\n\n## Adding sub-departments\n\nSub-departments let you route within a department (e.g. General Practice → Paediatrics, GP → Geriatrics).\n\n1. Open the department.\n2. Click **Add sub-department**.\n3. Name and save.\n\nWhen a receptionist books an appointment, they can select the sub-department for finer routing.\n\n## Assigning doctors to departments\n\n1. Admin → **Staff → [Doctor name] → Departments**.\n2. Add the relevant department(s).\n3. A doctor can belong to multiple departments.\n\nDoctors only appear in the slot calendar for departments they're assigned to.\n\n## Department-scoped queues\n\nNurses see only the patients in their assigned department(s). This ensures each care team sees only their workload."
+    }
+  },
+  {
+    "name": "Managing permissions",
+    "slug": "permissions",
+    "full_slug": "docs/administration/permissions",
+    "content": {
+      "component": "docArticle",
+      "title": "Managing permissions",
+      "description": "How role-based access control works and how to manage what each role can do.",
+      "category": "Administration",
+      "order": "4",
+      "body": "Access in Healthy Vignettes is governed by role-based permissions, enforced at every API route — not just hidden in the UI.\n\n## The role model\n\nFour roles, each with a purpose-built scope:\n\n- **Admin** — full clinic configuration, audit logs, permissions.\n- **Receptionist** — patient registration and appointment management.\n- **Nurse** — department-scoped sessions, vitals, report uploads.\n- **Doctor** — full clinical workspace, SOAP, prescriptions, orders.\n\nSee [Roles and permissions](/knowledge-base/getting-started/roles-and-permissions) for the full breakdown.\n\n## How enforcement works\n\nAuth middleware attaches the user's ID and role to every request. Each route checks the role before doing anything. A user cannot reach data outside their role even by calling the API directly — the UI is not the security boundary.\n\n## Changing permissions\n\nAdmins manage roles in **Admin → Permissions**. Assign or change a staff member's role; changes take effect on their next sign-in.\n\n## Audit trail\n\nPermission changes are themselves recorded in the audit log, so there's always a record of who changed access and when. See [Reviewing audit logs](/knowledge-base/administration/audit-logs)."
+    }
+  },
+  {
+    "name": "Work scheduling and coverage",
+    "slug": "work-scheduling-and-coverage",
+    "full_slug": "docs/administration/work-scheduling-and-coverage",
+    "content": {
+      "component": "docArticle",
+      "title": "Work scheduling and coverage",
+      "description": "Set up staffing templates, assign shifts, log exceptions, and monitor coverage in real time.",
+      "category": "Administration",
+      "order": "3",
+      "body": "The work scheduling system lets admins plan staffing and see, at a glance, whether the clinic is adequately covered.\n\n## The building blocks\n\n**Templates** — define repeating weekly staffing patterns per department in **Admin → Work schedule → Templates**.\n\n**Requirements** — specify how many of each role you need staffed per shift window.\n\n**Assignments** — assign specific doctors and nurses to shifts.\n\n**Exceptions** — log leave, training, or other one-off changes that override the template.\n\n## Coverage summary and snapshot\n\nThe coverage dashboard compares **staffed vs. required** headcount for each shift. A snapshot shows the current state; the summary shows it across a date range. This is how you spot an understaffed Tuesday before it happens — not after.\n\n## Slot-window validation\n\nOn Enterprise plans, appointment booking checks against active schedule windows, so you can't book patients into shifts with no one rostered. See [Slots and availability](/knowledge-base/scheduling/slots-and-availability).\n\n## Typical setup flow\n\n1. Create a template for each department.\n2. Add staffing requirements to the template.\n3. Assign staff to the shift windows.\n4. Log exceptions as they come up (leave, training).\n5. Review the coverage snapshot regularly."
+    }
+  },
+  {
+    "name": "Clinical abbreviation expansion explained",
+    "slug": "abbreviation-expansion",
+    "full_slug": "docs/ambient-ai/abbreviation-expansion",
+    "content": {
+      "component": "docArticle",
+      "title": "Clinical abbreviation expansion explained",
+      "description": "How the ISMP-safe lexicon expands abbreviations inline during live recording and before AI processing.",
+      "category": "Ambient AI",
+      "order": "1",
+      "body": "Healthy Vignettes automatically expands clinical abbreviations during live transcription and before every AI processing step. This page explains how it works, what's in the lexicon, and how to handle ambiguous cases.\n\n## What it does\n\nDuring a live session, as the transcript streams in line by line, the system scans each line against the clinical abbreviation lexicon. When a match is found:\n\n- The expansion appears inline in the transcript next to the abbreviated term\n- An **Abbreviation Expansion Panel** on the side shows all expanded terms for the session\n- The annotated transcript (with expansions) is what gets sent to the AI — not the raw text\n\n**Example:**\n\n> Dr.: \"Patient c/o SOB and HTN, on BID metoprolol\"\n\nBecomes:\n\n> Dr.: \"Patient **complains of** SOB[shortness of breath] and HTN[hypertension], on BID[twice daily] metoprolol\"\n\n## The lexicon\n\nThe lexicon is sourced from:\n- **ISMP (Institute for Safe Medication Practices)** — high-risk abbreviations and error-prone terms\n- **WashU clinical style guide** — standard clinical shorthand\n- **Jyothi schema** — additional common terms from clinical review\n\nThe current version (v1) contains **159+ entries**. It is not synthetically generated — every entry has been reviewed for clinical accuracy.\n\n## Why this matters for AI accuracy\n\nClinical LLMs struggle with unexpanded abbreviations. \"BID\" might be parsed as a noun rather than a dosing frequency. \"c/o\" might be missed entirely.\n\nBy annotating the transcript **before** sending it to GPT-4o, we consistently get more accurate form extraction and SOAP generation.\n\n## Ambiguous abbreviations\n\nSome abbreviations are context-dependent (e.g. \"MS\" can mean multiple sclerosis or morphine sulphate). When the system detects an ambiguous token:\n\n1. A **resolution dialog** appears, showing the possible expansions\n2. The doctor selects the correct one\n3. The confirmed expansion is persisted for the rest of the session\n\nThis is the v1.1 feature (June 2026). Previously, ambiguous tokens would use the most common expansion silently.\n\n## After recording stops\n\nWhen the doctor clicks **Stop recording**, the annotated transcript is:\n1. Persisted to the session store\n2. Saved to localStorage as a fallback\n3. Upserted to the MySQL `transcriptions` table\n\nThe annotation is permanent — it travels with the session record."
+    }
+  },
+  {
+    "name": "How conflict-safe autofill works",
+    "slug": "conflict-safe-autofill",
+    "full_slug": "docs/ambient-ai/conflict-safe-autofill",
+    "content": {
+      "component": "docArticle",
+      "title": "How conflict-safe autofill works",
+      "description": "Understanding safe patches, conflict cards, and why the AI never silently overwrites a clinician's edit.",
+      "category": "Ambient AI",
+      "order": "2",
+      "body": "Conflict-safe autofill is the mechanism that lets AI suggestions fill your clinical forms without ever overwriting something you've already written.\n\n## Two types of suggestions\n\n**Safe patches** — suggestions for fields the clinician hasn't edited yet. These apply automatically. You'll see form fields populate as the transcript builds. No action required.\n\n**Conflict patches** — suggestions that would change a field the clinician has already typed in. These never apply silently. Instead, a conflict card appears.\n\n## Conflict cards\n\nA conflict card shows:\n- The field name\n- What you wrote\n- What the AI suggests\n- **Keep** — dismiss this suggestion for the current AI cycle\n- **Override** — replace your text with the AI suggestion\n\nIf you choose **Keep**, the AI will not suggest the same change again in this cycle. If new transcript arrives and the AI's view changes, a new card may appear.\n\n## Why human edits are never overwritten\n\nThe core invariant: **if a human has typed in a field, the AI cannot touch it without explicit confirmation.**\n\nThis is a patient safety design decision, not just a UX preference. A clinician's edit may reflect information the AI doesn't have — something said off-mic, a prior history, a known contraindication. Silently overriding that edit is a clinical risk.\n\n## Realtime vs. end-of-session\n\nConflict cards appear in real time during the session as new transcript arrives. At the end of the session, any unresolved cards are still visible in the reconcile view — you can decide on them before completing the note.\n\n## Feature flags\n\nRealtime autofill can be toggled via the feature flag `REALTIME_AUTOFILL_ENABLED`. If disabled, AI suggestions are only applied at session end during the reconcile step."
+    }
+  },
+  {
+    "name": "Lab document OCR and extraction",
+    "slug": "lab-document-ocr",
+    "full_slug": "docs/ambient-ai/lab-document-ocr",
+    "content": {
+      "component": "docArticle",
+      "title": "Lab document OCR and extraction",
+      "description": "How the four-pass OCR pipeline turns uploaded lab PDFs into structured results.",
+      "category": "Ambient AI",
+      "order": "4",
+      "body": "When you upload a lab report or clinical document, Healthy Vignettes extracts structured data from it using a layered OCR pipeline. This article explains how it works.\n\n## The four-pass pipeline\n\nThe system tries progressively more capable methods, stopping when it has a confident result:\n\n1. **pdfplumber** — fast text extraction for clean, text-based PDFs.\n2. **AWS Textract** — OCR for scanned or image-based documents.\n3. **Textract + preprocessing** — image cleanup (deskew, contrast) then Textract again, for low-quality scans.\n4. **GPT-4o Vision** — vision-model extraction for the hardest layouts and handwriting.\n\nEach pass improves fidelity, so even a poorly-scanned fax can yield structured output.\n\n## What gets extracted\n\nFor lab documents, the pipeline extracts:\n- Test names\n- Values and units\n- Reference ranges\n\nThese are structured and linked to the patient record.\n\n## Abbreviation annotation on OCR text\n\nBefore the extracted text is sent to the LLM for structuring, it passes through the same ISMP-safe abbreviation annotation used for transcripts. This keeps terminology consistent across transcribed and OCR'd content. See [Clinical abbreviation expansion](/knowledge-base/ambient-ai/abbreviation-expansion).\n\n## Uploading a document\n\nNurses and doctors upload reports from the patient profile or during a session. The document is linked to the patient (and the session, if uploaded during one)."
+    }
+  },
+  {
+    "name": "Leading question recommendations",
+    "slug": "leading-questions",
+    "full_slug": "docs/ambient-ai/leading-questions",
+    "content": {
+      "component": "docArticle",
+      "title": "Leading question recommendations",
+      "description": "How the AI surfaces suggested questions during a consult to reduce missed findings.",
+      "category": "Ambient AI",
+      "order": "5",
+      "body": "Leading questions are contextual prompts the AI surfaces during a live session to help clinicians cover everything relevant — without interrupting the flow of the consult.\n\n## How it works\n\nAs the transcript builds and clinical form fields fill in, the system looks for gaps — incomplete fields, or areas the conversation hasn't touched. It then recommends questions the clinician might want to ask.\n\nThese recommendations refresh as the consult progresses.\n\n## Why it's a safety feature\n\nMissed history is a common source of clinical error. Leading questions act as a gentle, context-aware checklist — surfacing \"you haven't asked about X\" without being prescriptive about how to practise medicine.\n\n## Staying out of the way\n\nRecommendations are suggestions, never requirements. The clinician decides what's relevant. Nothing is forced into the note based on a leading question.\n\n## Availability\n\nLeading question recommendations are available on the Enterprise plan, and can be toggled with the `LEADING_QUESTION_DYNAMIC_ENABLED` feature flag."
+    }
+  },
+  {
+    "name": "Editing and saving the SOAP review",
+    "slug": "soap-review-flow",
+    "full_slug": "docs/ambient-ai/soap-review-flow",
+    "content": {
+      "component": "docArticle",
+      "title": "Editing and saving the SOAP review",
+      "description": "How the session-end SOAP review dialog works — generating, editing, and signing off on structured notes.",
+      "category": "Ambient AI",
+      "order": "3",
+      "body": "When you click **Complete Session**, instead of a simple confirmation dialog, a SOAP review screen opens. Here's how to use it.\n\n## What you'll see\n\nThe dialog shows four text areas:\n\n| Field | What it contains |\n|-------|-----------------|\n| **Subjective** | Patient-reported symptoms, history, complaints |\n| **Objective** | Exam findings, vitals, observations |\n| **Assessment** | Your diagnosis and clinical reasoning |\n| **Plan** | Next steps: prescriptions, referrals, follow-up |\n\nIf the session had a transcript, these are pre-filled by the AI. If not, they're blank and you can type directly.\n\n## What the AI uses to generate SOAP\n\nThe AI uses:\n- The full annotated transcript (with abbreviations expanded)\n- Vitals and nurse-captured form data from the session\n- Any test orders created during the consult\n- The `clinical_context` field in the SOAP_NOTE schema\n\nThis is why SOAP output is generally richer than what you'd get from transcript alone.\n\n## Editing the draft\n\nClick into any field and edit freely. The AI draft is just a starting point — everything is editable before you save.\n\n## Regenerating\n\nIf the draft misses something significant, click **Regenerate**. A fresh SOAP will be generated from the same source data. You can regenerate as many times as you need.\n\n## Skipping SOAP\n\nClick **Skip** to complete the session without saving a SOAP note. The narrative consult note is unaffected.\n\n## Saving and completing\n\nClick **Save SOAP & complete session** to:\n1. Persist the four SOAP fields to the `consult_notes` record\n2. Mark the visit status as **fulfilled**\n\nThe SOAP fields can be reviewed in the patient's consultation history.\n\n## Important: SOAP is additive\n\nSOAP notes do not replace narrative consult notes. Both exist independently. If your workflow uses only narrative notes, nothing about your session flow changes."
+    }
+  },
+  {
+    "name": "BAA and compliance",
+    "slug": "baa-and-compliance",
+    "full_slug": "docs/billing-plans/baa-and-compliance",
+    "content": {
+      "component": "docArticle",
+      "title": "BAA and compliance",
+      "description": "When you need a Business Associate Agreement, and what compliance options are available.",
+      "category": "Billing & plans",
+      "order": "2",
+      "body": "For covered entities handling Protected Health Information (PHI), a Business Associate Agreement (BAA) is a HIPAA requirement when working with a vendor like Healthy Vignettes.\n\n## Which plans include a BAA\n\n- **Core** — does not include PHI workflows that require a BAA.\n- **Pro** — BAA available.\n- **Enterprise** — BAA included, plus additional compliance options.\n\n## Requesting a BAA\n\nContact us at [info@healthyvignettes.com](mailto:info@healthyvignettes.com) or through your account manager. We'll provide the agreement for review by your compliance team.\n\n## What our compliance posture covers\n\n- **Encryption** — AES-256 at rest, TLS 1.3 in transit.\n- **Access control** — role-based, OTP-verified sign-in, session idle timeout.\n- **Audit logging** — 100% of sensitive actions recorded and reviewable.\n- **PHI-safe logging** — no PHI in error payloads or log streams. See [How we keep PHI out of logs](/knowledge-base/account-security/phi-safe-logging).\n\n## Enterprise compliance options\n\nEnterprise customers can additionally request:\n- SSO integration\n- Data residency options\n- Dedicated compliance review\n\nFor the full security overview, see the [Security page](/security)."
+    }
+  },
+  {
+    "name": "Understanding your plan",
+    "slug": "understanding-your-plan",
+    "full_slug": "docs/billing-plans/understanding-your-plan",
+    "content": {
+      "component": "docArticle",
+      "title": "Understanding your plan",
+      "description": "What's included in Core, Pro, and Enterprise — and how to choose.",
+      "category": "Billing & plans",
+      "order": "1",
+      "body": "Healthy Vignettes comes in three editions. This article summarises what each includes so you can pick the right one.\n\n## Core\n\nFor smaller clinics getting started with digital records and scheduling.\n\n- Patient registration & profiles\n- Appointment booking & management\n- Receptionist & admin workspaces\n- Role-based access control and full audit logging\n- HIPAA-aligned posture and session idle timeout\n\n## Pro\n\nFor growing clinics that want AI transcription and the full clinical workspace. Everything in Core, plus:\n\n- Live transcription (WhisperX)\n- Clinical abbreviation expansion (ISMP lexicon)\n- Conflict-safe realtime autofill\n- Structured SOAP notes + session-end review\n- Lab document OCR pipeline\n- Work scheduling & coverage\n- Consult notes, prescriptions, test orders, treatments\n- BAA available\n\n## Enterprise\n\nFor large clinic groups needing SSO, advanced AI, and custom workflows. Everything in Pro, plus:\n\n- Leading question recommendations\n- Form-enriched SOAP generation\n- Abbreviation resolution dialog\n- Slot-window coverage validation\n- SSO support and data residency options\n- Custom form schema registry\n- Dedicated Customer Success Manager and SLA-backed uptime\n\n## Choosing\n\nIf you need ambient AI documentation, you'll want **Pro** or above. If you're a multi-site group with SSO and compliance requirements, **Enterprise** is the fit. See full details on the [Plans page](/pricing), or [book a demo](/contact) to talk it through."
+    }
+  },
+  {
+    "name": "Documenting a consultation",
+    "slug": "documenting-a-consult",
+    "full_slug": "docs/getting-started/documenting-a-consult",
+    "content": {
+      "component": "docArticle",
+      "title": "Documenting a consultation",
+      "description": "From live transcript to prescriptions, test orders, and a signed SOAP note — the full doctor workflow.",
+      "category": "Getting started",
+      "order": "3",
+      "body": "The doctor workspace brings the entire consult into one screen. Here's the end-to-end flow from starting a session to completing the note.\n\n## 1. Start the session\n\nOpen the patient from your queue and the session begins. Live transcription starts capturing audio, and the transcript streams in line by line.\n\n## 2. Let the transcript drive the note\n\nAs you speak, two things happen automatically:\n\n- **Abbreviations expand inline** — `SOB` becomes shortness of breath, `BID` becomes twice daily. See [Clinical abbreviation expansion](/knowledge-base/ambient-ai/abbreviation-expansion).\n- **Clinical form fields autofill** from the transcript context, using conflict-safe rules so your own edits are never overwritten. See [Conflict-safe autofill](/knowledge-base/ambient-ai/conflict-safe-autofill).\n\n## 3. Add orders during the consult\n\nFrom the same workspace you can create:\n\n- **Prescriptions** — medication, dose, frequency, duration.\n- **Test orders** — lab and diagnostic orders with status tracking.\n- **Treatments** — procedures performed during the visit.\n\nThese attach to the consultation and the patient record automatically.\n\n## 4. Review previous context\n\nThe workspace surfaces previous consultations, uploaded documents, and diagnostics so you have the full picture without leaving the screen.\n\n## 5. Complete the session with SOAP review\n\nWhen you click **Complete Session**, the SOAP review dialog opens. Review the auto-generated Subjective / Objective / Assessment / Plan, edit anything, then save. See [Editing and saving the SOAP review](/knowledge-base/ambient-ai/soap-review-flow).\n\nThe narrative consult note and the structured SOAP both live on the patient record — SOAP is additive, never a replacement."
+    }
+  },
+  {
+    "name": "Getting started with Healthy Vignettes",
+    "slug": "onboarding",
+    "full_slug": "docs/getting-started/onboarding",
+    "content": {
+      "component": "docArticle",
+      "title": "Getting started with Healthy Vignettes",
+      "description": "How to set up your clinic, invite staff, and run your first appointment.",
+      "category": "Getting started",
+      "order": "1",
+      "body": "Welcome to Healthy Vignettes. This guide walks you through the three steps to go live: set up your clinic structure, invite your team, and run your first patient through the system.\n\n## Step 1: Set up your clinic structure\n\nLog in as Admin and navigate to the **Administration** dashboard.\n\n1. Create your **departments** and any sub-departments (e.g. General Practice → Paediatrics).\n2. Add **doctors** and assign them to departments.\n3. Configure **slot durations** for each doctor (default: 15 minutes).\n4. Set up **work schedule templates** so the system knows when each role is staffed.\n\n## Step 2: Invite your team\n\nIn **Settings → Staff**, invite each team member by email. Assign one of four roles:\n\n| Role | What they can do |\n|------|-----------------|\n| Admin | Full clinic configuration, audit logs, permissions |\n| Receptionist | Patient registration, appointment booking |\n| Nurse | Session start, report upload, vitals |\n| Doctor | Full clinical workspace, SOAP, prescriptions |\n\nEach person receives an invitation email. On first sign-in, OTP verification is required.\n\n## Step 3: Run your first appointment\n\n1. Receptionist registers a patient (**Patients → New patient**).\n2. Receptionist books an appointment — selects department, doctor, and available slot.\n3. On the day, nurse opens the appointment and clicks **Start session**.\n4. Doctor joins the session: transcription starts, the AI begins listening.\n5. Doctor completes the session — reviews the SOAP dialog and signs off.\n\nThat's the full loop. The chart is built during the consult, not after it.\n\n## Next steps\n\n- [How clinical abbreviation expansion works](/knowledge-base/ambient-ai/abbreviation-expansion)\n- [Understanding conflict-safe autofill](/knowledge-base/ambient-ai/conflict-safe-autofill)\n- [Scheduling: booking an appointment](/knowledge-base/scheduling/booking-an-appointment)"
+    }
+  },
+  {
+    "name": "Roles and permissions",
+    "slug": "roles-and-permissions",
+    "full_slug": "docs/getting-started/roles-and-permissions",
+    "content": {
+      "component": "docArticle",
+      "title": "Roles and permissions",
+      "description": "What each role can see and do — and how to manage access.",
+      "category": "Getting started",
+      "order": "2",
+      "body": "Healthy Vignettes uses four roles. Access is enforced at every API route — not just the UI — so users cannot access data outside their role even with direct API calls.\n\n## The four roles\n\n### Admin\n- Configure departments, sub-departments, and slot rules\n- Manage staff accounts and role assignments\n- Configure work schedule templates, requirements, and assignments\n- View and export audit logs\n- Manage role-based permissions\n\n### Receptionist\n- Register and update patient records\n- Book, reschedule, and cancel appointments\n- View appointment history and patient profiles\n- Handle walk-in intake\n\n### Nurse\n- View department-scoped patient queue\n- Start clinical sessions\n- Capture vitals and upload patient reports\n- View work schedule status\n\n### Doctor\n- Full clinical workspace (forms, notes, prescriptions, test orders)\n- Live transcription with abbreviation expansion\n- SOAP note generation and review\n- View previous consultations and uploaded documents\n\n## Changing a staff member's role\n\n1. Admin navigates to **Settings → Staff**.\n2. Select the staff member.\n3. Change the role dropdown and save.\n\nRole changes take effect on the user's next login.\n\n## Session idle timeout\n\nFor HIPAA compliance, all sessions time out after a period of inactivity. The default is 30 minutes. Admins can adjust this in **Settings → Security**."
+    }
+  },
+  {
+    "name": "Booking an appointment",
+    "slug": "booking-an-appointment",
+    "full_slug": "docs/scheduling/booking-an-appointment",
+    "content": {
+      "component": "docArticle",
+      "title": "Booking an appointment",
+      "description": "Step-by-step guide to booking, rescheduling, and managing appointments.",
+      "category": "Scheduling",
+      "order": "1",
+      "body": "Receptionists and admins can book appointments from the **Appointments** section of their dashboard.\n\n## Booking a new appointment\n\n1. Navigate to **Appointments → New appointment**.\n2. Search for or select the patient. (Register them first if they don't exist yet — see [Getting started](/knowledge-base/getting-started/onboarding).)\n3. Select the **department** and optionally a **sub-department**.\n4. Select a preferred **doctor** (or leave as \"Any available\").\n5. Pick an available **date and slot** from the calendar.\n6. Confirm — the appointment appears in the queue immediately.\n\n## Rescheduling\n\n1. Find the appointment in the patient's profile or the appointment list.\n2. Click **Manage → Reschedule**.\n3. Select a new date and slot.\n4. If there's a conflict (slot full, doctor unavailable), the system shows alternative slots.\n5. Confirm the new time.\n\n## Editing appointment details\n\nYou can edit the department, doctor, or notes at any time before the session starts via **Manage → Edit**.\n\n## Appointment statuses\n\n| Status | Meaning |\n|--------|---------|\n| Scheduled | Booked, not yet started |\n| In progress | Session has been started by nurse/doctor |\n| Fulfilled | Session completed |\n| Cancelled | Appointment cancelled |\n| No-show | Patient did not attend |\n\nStatus history is recorded for every transition.\n\n## Walk-in intake\n\nFor walk-in patients, select **New appointment → Walk-in**. This creates a patient record and appointment simultaneously and places the patient at the front of the queue."
+    }
+  },
+  {
+    "name": "Rescheduling and walk-ins",
+    "slug": "rescheduling-and-walk-ins",
+    "full_slug": "docs/scheduling/rescheduling-and-walk-ins",
+    "content": {
+      "component": "docArticle",
+      "title": "Rescheduling and walk-ins",
+      "description": "How to reschedule with conflict handling, and how to register walk-in patients.",
+      "category": "Scheduling",
+      "order": "3",
+      "body": "Two common front-desk tasks: moving an existing appointment, and handling a patient who arrives without one.\n\n## Rescheduling\n\n1. Open the appointment from the patient's profile or the appointment list.\n2. Click **Manage → Reschedule**.\n3. Pick a new date and slot.\n4. If the new slot conflicts, the system offers the **nearest alternatives** instead of blocking you.\n5. Confirm — the change is logged in the appointment's status history.\n\nEvery status transition (scheduled → in progress → fulfilled, or cancelled / no-show) is recorded for audit.\n\n## Walk-in intake\n\nFor a patient who arrives without an appointment:\n\n1. Go to **Appointments → New appointment → Walk-in**.\n2. Register the patient (or select an existing record).\n3. The system creates the patient and appointment together and places them at the front of the queue.\n\n## Appointment history\n\nThe full history of every appointment — bookings, edits, reschedules, and status changes — is visible on the patient profile, giving the front desk complete context.\n\nSee also: [Booking an appointment](/knowledge-base/scheduling/booking-an-appointment)."
+    }
+  },
+  {
+    "name": "Slots, availability, and doctor rules",
+    "slug": "slots-and-availability",
+    "full_slug": "docs/scheduling/slots-and-availability",
+    "content": {
+      "component": "docArticle",
+      "title": "Slots, availability, and doctor rules",
+      "description": "How slot durations, doctor availability, and schedule windows control what can be booked.",
+      "category": "Scheduling",
+      "order": "2",
+      "body": "Booking availability is driven by three things: doctor slot rules, the work schedule, and existing appointments. This article explains how they fit together.\n\n## Slot duration rules\n\nAdmins set a slot duration per doctor (default 15 minutes) in **Admin → Slots**. This determines the granularity of the booking calendar for that doctor.\n\n## Doctor availability\n\nA doctor only appears in the booking calendar for:\n- Departments they're assigned to\n- Time windows where they're scheduled on duty (per the work schedule)\n\nIf a doctor isn't scheduled, their slots won't be offered.\n\n## Slot-window validation\n\nOn Enterprise plans, appointment booking validates against the active staff schedule. If you try to book outside a staffed window, the system flags it — so you don't book a patient into an unstaffed slot.\n\n## Conflict handling\n\nWhen a requested slot is full, the system doesn't dead-end. It returns the **nearest alternatives** — same doctor later, a different doctor at the same time, or the next available day — so the receptionist can rebook in one step. See [Booking an appointment](/knowledge-base/scheduling/booking-an-appointment).\n\n## Checking availability\n\nAvailability is resolved live from the doctor list, slot list, and current bookings each time the calendar opens, so two receptionists never double-book the same slot."
+    }
+  },
+  {
+    "name": "Software Engineer, Full-Stack (with AI)",
+    "slug": "fullstack-ai",
+    "full_slug": "careers/fullstack-ai",
+    "content": {
+      "component": "jobRole",
+      "title": "Software Engineer, Full-Stack (with AI)",
+      "team": "Engineering",
+      "location": "Remote",
+      "type": "Full-time",
+      "summary": "Own features end-to-end across our React frontend, Node/TypeScript API, and the AI services that power ambient documentation — from the patient queue to the signed SOAP note.",
+      "stack": "React, Vite, TypeScript, TailwindCSS, Node.js, Express, MySQL, TypeORM",
+      "responsibilities": "- Build clinical workflows across the React/Vite frontend and the Express + TypeScript API.\n- Integrate AI services (transcription, abbreviation expansion, SOAP autofill) into the live session experience.\n- Design conflict-safe realtime autofill — where AI suggestions never silently overwrite a clinician's edit.\n- Write raw-SQL data access with TypeORM against MySQL, keeping queries HIPAA-safe and audit-logged.\n- Ship role-based features for doctor, nurse, receptionist, and admin workspaces.",
+      "requirements": "- 4+ years building production web apps with React and a typed backend (TypeScript/Node).\n- Comfortable across the stack — UI state, API design, SQL, and auth.\n- Experience integrating LLM or other AI APIs into real product flows (bonus: OpenAI / GPT-4o).\n- Care about correctness and safety in regulated/healthcare-adjacent software.\n- Bonus: WebSocket realtime, healthcare/HIPAA experience, shadcn/ui + Radix."
+    }
+  },
+  {
+    "name": "AI Engineer",
+    "slug": "ai-engineer",
+    "full_slug": "careers/ai-engineer",
+    "content": {
+      "component": "jobRole",
+      "title": "AI Engineer",
+      "team": "Engineering",
+      "location": "Remote",
+      "type": "Full-time",
+      "summary": "Own the clinical intelligence layer: the transcription pipeline, the abbreviation lexicon, schema-constrained LLM extraction, the OCR document pipeline, and structured SOAP generation.",
+      "stack": "Python, FastAPI, Pydantic v2, OpenAI GPT-4o, WhisperX, AWS Textract, MongoDB, Motor",
+      "responsibilities": "- Develop the FastAPI services that turn audio and documents into structured clinical data.\n- Maintain and extend the ISMP-safe clinical abbreviation lexicon and the annotation step that runs before every model call.\n- Build schema-constrained extraction with Pydantic v2 (the FORM_SCHEMA_MAP) so LLM output is always well-formed.\n- Improve the 4-pass OCR pipeline (pdfplumber → Textract → Textract+preprocessing → GPT-4o Vision) for lab documents.\n- Generate structured SOAP notes from transcript + vitals + form context, with clinician review in the loop.",
+      "requirements": "- 3+ years in Python with production ML/LLM or NLP systems.\n- Hands-on with OpenAI / GPT-4o (or similar) — prompt design, structured output, evaluation.\n- Experience with FastAPI, Pydantic, and async Python (Motor/MongoDB a plus).\n- Familiarity with speech-to-text (WhisperX) and/or OCR (AWS Textract) pipelines.\n- A bias toward safety: you treat clinician trust and PHI handling as first-class constraints."
+    }
+  },
+  {
+    "name": "Patient management",
+    "slug": "patient-management",
+    "full_slug": "features/patient-management",
+    "content": {
+      "component": "featureCategory",
+      "icon": "🧑‍⚕️",
+      "title": "Patient management",
+      "blurb": "Registration, demographics, and the complete patient lifecycle in one record.",
+      "items": [
+        {
+          "_uid": "2a63635e-c99c-413e-a565-97e79fa17131",
+          "component": "featureItem",
+          "name": "Patient registration",
+          "desc": "A guided form captures demographics, contact details, and identifiers in one pass. New patients can be registered by a receptionist, an admin, or created inline during walk-in intake.",
+          "badge": ""
+        },
+        {
+          "_uid": "98c06f17-a4b4-4559-880e-f92b2145a93e",
+          "component": "featureItem",
+          "name": "Unified patient profile",
+          "desc": "A single profile aggregates every appointment, consultation, prescription, test order, treatment, and uploaded document — so any authorised clinician sees the full history without switching tools.",
+          "badge": ""
+        },
+        {
+          "_uid": "2234795e-6161-4123-b1de-bca382073a4e",
+          "component": "featureItem",
+          "name": "Demographic updates",
+          "desc": "Any profile field can be corrected or updated at any point in the lifecycle, with the change recorded in the audit trail.",
+          "badge": ""
+        },
+        {
+          "_uid": "6cf2e545-f77f-4f23-93a7-e9d21a9b8d38",
+          "component": "featureItem",
+          "name": "Walk-in & intake support",
+          "desc": "Same-day walk-in patients are registered and placed straight into the department queue in one step — no separate booking flow needed.",
+          "badge": ""
+        },
+        {
+          "_uid": "7bc8fcd3-99d2-4c90-8fa8-b552e844f6df",
+          "component": "featureItem",
+          "name": "Patient search",
+          "desc": "Find any patient quickly by name or identifier when booking, starting a session, or reviewing history.",
+          "badge": ""
+        }
+      ]
+    }
+  },
+  {
+    "name": "Scheduling & appointments",
+    "slug": "scheduling",
+    "full_slug": "features/scheduling",
+    "content": {
+      "component": "featureCategory",
+      "icon": "📅",
+      "title": "Scheduling & appointments",
+      "blurb": "Book, reschedule, and manage appointments against real availability and clinic structure.",
+      "items": [
+        {
+          "_uid": "8432250a-80fe-42bd-a700-067089119661",
+          "component": "featureItem",
+          "name": "Appointment booking",
+          "desc": "Book against live availability with department, sub-department, doctor preference, and slot selection. Doctor and slot availability are resolved at booking time so two staff can never double-book the same slot.",
+          "badge": ""
+        },
+        {
+          "_uid": "a220d5e0-1415-49a5-9b32-66a2fb10803a",
+          "component": "featureItem",
+          "name": "Department & sub-department routing",
+          "desc": "A multi-level department hierarchy (e.g. General Practice → Paediatrics) routes each patient to the right care team and the right doctors.",
+          "badge": ""
+        },
+        {
+          "_uid": "873586d9-8c42-4766-b17c-ced46c7bd73c",
+          "component": "featureItem",
+          "name": "Reschedule with conflict handling",
+          "desc": "When a requested slot is full, the system never dead-ends — it returns the nearest alternatives (same doctor later, a different doctor at the same time, or the next day) so the front desk rebooks in one click.",
+          "badge": ""
+        },
+        {
+          "_uid": "115cf9cf-f51d-4a02-b7f3-851fe534f9bf",
+          "component": "featureItem",
+          "name": "Appointment status lifecycle",
+          "desc": "Every appointment moves through scheduled → in progress → fulfilled, with cancelled and no-show states — and every transition is recorded.",
+          "badge": ""
+        },
+        {
+          "_uid": "aaaf9987-3917-491c-8d81-0ea23c3b86da",
+          "component": "featureItem",
+          "name": "Appointment status history",
+          "desc": "A full, timestamped trail of every status change per appointment, visible on the patient profile.",
+          "badge": ""
+        },
+        {
+          "_uid": "5a04ce5d-db19-4bc3-8dc4-1f7f3fc1cf83",
+          "component": "featureItem",
+          "name": "Walk-in booking",
+          "desc": "Create the patient and appointment together and drop them at the front of the queue for immediate intake.",
+          "badge": ""
+        }
+      ]
+    }
+  },
+  {
+    "name": "Slots & availability",
+    "slug": "slots",
+    "full_slug": "features/slots",
+    "content": {
+      "component": "featureCategory",
+      "icon": "⏱️",
+      "title": "Slots & availability",
+      "blurb": "Fine-grained control over how, when, and with whom appointments can be booked.",
+      "items": [
+        {
+          "_uid": "98ad22ba-f2ba-42db-8664-1a3662d1c12a",
+          "component": "featureItem",
+          "name": "Doctor slot-duration rules",
+          "desc": "Admins set a slot duration per doctor (default 15 minutes), which controls the granularity of that doctor’s booking calendar.",
+          "badge": ""
+        },
+        {
+          "_uid": "6b92306f-f401-4b93-9214-a294c4acd810",
+          "component": "featureItem",
+          "name": "Availability resolution",
+          "desc": "Bookable slots are computed live from the doctor list, existing bookings, and the active work schedule each time the calendar opens.",
+          "badge": ""
+        },
+        {
+          "_uid": "ee3f6746-5ce3-4be7-9170-d202d7462139",
+          "component": "featureItem",
+          "name": "Department-scoped doctor visibility",
+          "desc": "A doctor only appears in the calendar for departments they’re assigned to, and only within time windows where they’re rostered on duty.",
+          "badge": ""
+        },
+        {
+          "_uid": "725be64e-a9ad-4cb3-bdc4-4b699bc8313c",
+          "component": "featureItem",
+          "name": "Slot-window validation",
+          "desc": "Booking validates against the active staff schedule so a patient can’t be placed into a slot with no one rostered to see them.",
+          "badge": ""
+        }
+      ]
+    }
+  },
+  {
+    "name": "Clinical sessions",
+    "slug": "clinical-session",
+    "full_slug": "features/clinical-session",
+    "content": {
+      "component": "featureCategory",
+      "icon": "🩺",
+      "title": "Clinical sessions",
+      "blurb": "The live consult workspace where the chart writes itself while the clinician stays present.",
+      "items": [
+        {
+          "_uid": "2f096b2e-74c6-4f35-8d5f-a32233a27920",
+          "component": "featureItem",
+          "name": "Session creation & start",
+          "desc": "A nurse or doctor starts a session tied to the appointment and patient context. One workspace then holds the queue, transcript, forms, orders, and history.",
+          "badge": ""
+        },
+        {
+          "_uid": "0b3c926c-1566-41c5-afbb-94c2f88a8a66",
+          "component": "featureItem",
+          "name": "Live transcription",
+          "desc": "WhisperX transcribes consult audio in real time, streaming speaker-labelled transcript lines to the workspace over a WebSocket connection.",
+          "badge": ""
+        },
+        {
+          "_uid": "a6162347-b949-4bc6-ac2a-7431ee0ceaad",
+          "component": "featureItem",
+          "name": "Chunk-safe transcript persistence",
+          "desc": "Transcript chunks are upserted to the database as they arrive, so nothing is lost if the browser closes or the connection drops mid-session.",
+          "badge": ""
+        },
+        {
+          "_uid": "45e03301-2bbb-48e0-99c6-9669207f8309",
+          "component": "featureItem",
+          "name": "Realtime autofill",
+          "desc": "As the transcript builds, AI patches clinical form fields from context — but only fields the clinician hasn’t touched. Safe patches apply automatically.",
+          "badge": ""
+        },
+        {
+          "_uid": "3e705557-fdbc-4515-873d-c71f25a61548",
+          "component": "featureItem",
+          "name": "Conflict cards (Keep / Override)",
+          "desc": "When an AI suggestion would change something the clinician already wrote, a conflict card surfaces the difference. The clinician decides — the human edit always wins by default.",
+          "badge": ""
+        },
+        {
+          "_uid": "e37f04cf-8b84-457d-bc80-804473d7a1d0",
+          "component": "featureItem",
+          "name": "Patient queue",
+          "desc": "The doctor’s queue shows who’s in session, checked in, and booked, with live status — so the next patient is always one glance away.",
+          "badge": ""
+        },
+        {
+          "_uid": "11a2d5ee-603f-41ef-b008-a1317cc43417",
+          "component": "featureItem",
+          "name": "Previous consultations & diagnostics",
+          "desc": "Prior consults, uploaded documents, and diagnostics are surfaced in the same workspace for context without leaving the screen.",
+          "badge": ""
+        }
+      ]
+    }
+  },
+  {
+    "name": "Ambient AI & abbreviations",
+    "slug": "ambient-ai",
+    "full_slug": "features/ambient-ai",
+    "content": {
+      "component": "featureCategory",
+      "icon": "🎙️",
+      "title": "Ambient AI & abbreviations",
+      "blurb": "Clinical intelligence that runs in the background so clinicians stay with the patient.",
+      "items": [
+        {
+          "_uid": "3886d68c-25ba-473e-b082-63b2d85220b2",
+          "component": "featureItem",
+          "name": "Clinical abbreviation expansion (ISMP lexicon v1)",
+          "desc": "A curated, ISMP-safe lexicon of 159+ entries expands abbreviations inline during live recording — SOB → shortness of breath, HTN → hypertension, BID → twice daily. Sourced from ISMP, WashU, and clinical review, not scraped data.",
+          "badge": "new"
+        },
+        {
+          "_uid": "18ba9598-854f-432d-b4dd-7a89cf6f7c9d",
+          "component": "featureItem",
+          "name": "Inline expansion panel",
+          "desc": "Expansions appear next to the abbreviated term in the transcript and are collected in a dedicated Abbreviation Expansion Panel for the session.",
+          "badge": ""
+        },
+        {
+          "_uid": "0533b871-eb47-44d2-8c33-d4be92ce6f20",
+          "component": "featureItem",
+          "name": "Abbreviation resolution dialog",
+          "desc": "When a token is ambiguous (e.g. “MS”), a resolution dialog asks the clinician to confirm the intended expansion, and the choice is persisted for the rest of the session.",
+          "badge": "new"
+        },
+        {
+          "_uid": "4e3ca3b4-183b-4a8d-baeb-5b95608509b5",
+          "component": "featureItem",
+          "name": "Pre-LLM annotation",
+          "desc": "Before any model call, transcript text is annotated server-side (annotate_text_for_llm) — with a frontend belt-and-suspenders pass — so the AI always works from expanded, unambiguous terminology.",
+          "badge": ""
+        },
+        {
+          "_uid": "0fb77e38-293a-49fe-a784-0ead31a3b6f6",
+          "component": "featureItem",
+          "name": "On-demand abbreviation lookup",
+          "desc": "An API endpoint resolves terms outside the bundled subset for debounced lookups, keeping the inline experience fast.",
+          "badge": ""
+        },
+        {
+          "_uid": "d2c07e9d-769d-4faf-8c68-7251e621eed5",
+          "component": "featureItem",
+          "name": "Leading question recommendations",
+          "desc": "As forms fill and the conversation progresses, the system surfaces context-aware suggested questions to reduce missed history — suggestions only, never prescriptive.",
+          "badge": ""
+        }
+      ]
+    }
+  },
+  {
+    "name": "Structured SOAP notes",
+    "slug": "soap",
+    "full_slug": "features/soap",
+    "content": {
+      "component": "featureCategory",
+      "icon": "📋",
+      "title": "Structured SOAP notes",
+      "blurb": "Subjective / Objective / Assessment / Plan, generated from context and signed off by the clinician.",
+      "items": [
+        {
+          "_uid": "9deac60a-fb7e-4542-b68f-b5b3c7b8adca",
+          "component": "featureItem",
+          "name": "Structured SOAP fields",
+          "desc": "Four discrete fields (soap_subjective, soap_objective, soap_assessment, soap_plan) live alongside the narrative consult note, introduced in schema v48.",
+          "badge": "May 2026"
+        },
+        {
+          "_uid": "4e60f72b-0a7d-4b47-942b-fc598b7d9318",
+          "component": "featureItem",
+          "name": "SOAP auto-generation",
+          "desc": "GPT-4o produces a SOAP draft using the annotated transcript plus clinical_context — session vitals, nurse-captured forms, and any test orders created during the consult.",
+          "badge": "new"
+        },
+        {
+          "_uid": "976e8acc-2bba-4b5e-b402-f3e99194fd65",
+          "component": "featureItem",
+          "name": "Session-end SOAP review dialog",
+          "desc": "On Complete Session, a review dialog lets the doctor regenerate, edit freely, or skip the SOAP before finalising — nothing is saved without clinician sign-off.",
+          "badge": "new"
+        },
+        {
+          "_uid": "b7eab647-2a4e-4a42-b42b-580cfb2f8089",
+          "component": "featureItem",
+          "name": "Form-enriched generation",
+          "desc": "Because generation draws on vitals and form data, SOAP output is consistently richer than transcript-only summaries.",
+          "badge": ""
+        },
+        {
+          "_uid": "34e78cb4-2bcf-4217-9f32-568dae0e58b2",
+          "component": "featureItem",
+          "name": "Additive by design",
+          "desc": "SOAP never replaces the free-text narrative note — both live on the record. Clinics that don’t use SOAP see no change to their flow.",
+          "badge": ""
+        }
+      ]
+    }
+  },
+  {
+    "name": "Clinical documentation & orders",
+    "slug": "documentation",
+    "full_slug": "features/documentation",
+    "content": {
+      "component": "featureCategory",
+      "icon": "📝",
+      "title": "Clinical documentation & orders",
+      "blurb": "Every clinical output captured during the consult, attached to the record.",
+      "items": [
+        {
+          "_uid": "01b5901c-8c65-4cb4-8078-d5e6ab4695ce",
+          "component": "featureItem",
+          "name": "Narrative consult notes",
+          "desc": "Free-text notes per consultation, editable throughout the session, remaining the canonical clinical record.",
+          "badge": ""
+        },
+        {
+          "_uid": "26cd5975-e41a-4e0a-aeed-3026e795f812",
+          "component": "featureItem",
+          "name": "Consult summary",
+          "desc": "A high-level summary distinct from the detailed note, suitable for sharing or handoff.",
+          "badge": ""
+        },
+        {
+          "_uid": "27d8e464-408a-43e7-87fe-130ea90d8394",
+          "component": "featureItem",
+          "name": "Prescriptions",
+          "desc": "Create and manage medication prescriptions — drug, dose, frequency, duration — tied to the consult and patient record.",
+          "badge": ""
+        },
+        {
+          "_uid": "9b157a0f-e5d6-4bbf-90e1-6b0ac24ded33",
+          "component": "featureItem",
+          "name": "Test orders",
+          "desc": "Order lab and diagnostic tests with status tracking, linked to the visit.",
+          "badge": ""
+        },
+        {
+          "_uid": "5a1359ea-c47c-4fbe-b738-978d47824a44",
+          "component": "featureItem",
+          "name": "Treatments",
+          "desc": "Record procedures and treatments performed during the session.",
+          "badge": ""
+        },
+        {
+          "_uid": "e58f69f6-a148-42e9-8a2d-854d25ec814a",
+          "component": "featureItem",
+          "name": "Lab result management",
+          "desc": "Upload, extract, and store structured lab results — recorded against the patient with the responsible clinician captured.",
+          "badge": ""
+        }
+      ]
+    }
+  },
+  {
+    "name": "Document OCR & intelligence",
+    "slug": "ocr",
+    "full_slug": "features/ocr",
+    "content": {
+      "component": "featureCategory",
+      "icon": "🔍",
+      "title": "Document OCR & intelligence",
+      "blurb": "A layered pipeline that turns any uploaded document into structured clinical data.",
+      "items": [
+        {
+          "_uid": "a688b9a6-d375-4970-8903-ade4554151da",
+          "component": "featureItem",
+          "name": "Four-pass OCR pipeline",
+          "desc": "The system escalates through pdfplumber → AWS Textract → Textract with image preprocessing → GPT-4o Vision, stopping at the first confident result — so even a poor scan or fax yields structured output.",
+          "badge": ""
+        },
+        {
+          "_uid": "a7bc96bb-fbda-47c6-8f8d-510a41f77939",
+          "component": "featureItem",
+          "name": "Lab document extraction",
+          "desc": "Structured extraction of test names, values, units, and reference ranges from uploaded lab PDFs, linked to the patient record.",
+          "badge": ""
+        },
+        {
+          "_uid": "e5600f5b-1300-4328-968a-94ffa6c39e08",
+          "component": "featureItem",
+          "name": "Abbreviation annotation on OCR text",
+          "desc": "The same ISMP-safe lexicon is applied to OCR output before extraction, keeping terminology consistent across transcribed and scanned content.",
+          "badge": ""
+        },
+        {
+          "_uid": "6418cc99-f067-47ad-80d1-1303d3d0156b",
+          "component": "featureItem",
+          "name": "Report upload & attachment",
+          "desc": "Nurses and doctors upload reports from the patient profile or mid-session; documents attach to the patient (and the session, when uploaded during one).",
+          "badge": ""
+        }
+      ]
+    }
+  },
+  {
+    "name": "Medical forms & schemas",
+    "slug": "forms",
+    "full_slug": "features/forms",
+    "content": {
+      "component": "featureCategory",
+      "icon": "🗂️",
+      "title": "Medical forms & schemas",
+      "blurb": "Structured clinical data capture with schema-constrained AI extraction.",
+      "items": [
+        {
+          "_uid": "a9e0440b-b6e1-49f0-82d0-7ef0fae791b2",
+          "component": "featureItem",
+          "name": "Medical form fill & reconcile",
+          "desc": "Structured forms per visit type are AI-patched from the transcript and reconciled by the clinician at session close.",
+          "badge": ""
+        },
+        {
+          "_uid": "2eab0d53-e364-4345-9a42-1c8ac09aa6ef",
+          "component": "featureItem",
+          "name": "Schema-constrained extraction",
+          "desc": "Pydantic v2 schemas (registered in FORM_SCHEMA_MAP) constrain LLM output so every extracted result is well-formed and predictable.",
+          "badge": ""
+        },
+        {
+          "_uid": "2a67017b-08e4-42eb-9b45-a59638dd6a5b",
+          "component": "featureItem",
+          "name": "Extensible form registry",
+          "desc": "New form types are added by registering a schema — no bespoke parsing code per form.",
+          "badge": ""
+        },
+        {
+          "_uid": "cff4f48a-14d6-4374-b044-6286e6a8938c",
+          "component": "featureItem",
+          "name": "Multi-tenant isolation",
+          "desc": "A tenant-scoped data layer auto-injects the hospital identifier into every query, keeping each clinic’s data strictly isolated.",
+          "badge": ""
+        }
+      ]
+    }
+  },
+  {
+    "name": "Work scheduling & coverage",
+    "slug": "work-scheduling",
+    "full_slug": "features/work-scheduling",
+    "content": {
+      "component": "featureCategory",
+      "icon": "🗓️",
+      "title": "Work scheduling & coverage",
+      "blurb": "Plan staffing and see, before the day starts, whether the clinic is covered.",
+      "items": [
+        {
+          "_uid": "c88c5434-5707-4379-91c5-710f650458ee",
+          "component": "featureItem",
+          "name": "Schedule templates",
+          "desc": "Define repeating weekly staffing patterns per department.",
+          "badge": ""
+        },
+        {
+          "_uid": "a0341c00-9c48-4c0e-b930-fc02a983a71f",
+          "component": "featureItem",
+          "name": "Staffing requirements",
+          "desc": "Specify how many of each role you need rostered per shift window.",
+          "badge": ""
+        },
+        {
+          "_uid": "428b31ce-8465-4bde-b2dd-8257b16657da",
+          "component": "featureItem",
+          "name": "Shift assignments",
+          "desc": "Assign specific doctors and nurses to shift windows.",
+          "badge": ""
+        },
+        {
+          "_uid": "17ebf357-134e-4242-87a5-73d22b3dd2ce",
+          "component": "featureItem",
+          "name": "Exceptions",
+          "desc": "Log leave, training, and one-off changes that override the template.",
+          "badge": ""
+        },
+        {
+          "_uid": "237c539b-9cc9-4517-9b80-152d27304bc2",
+          "component": "featureItem",
+          "name": "Coverage summary & snapshot",
+          "desc": "A live dashboard compares staffed vs. required headcount per shift — so an understaffed Tuesday is visible before it happens, not after.",
+          "badge": ""
+        }
+      ]
+    }
+  },
+  {
+    "name": "Dashboards & role workspaces",
+    "slug": "dashboards",
+    "full_slug": "features/dashboards",
+    "content": {
+      "component": "featureCategory",
+      "icon": "📊",
+      "title": "Dashboards & role workspaces",
+      "blurb": "A purpose-built view for every seat in the clinic.",
+      "items": [
+        {
+          "_uid": "ea5a41e9-d121-4cb7-96c5-c7e73209a099",
+          "component": "featureItem",
+          "name": "Admin dashboards",
+          "desc": "Cross-clinic dashboards across doctors, nurses, receptionists, patients, and appointments.",
+          "badge": ""
+        },
+        {
+          "_uid": "bb0dbb95-a9da-463e-837d-65f193c56283",
+          "component": "featureItem",
+          "name": "Doctor workspace",
+          "desc": "Queue, live session, autofilled forms, orders, history, and SOAP review in one screen.",
+          "badge": ""
+        },
+        {
+          "_uid": "20593a4f-3d35-480c-bca7-0f42a239e809",
+          "component": "featureItem",
+          "name": "Nurse workspace",
+          "desc": "A department-scoped queue with one-tap session start, vitals capture, report upload, and shift visibility.",
+          "badge": ""
+        },
+        {
+          "_uid": "03621ada-953b-4899-b48b-3e51347760b7",
+          "component": "featureItem",
+          "name": "Receptionist workspace",
+          "desc": "Registration, booking, rescheduling, and intake — built for front-desk speed.",
+          "badge": ""
+        },
+        {
+          "_uid": "792fb145-3bce-4680-bc48-6b44bb524f05",
+          "component": "featureItem",
+          "name": "Role-based routing",
+          "desc": "After OTP-verified login, each user is routed to the dashboard for their role automatically.",
+          "badge": ""
+        }
+      ]
+    }
+  },
+  {
+    "name": "Security & compliance",
+    "slug": "compliance",
+    "full_slug": "features/compliance",
+    "content": {
+      "component": "featureCategory",
+      "icon": "🔐",
+      "title": "Security & compliance",
+      "blurb": "HIPAA-aligned controls built into every layer, not bolted on.",
+      "items": [
+        {
+          "_uid": "808dcffc-953c-46f9-9ce0-3ea9a818b0fe",
+          "component": "featureItem",
+          "name": "Role-based access control",
+          "desc": "Admin, receptionist, nurse, and doctor roles are enforced at every API route via auth middleware — the UI is never the security boundary.",
+          "badge": ""
+        },
+        {
+          "_uid": "466ed77d-2a93-4176-9cdc-a3476d57d018",
+          "component": "featureItem",
+          "name": "AES-encrypted, OTP-verified auth",
+          "desc": "Auth tokens are AES-encrypted in the JWT and sent on each request; every login requires a one-time password verification step.",
+          "badge": ""
+        },
+        {
+          "_uid": "5ba3a639-4a14-43d6-a7b6-7f5c87b4d657",
+          "component": "featureItem",
+          "name": "Full audit logging",
+          "desc": "Every sensitive action is logged with the user, timestamp, and resource ID, reviewable and exportable by admins.",
+          "badge": ""
+        },
+        {
+          "_uid": "b2121078-99d4-4c3f-ab5a-2f59c07293f4",
+          "component": "featureItem",
+          "name": "PHI-safe logging",
+          "desc": "Logger and error utilities are built to keep Protected Health Information out of log streams and error payloads — logs capture intent, not content.",
+          "badge": ""
+        },
+        {
+          "_uid": "bb9c9c52-a340-4e1b-a061-f176e603d7be",
+          "component": "featureItem",
+          "name": "Request traceability",
+          "desc": "Every request returns an X-Request-Id and uses a structured error envelope, so any issue can be traced without ever touching patient data.",
+          "badge": ""
+        },
+        {
+          "_uid": "07fafba0-fb1d-4d1e-9846-38704cd9632e",
+          "component": "featureItem",
+          "name": "Session idle timeout",
+          "desc": "SessionIdleGuard automatically signs out inactive sessions on shared workstations, with a configurable timeout.",
+          "badge": ""
+        },
+        {
+          "_uid": "362dcabe-00e2-47dc-b0ca-06f91efe4bc6",
+          "component": "featureItem",
+          "name": "Encryption everywhere",
+          "desc": "Data is encrypted at rest (AES-256) and in transit (TLS 1.3) across every service layer.",
+          "badge": ""
+        }
+      ]
+    }
+  },
+  {
+    "name": "Platform & architecture",
+    "slug": "platform",
+    "full_slug": "features/platform",
+    "content": {
+      "component": "featureCategory",
+      "icon": "🧩",
+      "title": "Platform & architecture",
+      "blurb": "The engineering foundation behind the product.",
+      "items": [
+        {
+          "_uid": "e510f96b-bf3f-4a75-8dc0-be79bfe65371",
+          "component": "featureItem",
+          "name": "Node API",
+          "desc": "An Express + TypeScript API on MySQL (raw SQL via TypeORM), organised by domain modules — auth attaches user and role to every request.",
+          "badge": ""
+        },
+        {
+          "_uid": "b274d89b-0f28-49b6-9c8f-4e116dca2935",
+          "component": "featureItem",
+          "name": "Python AI service",
+          "desc": "A FastAPI service on MongoDB (Motor) with Pydantic v2 schemas and GPT-4o, handling transcription intelligence, parsing, and OCR.",
+          "badge": ""
+        },
+        {
+          "_uid": "41b335c8-ddeb-4923-81b6-4a602fdda673",
+          "component": "featureItem",
+          "name": "React frontend",
+          "desc": "A React + Vite + TypeScript app styled with TailwindCSS and shadcn/ui, configurable per environment.",
+          "badge": ""
+        },
+        {
+          "_uid": "b0d5cde1-be28-442e-bc14-17ad5c043fb1",
+          "component": "featureItem",
+          "name": "Multi-tenant by default",
+          "desc": "Hospital-scoped data isolation and API-key resolution keep every clinic’s data separate end to end.",
+          "badge": ""
+        }
+      ]
+    }
+  }
+]

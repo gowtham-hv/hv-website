@@ -1,0 +1,75 @@
+---
+---
+<style>
+  footer a { transition: color 0.2s ease !important; }
+  footer a:hover { color: var(--green-light) !important; }
+  /* Mobile: brand full-width on top, link sections laid out as a row of columns
+     (instead of a single tall stacked column / overflowing 4-col grid). */
+  @media (max-width: 760px) {
+    .footer-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 30px 18px !important; }
+    .footer-brand { grid-column: 1 / -1 !important; }
+    .footer-brand p { max-width: 420px !important; }
+  }
+  @media (max-width: 460px) {
+    .footer-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  }
+</style>
+<footer style="background: #141A0E; color: #B9C9A6; font-family: 'Instrument Sans', sans-serif; padding: 64px 0 0;">
+  <div style="max-width: 1180px; margin: 0 auto; padding: 0 32px;">
+    <div class="footer-grid" style="display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 48px; padding-bottom: 56px;">
+      <!-- Brand -->
+      <div class="footer-brand">
+        <img src="/logo-light.png" alt="Healthy Vignettes" style="height: 36px; display: block; filter: brightness(0) invert(1); opacity: 0.9;" />
+        <p style="font-size: 14px; line-height: 1.65; color: #8A9A7A; margin: 18px 0 0; max-width: 260px;">The AI-native clinical operations platform — from the front door to the final note.</p>
+      </div>
+
+      <!-- Product -->
+      <div>
+        <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #5A6A4A; margin-bottom: 16px;">Product</div>
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <a href="/platform" style="font-size: 14px; font-weight: 700; color: #B9C9A6; text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='var(--green-light)'" onmouseout="this.style.color='#B9C9A6'">Platform</a>
+          <a href="/features" style="font-size: 14px; font-weight: 700; color: #B9C9A6; text-decoration: none;">Features</a>
+          <a href="/ambient-ai" style="font-size: 14px; font-weight: 700; color: #B9C9A6; text-decoration: none;">Ambient AI</a>
+          <a href="/pricing" style="font-size: 14px; font-weight: 700; color: #B9C9A6; text-decoration: none;">Plans</a>
+          <a href="/security" style="font-size: 14px; font-weight: 700; color: #B9C9A6; text-decoration: none;">Security</a>
+        </div>
+      </div>
+
+      <!-- Resources -->
+      <div>
+        <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #5A6A4A; margin-bottom: 16px;">Resources</div>
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <a href="/blog" style="font-size: 14px; font-weight: 700; color: #B9C9A6; text-decoration: none;">Blog</a>
+          <a href="/knowledge-base" style="font-size: 14px; font-weight: 700; color: #B9C9A6; text-decoration: none;">Knowledge base</a>
+          <a href="/login" style="font-size: 14px; font-weight: 700; color: #B9C9A6; text-decoration: none;">Sign in</a>
+          <a href="/contact" style="font-size: 14px; font-weight: 700; color: #B9C9A6; text-decoration: none;">Book a demo</a>
+        </div>
+      </div>
+
+      <!-- Company -->
+      <div>
+        <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #5A6A4A; margin-bottom: 16px;">Company</div>
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <a href="/company" style="font-size: 14px; font-weight: 700; color: #B9C9A6; text-decoration: none;">About</a>
+          <a href="/careers" style="font-size: 14px; font-weight: 700; color: #B9C9A6; text-decoration: none;">Careers</a>
+          <a href="/legal" style="font-size: 14px; font-weight: 700; color: #B9C9A6; text-decoration: none;">Legal &amp; privacy</a>
+          <a href="/contact" style="font-size: 14px; font-weight: 700; color: #B9C9A6; text-decoration: none;">Contact</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Big watermark line between sections -->
+    <div style="font-family: 'Sora', sans-serif; font-size: clamp(48px, 8.5vw, 110px); font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: rgba(140,198,62,0.12); margin-top: 72px; white-space: nowrap; user-select: none; pointer-events: none;">The paperwork writes itself.</div>
+
+    <div style="border-top: 1px solid rgba(255,255,255,0.08); margin-top: 40px; padding: 24px 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+      <span style="font-size: 12.5px; color: #5A6A4A;">© {new Date().getFullYear()} Healthy Vignettes. All rights reserved.</span>
+      <div style="display: flex; align-items: center; gap: 16px;">
+        <span style="font-size: 12.5px; font-weight: 700; color: #5A6A4A;">HIPAA-ready</span>
+        <span style="width: 3px; height: 3px; border-radius: 50%; background: #3A4A2A;"></span>
+        <span style="font-size: 12.5px; font-weight: 700; color: #5A6A4A;">Encrypted at rest &amp; in transit</span>
+        <span style="width: 3px; height: 3px; border-radius: 50%; background: #3A4A2A;"></span>
+        <span style="font-size: 12.5px; font-weight: 700; color: #5A6A4A;">Audit-logged</span>
+      </div>
+    </div>
+  </div>
+</footer>

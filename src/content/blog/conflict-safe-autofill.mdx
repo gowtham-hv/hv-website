@@ -1,0 +1,68 @@
+---
+title: "Why our AI never overwrites a clinician's note"
+excerpt: "The design decisions behind conflict-safe autofill — and why \"the human edit always wins\" is a safety feature, not a limitation."
+author: Dr. Anika Mehta
+authorInitials: AM
+date: Jun 12, 2026
+category: Clinical AI
+readTime: 8 min read
+featured: true
+glyph: SOAP
+coverColor: "linear-gradient(135deg, #1F3A0E 0%, #2F5417 100%)"
+---
+
+When we started building the AI autofill layer for Healthy Vignettes, the tempting design was also the naive one: let the AI fill in the form, and if the clinician disagrees, they can just edit it.
+
+We shipped that for about two weeks before we realised it was wrong.
+
+## The problem with overwrite-as-default
+
+Imagine a doctor is midway through documenting a consultation. They type "patient denies chest pain" in the presenting complaint field. Two seconds later, the AI — processing the most recent transcript line — patches the field to "chest tightness and palpitations."
+
+The clinician glances down. The field says chest tightness. They nod and move on.
+
+Except they wrote "denies chest pain." The AI disagreed. The AI won. And nobody noticed.
+
+In clinical software, that's not a UX bug. It's a patient safety risk.
+
+## What conflict-safe autofill actually means
+
+The rule we settled on is simple: **if a human has typed something, the AI cannot touch it.**
+
+When the AI generates a suggestion for a field the clinician has already edited, instead of overwriting it, a "conflict card" appears at the top of the form. It shows:
+
+- What the clinician wrote
+- What the AI suggests
+- Two buttons: **Keep** (dismiss the suggestion for this cycle) or **Override** (replace with the AI value)
+
+The clinician is always in control. The AI is always making a case, not a decision.
+
+## Safe patches vs. conflict patches
+
+We distinguish between two kinds of AI suggestions:
+
+**Safe patches** are suggestions to fields the clinician hasn't touched yet. These apply automatically — they're just filling in blank space. No card, no prompt.
+
+**Conflict patches** are suggestions that would change something the clinician has already written. These always surface a card. They never apply silently.
+
+The result is an autofill experience that's genuinely helpful — AI fills the easy stuff, and flags the interesting differences — without ever surprising a clinician with an edit they didn't make.
+
+## Why "the human always wins" is a feature
+
+Some people ask: "What if the AI is right and the doctor is wrong?" 
+
+The answer is: that's the doctor's call. The AI doesn't know what happened in that room. The transcript is a transcription, not a clinical record. The doctor's edit might reflect context the AI doesn't have — something said off-mic, a prior consultation, a patient's known allergy.
+
+We built the AI to **assist judgment**, not to **replace it**. The conflict card exists so the AI can say "I noticed something" without shouting over the clinician to fix it.
+
+## What this looks like in practice
+
+During a live session, you'll see the AI steadily filling fields as the transcript builds. Fields you haven't touched fill in; you can glance at them and keep moving. If you've written something yourself, that field is yours. The AI will only surface a card if it has a meaningfully different suggestion.
+
+At the end of a session, any unresolved conflict cards are still there — you can decide whether to accept or dismiss them before completing the note.
+
+The goal is a form that's 90% done before you pick up the keyboard, with every AI decision visible and reversible.
+
+---
+
+*Conflict-safe autofill is available on Pro and Enterprise plans. [See all AI features →](/features#ambient-ai)*

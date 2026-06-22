@@ -1,0 +1,72 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { getStories } from '../lib/storyblok';
+
+interface Props {
+  doc: { id: string; data: Record<string, any> };
+}
+const { doc } = Astro.props;
+const { title, description, category } = doc.data;
+
+const categories = [
+  { id: 'Getting started', icon: 'rocket', label: 'Getting started' },
+  { id: 'Scheduling',      icon: 'calendar', label: 'Scheduling' },
+  { id: 'Ambient AI',      icon: 'mic', label: 'Ambient AI' },
+  { id: 'Account & security', icon: 'lock', label: 'Account & security' },
+  { id: 'Administration',  icon: 'settings', label: 'Administration' },
+  { id: 'Billing & plans', icon: 'credit-card', label: 'Billing & plans' },
+];
+
+const stories = await getStories('docs/');
+const allDocs = stories.map((s: any) => ({ id: s.full_slug.replace(/^docs\//, ''), data: s.content }));
+const articlesFor = (cat: string) => allDocs
+  .filter(d => d.data.category === cat)
+  .sort((a, b) => Number(a.data.order) - Number(b.data.order));
+---
+<BaseLayout title={title} description={description} active="kb">
+  <div style="max-width: 1180px; margin: 0 auto; padding: 48px 32px 96px; display: grid; grid-template-columns: 240px 1fr; gap: 48px; align-items: start;">
+    <!-- Sidebar -->
+    <nav style="position: sticky; top: 92px; max-height: calc(100vh - 112px); overflow-y: auto; padding-right: 6px;">
+      <a href="/knowledge-base" style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--text-muted); text-decoration: none; margin-bottom: 20px;">
+        ← Knowledge base
+      </a>
+      {categories.filter(cat => articlesFor(cat.id).length > 0).map(cat => {
+        const isActiveCat = cat.id === category;
+        return (
+          <details class="doc-cat" open={isActiveCat} style="margin-bottom: 6px;">
+            <summary style="display: flex; align-items: center; gap: 8px; padding: 9px 8px; border-radius: 10px;">
+              <span style="color: var(--green); display: inline-flex;"><Icon name={cat.icon} size={16} /></span>
+              <span class="cat-label" style={`flex: 1; font-family: 'Sora', sans-serif; font-size: 13.5px; font-weight: 700; color: ${isActiveCat ? 'var(--green)' : 'var(--text)'}; transition: color 0.15s;`}>{cat.label}</span>
+              <span style="font-size: 11px; font-weight: 700; color: var(--text-muted);">{articlesFor(cat.id).length}</span>
+              <span class="cat-caret" style="font-size: 10px; color: var(--text-muted);">▾</span>
+            </summary>
+            <div style="display: flex; flex-direction: column; gap: 1px; border-left: 2px solid var(--surface-2); padding-left: 6px; margin: 4px 0 10px 14px;">
+              {articlesFor(cat.id).map(a => {
+                const active = a.id === doc.id;
+                return (
+                  <a href={`/knowledge-base/${a.id}`}
+                     style={`display: block; font-size: 13.5px; font-weight: 700; text-decoration: none; padding: 7px 10px; border-radius: 8px; line-height: 1.35; color: ${active ? 'var(--green)' : 'var(--text-body)'}; background: ${active ? 'var(--green-bg)' : 'transparent'}; transition: background 0.15s, color 0.15s;`}
+                     onmouseover={active ? '' : "this.style.background='var(--surface-2)'; this.style.color='var(--green)'"}
+                     onmouseout={active ? '' : "this.style.background='transparent'; this.style.color='var(--text-body)'"}>
+                    {a.data.title}
+                  </a>
+                );
+              })}
+            </div>
+          </details>
+        );
+      })}
+    </nav>
+
+    <!-- Content -->
+    <div>
+      <div style="font-size: 12px; font-weight: 700; color: var(--green); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px;">{category}</div>
+      <h1 style="font-family: 'Sora', sans-serif; font-size: 34px; line-height: 1.15; letter-spacing: -0.02em; font-weight: 700; color: var(--text); margin: 0 0 10px;">{title}</h1>
+      <p style="font-size: 16px; color: var(--text-muted); margin: 0 0 36px;">{description}</p>
+      <div class="prose">
+        <slot />
+      </div>
+    </div>
+  </div>
+</BaseLayout>

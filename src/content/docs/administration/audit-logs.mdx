@@ -1,0 +1,45 @@
+---
+title: Reviewing audit logs
+description: How to access and interpret the audit trail for compliance and security review.
+category: Administration
+order: 1
+---
+
+Every sensitive action in Healthy Vignettes is automatically logged. Admins can review these logs at any time.
+
+## Accessing audit logs
+
+Navigate to **Admin → Audit logs**.
+
+You'll see a reverse-chronological list of all logged actions across the clinic, with:
+- **Action** — what was done (e.g. "Patient profile updated", "Appointment rescheduled")
+- **User** — who performed the action
+- **Timestamp** — exact date and time
+- **Resource ID** — the affected record's identifier
+
+## What gets logged
+
+All sensitive actions are logged, including:
+- Patient record creates and updates
+- Appointment creates, edits, and cancellations
+- Session starts and completions
+- Report uploads
+- Consult note, prescription, and test order creates
+- OTP verifications (sign-in events)
+- Permission changes
+- Audit log views (meta-logging)
+
+## Filtering
+
+Use the date range filter and role filter to narrow results. You can search by user email or resource type.
+
+## Export
+
+Click **Export CSV** to download the audit log for a given date range. This is suitable for compliance review and BAA reporting.
+
+## What is not logged
+
+- The content of clinical notes (to avoid PHI in log streams)
+- Read-only page views (e.g. viewing a patient profile is not logged; only changes are)
+
+For a full description of our logging posture and HIPAA alignment, see the [Security page](/security).

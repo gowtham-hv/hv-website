@@ -1,0 +1,383 @@
+[
+  {
+    "id": "patient-management",
+    "icon": "🧑‍⚕️",
+    "title": "Patient management",
+    "blurb": "Registration, demographics, and the complete patient lifecycle in one record.",
+    "items": [
+      {
+        "name": "Patient registration",
+        "desc": "A guided form captures demographics, contact details, and identifiers in one pass. New patients can be registered by a receptionist, an admin, or created inline during walk-in intake."
+      },
+      {
+        "name": "Unified patient profile",
+        "desc": "A single profile aggregates every appointment, consultation, prescription, test order, treatment, and uploaded document — so any authorised clinician sees the full history without switching tools."
+      },
+      {
+        "name": "Demographic updates",
+        "desc": "Any profile field can be corrected or updated at any point in the lifecycle, with the change recorded in the audit trail."
+      },
+      {
+        "name": "Walk-in & intake support",
+        "desc": "Same-day walk-in patients are registered and placed straight into the department queue in one step — no separate booking flow needed."
+      },
+      {
+        "name": "Patient search",
+        "desc": "Find any patient quickly by name or identifier when booking, starting a session, or reviewing history."
+      }
+    ]
+  },
+  {
+    "id": "scheduling",
+    "icon": "📅",
+    "title": "Scheduling & appointments",
+    "blurb": "Book, reschedule, and manage appointments against real availability and clinic structure.",
+    "items": [
+      {
+        "name": "Appointment booking",
+        "desc": "Book against live availability with department, sub-department, doctor preference, and slot selection. Doctor and slot availability are resolved at booking time so two staff can never double-book the same slot."
+      },
+      {
+        "name": "Department & sub-department routing",
+        "desc": "A multi-level department hierarchy (e.g. General Practice → Paediatrics) routes each patient to the right care team and the right doctors."
+      },
+      {
+        "name": "Reschedule with conflict handling",
+        "desc": "When a requested slot is full, the system never dead-ends — it returns the nearest alternatives (same doctor later, a different doctor at the same time, or the next day) so the front desk rebooks in one click."
+      },
+      {
+        "name": "Appointment status lifecycle",
+        "desc": "Every appointment moves through scheduled → in progress → fulfilled, with cancelled and no-show states — and every transition is recorded."
+      },
+      {
+        "name": "Appointment status history",
+        "desc": "A full, timestamped trail of every status change per appointment, visible on the patient profile."
+      },
+      {
+        "name": "Walk-in booking",
+        "desc": "Create the patient and appointment together and drop them at the front of the queue for immediate intake."
+      }
+    ]
+  },
+  {
+    "id": "slots",
+    "icon": "⏱️",
+    "title": "Slots & availability",
+    "blurb": "Fine-grained control over how, when, and with whom appointments can be booked.",
+    "items": [
+      {
+        "name": "Doctor slot-duration rules",
+        "desc": "Admins set a slot duration per doctor (default 15 minutes), which controls the granularity of that doctor’s booking calendar."
+      },
+      {
+        "name": "Availability resolution",
+        "desc": "Bookable slots are computed live from the doctor list, existing bookings, and the active work schedule each time the calendar opens."
+      },
+      {
+        "name": "Department-scoped doctor visibility",
+        "desc": "A doctor only appears in the calendar for departments they’re assigned to, and only within time windows where they’re rostered on duty."
+      },
+      {
+        "name": "Slot-window validation",
+        "desc": "Booking validates against the active staff schedule so a patient can’t be placed into a slot with no one rostered to see them."
+      }
+    ]
+  },
+  {
+    "id": "clinical-session",
+    "icon": "🩺",
+    "title": "Clinical sessions",
+    "blurb": "The live consult workspace where the chart writes itself while the clinician stays present.",
+    "items": [
+      {
+        "name": "Session creation & start",
+        "desc": "A nurse or doctor starts a session tied to the appointment and patient context. One workspace then holds the queue, transcript, forms, orders, and history."
+      },
+      {
+        "name": "Live transcription",
+        "desc": "WhisperX transcribes consult audio in real time, streaming speaker-labelled transcript lines to the workspace over a WebSocket connection."
+      },
+      {
+        "name": "Chunk-safe transcript persistence",
+        "desc": "Transcript chunks are upserted to the database as they arrive, so nothing is lost if the browser closes or the connection drops mid-session."
+      },
+      {
+        "name": "Realtime autofill",
+        "desc": "As the transcript builds, AI patches clinical form fields from context — but only fields the clinician hasn’t touched. Safe patches apply automatically."
+      },
+      {
+        "name": "Conflict cards (Keep / Override)",
+        "desc": "When an AI suggestion would change something the clinician already wrote, a conflict card surfaces the difference. The clinician decides — the human edit always wins by default."
+      },
+      {
+        "name": "Patient queue",
+        "desc": "The doctor’s queue shows who’s in session, checked in, and booked, with live status — so the next patient is always one glance away."
+      },
+      {
+        "name": "Previous consultations & diagnostics",
+        "desc": "Prior consults, uploaded documents, and diagnostics are surfaced in the same workspace for context without leaving the screen."
+      }
+    ]
+  },
+  {
+    "id": "ambient-ai",
+    "icon": "🎙️",
+    "title": "Ambient AI & abbreviations",
+    "blurb": "Clinical intelligence that runs in the background so clinicians stay with the patient.",
+    "items": [
+      {
+        "name": "Clinical abbreviation expansion (ISMP lexicon v1)",
+        "desc": "A curated, ISMP-safe lexicon of 159+ entries expands abbreviations inline during live recording — SOB → shortness of breath, HTN → hypertension, BID → twice daily. Sourced from ISMP, WashU, and clinical review, not scraped data.",
+        "badge": "new"
+      },
+      {
+        "name": "Inline expansion panel",
+        "desc": "Expansions appear next to the abbreviated term in the transcript and are collected in a dedicated Abbreviation Expansion Panel for the session."
+      },
+      {
+        "name": "Abbreviation resolution dialog",
+        "desc": "When a token is ambiguous (e.g. “MS”), a resolution dialog asks the clinician to confirm the intended expansion, and the choice is persisted for the rest of the session.",
+        "badge": "new"
+      },
+      {
+        "name": "Pre-LLM annotation",
+        "desc": "Before any model call, transcript text is annotated server-side (annotate_text_for_llm) — with a frontend belt-and-suspenders pass — so the AI always works from expanded, unambiguous terminology."
+      },
+      {
+        "name": "On-demand abbreviation lookup",
+        "desc": "An API endpoint resolves terms outside the bundled subset for debounced lookups, keeping the inline experience fast."
+      },
+      {
+        "name": "Leading question recommendations",
+        "desc": "As forms fill and the conversation progresses, the system surfaces context-aware suggested questions to reduce missed history — suggestions only, never prescriptive."
+      }
+    ]
+  },
+  {
+    "id": "soap",
+    "icon": "📋",
+    "title": "Structured SOAP notes",
+    "blurb": "Subjective / Objective / Assessment / Plan, generated from context and signed off by the clinician.",
+    "items": [
+      {
+        "name": "Structured SOAP fields",
+        "desc": "Four discrete fields (soap_subjective, soap_objective, soap_assessment, soap_plan) live alongside the narrative consult note, introduced in schema v48.",
+        "badge": "May 2026"
+      },
+      {
+        "name": "SOAP auto-generation",
+        "desc": "GPT-4o produces a SOAP draft using the annotated transcript plus clinical_context — session vitals, nurse-captured forms, and any test orders created during the consult.",
+        "badge": "new"
+      },
+      {
+        "name": "Session-end SOAP review dialog",
+        "desc": "On Complete Session, a review dialog lets the doctor regenerate, edit freely, or skip the SOAP before finalising — nothing is saved without clinician sign-off.",
+        "badge": "new"
+      },
+      {
+        "name": "Form-enriched generation",
+        "desc": "Because generation draws on vitals and form data, SOAP output is consistently richer than transcript-only summaries."
+      },
+      {
+        "name": "Additive by design",
+        "desc": "SOAP never replaces the free-text narrative note — both live on the record. Clinics that don’t use SOAP see no change to their flow."
+      }
+    ]
+  },
+  {
+    "id": "documentation",
+    "icon": "📝",
+    "title": "Clinical documentation & orders",
+    "blurb": "Every clinical output captured during the consult, attached to the record.",
+    "items": [
+      {
+        "name": "Narrative consult notes",
+        "desc": "Free-text notes per consultation, editable throughout the session, remaining the canonical clinical record."
+      },
+      {
+        "name": "Consult summary",
+        "desc": "A high-level summary distinct from the detailed note, suitable for sharing or handoff."
+      },
+      {
+        "name": "Prescriptions",
+        "desc": "Create and manage medication prescriptions — drug, dose, frequency, duration — tied to the consult and patient record."
+      },
+      {
+        "name": "Test orders",
+        "desc": "Order lab and diagnostic tests with status tracking, linked to the visit."
+      },
+      {
+        "name": "Treatments",
+        "desc": "Record procedures and treatments performed during the session."
+      },
+      {
+        "name": "Lab result management",
+        "desc": "Upload, extract, and store structured lab results — recorded against the patient with the responsible clinician captured."
+      }
+    ]
+  },
+  {
+    "id": "ocr",
+    "icon": "🔍",
+    "title": "Document OCR & intelligence",
+    "blurb": "A layered pipeline that turns any uploaded document into structured clinical data.",
+    "items": [
+      {
+        "name": "Four-pass OCR pipeline",
+        "desc": "The system escalates through pdfplumber → AWS Textract → Textract with image preprocessing → GPT-4o Vision, stopping at the first confident result — so even a poor scan or fax yields structured output."
+      },
+      {
+        "name": "Lab document extraction",
+        "desc": "Structured extraction of test names, values, units, and reference ranges from uploaded lab PDFs, linked to the patient record."
+      },
+      {
+        "name": "Abbreviation annotation on OCR text",
+        "desc": "The same ISMP-safe lexicon is applied to OCR output before extraction, keeping terminology consistent across transcribed and scanned content."
+      },
+      {
+        "name": "Report upload & attachment",
+        "desc": "Nurses and doctors upload reports from the patient profile or mid-session; documents attach to the patient (and the session, when uploaded during one)."
+      }
+    ]
+  },
+  {
+    "id": "forms",
+    "icon": "🗂️",
+    "title": "Medical forms & schemas",
+    "blurb": "Structured clinical data capture with schema-constrained AI extraction.",
+    "items": [
+      {
+        "name": "Medical form fill & reconcile",
+        "desc": "Structured forms per visit type are AI-patched from the transcript and reconciled by the clinician at session close."
+      },
+      {
+        "name": "Schema-constrained extraction",
+        "desc": "Pydantic v2 schemas (registered in FORM_SCHEMA_MAP) constrain LLM output so every extracted result is well-formed and predictable."
+      },
+      {
+        "name": "Extensible form registry",
+        "desc": "New form types are added by registering a schema — no bespoke parsing code per form."
+      },
+      {
+        "name": "Multi-tenant isolation",
+        "desc": "A tenant-scoped data layer auto-injects the hospital identifier into every query, keeping each clinic’s data strictly isolated."
+      }
+    ]
+  },
+  {
+    "id": "work-scheduling",
+    "icon": "🗓️",
+    "title": "Work scheduling & coverage",
+    "blurb": "Plan staffing and see, before the day starts, whether the clinic is covered.",
+    "items": [
+      {
+        "name": "Schedule templates",
+        "desc": "Define repeating weekly staffing patterns per department."
+      },
+      {
+        "name": "Staffing requirements",
+        "desc": "Specify how many of each role you need rostered per shift window."
+      },
+      {
+        "name": "Shift assignments",
+        "desc": "Assign specific doctors and nurses to shift windows."
+      },
+      {
+        "name": "Exceptions",
+        "desc": "Log leave, training, and one-off changes that override the template."
+      },
+      {
+        "name": "Coverage summary & snapshot",
+        "desc": "A live dashboard compares staffed vs. required headcount per shift — so an understaffed Tuesday is visible before it happens, not after."
+      }
+    ]
+  },
+  {
+    "id": "dashboards",
+    "icon": "📊",
+    "title": "Dashboards & role workspaces",
+    "blurb": "A purpose-built view for every seat in the clinic.",
+    "items": [
+      {
+        "name": "Admin dashboards",
+        "desc": "Cross-clinic dashboards across doctors, nurses, receptionists, patients, and appointments."
+      },
+      {
+        "name": "Doctor workspace",
+        "desc": "Queue, live session, autofilled forms, orders, history, and SOAP review in one screen."
+      },
+      {
+        "name": "Nurse workspace",
+        "desc": "A department-scoped queue with one-tap session start, vitals capture, report upload, and shift visibility."
+      },
+      {
+        "name": "Receptionist workspace",
+        "desc": "Registration, booking, rescheduling, and intake — built for front-desk speed."
+      },
+      {
+        "name": "Role-based routing",
+        "desc": "After OTP-verified login, each user is routed to the dashboard for their role automatically."
+      }
+    ]
+  },
+  {
+    "id": "compliance",
+    "icon": "🔐",
+    "title": "Security & compliance",
+    "blurb": "HIPAA-aligned controls built into every layer, not bolted on.",
+    "items": [
+      {
+        "name": "Role-based access control",
+        "desc": "Admin, receptionist, nurse, and doctor roles are enforced at every API route via auth middleware — the UI is never the security boundary."
+      },
+      {
+        "name": "AES-encrypted, OTP-verified auth",
+        "desc": "Auth tokens are AES-encrypted in the JWT and sent on each request; every login requires a one-time password verification step."
+      },
+      {
+        "name": "Full audit logging",
+        "desc": "Every sensitive action is logged with the user, timestamp, and resource ID, reviewable and exportable by admins."
+      },
+      {
+        "name": "PHI-safe logging",
+        "desc": "Logger and error utilities are built to keep Protected Health Information out of log streams and error payloads — logs capture intent, not content."
+      },
+      {
+        "name": "Request traceability",
+        "desc": "Every request returns an X-Request-Id and uses a structured error envelope, so any issue can be traced without ever touching patient data."
+      },
+      {
+        "name": "Session idle timeout",
+        "desc": "SessionIdleGuard automatically signs out inactive sessions on shared workstations, with a configurable timeout."
+      },
+      {
+        "name": "Encryption everywhere",
+        "desc": "Data is encrypted at rest (AES-256) and in transit (TLS 1.3) across every service layer."
+      }
+    ]
+  },
+  {
+    "id": "platform",
+    "icon": "🧩",
+    "title": "Platform & architecture",
+    "blurb": "The engineering foundation behind the product.",
+    "items": [
+      {
+        "name": "Node API",
+        "desc": "An Express + TypeScript API on MySQL (raw SQL via TypeORM), organised by domain modules — auth attaches user and role to every request."
+      },
+      {
+        "name": "Python AI service",
+        "desc": "A FastAPI service on MongoDB (Motor) with Pydantic v2 schemas and GPT-4o, handling transcription intelligence, parsing, and OCR."
+      },
+      {
+        "name": "React frontend",
+        "desc": "A React + Vite + TypeScript app styled with TailwindCSS and shadcn/ui, configurable per environment."
+      },
+      {
+        "name": "Multi-tenant by default",
+        "desc": "Hospital-scoped data isolation and API-key resolution keep every clinic’s data separate end to end."
+      }
+    ]
+  }
+]

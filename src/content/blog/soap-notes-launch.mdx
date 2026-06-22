@@ -1,0 +1,67 @@
+---
+title: "Introducing structured SOAP notes"
+excerpt: "Subjective, Objective, Assessment, Plan — four discrete fields alongside your narrative notes, auto-generated from the transcript and reviewable before you complete the session."
+author: Healthy Vignettes Team
+authorInitials: HV
+date: Jun 5, 2026
+category: Product
+readTime: 5 min read
+featured: false
+glyph: S·O·A·P
+coverColor: "linear-gradient(135deg, #2F5417 0%, #3E7A1E 100%)"
+---
+
+We've shipped structured SOAP notes to all Pro and Enterprise accounts.
+
+Here's what's new, what didn't change, and why we built it this way.
+
+## What's new
+
+Every consultation now has four additional fields alongside the existing narrative note:
+
+- **Subjective** — the patient's reported symptoms and history
+- **Objective** — clinician observations, vitals, exam findings
+- **Assessment** — diagnosis and clinical reasoning
+- **Plan** — next steps, prescriptions, referrals, follow-up
+
+These fields are populated by the AI at the end of the session using the transcript, session vitals, nurse-captured forms, and any test orders created during the consult.
+
+## The session-end review dialog
+
+When a doctor clicks **Complete Session**, instead of a simple confirmation, a SOAP review dialog now opens.
+
+The dialog shows the AI-generated SOAP draft. The doctor can:
+
+1. **Accept as-is** — save the SOAP and complete the session
+2. **Edit** — modify any of the four fields before saving
+3. **Regenerate** — ask the AI for a fresh draft (useful if the first attempt missed something)
+4. **Skip** — complete the session without a SOAP note
+
+Nothing is forced. SOAP is additive — it enriches the record but doesn't replace the narrative note.
+
+## What didn't change
+
+The free-text narrative consult note is exactly as it was. SOAP is a parallel structure. If your workflow doesn't include SOAP, nothing about your session flow changes.
+
+Existing consultations are unaffected. The new fields simply remain empty for completed sessions that predate this release.
+
+## Why we built it this way
+
+The clinical community is split on SOAP. Some doctors find structured documentation genuinely useful for clarity and handoffs. Others prefer narrative. We didn't want to pick a side.
+
+The additive design means:
+- Clinics that want SOAP get it, auto-populated, with a review step
+- Clinics that don't want it don't have to think about it
+- Either way, the narrative note is the canonical record
+
+The session-end review dialog was the critical piece. Generating SOAP silently in the background and storing it without a clinician ever seeing it felt wrong — especially given how much variation there is in what "assessment" means to different specialties. The review step makes the AI's role visible and the doctor's sign-off explicit.
+
+## Abbreviation annotation in SOAP generation
+
+One detail worth calling out: the SOAP generation uses the same annotated transcript we use for form autofill. Every abbreviation is already expanded before the LLM sees the text — so the AI is working with "shortness of breath" and "hypertension", not "SOB" and "HTN".
+
+This consistently produces more coherent SOAP output, especially for specialties that rely heavily on clinical shorthand.
+
+---
+
+*SOAP notes are available on Pro and Enterprise plans. Apply migration v48 to enable the new fields. [See all features →](/features#documentation)*

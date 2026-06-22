@@ -1,0 +1,32 @@
+---
+title: Slots, availability, and doctor rules
+description: How slot durations, doctor availability, and schedule windows control what can be booked.
+category: Scheduling
+order: 2
+---
+
+Booking availability is driven by three things: doctor slot rules, the work schedule, and existing appointments. This article explains how they fit together.
+
+## Slot duration rules
+
+Admins set a slot duration per doctor (default 15 minutes) in **Admin → Slots**. This determines the granularity of the booking calendar for that doctor.
+
+## Doctor availability
+
+A doctor only appears in the booking calendar for:
+- Departments they're assigned to
+- Time windows where they're scheduled on duty (per the work schedule)
+
+If a doctor isn't scheduled, their slots won't be offered.
+
+## Slot-window validation
+
+On Enterprise plans, appointment booking validates against the active staff schedule. If you try to book outside a staffed window, the system flags it — so you don't book a patient into an unstaffed slot.
+
+## Conflict handling
+
+When a requested slot is full, the system doesn't dead-end. It returns the **nearest alternatives** — same doctor later, a different doctor at the same time, or the next available day — so the receptionist can rebook in one step. See [Booking an appointment](/knowledge-base/scheduling/booking-an-appointment).
+
+## Checking availability
+
+Availability is resolved live from the doctor list, slot list, and current bookings each time the calendar opens, so two receptionists never double-book the same slot.

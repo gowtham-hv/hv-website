@@ -1,0 +1,132 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { getStories } from '../lib/storyblok';
+
+// Source: Storyblok "jobRole" stories under careers/ (falls back to local snapshot).
+// responsibilities/requirements are markdown bullet lists; split back into arrays
+// to preserve the per-item styling. stack is a comma-separated string.
+const mdLines = (md: string) => String(md || '').split('\n').map(l => l.replace(/^[-*]\s+/, '').trim()).filter(Boolean);
+const roleStories = await getStories('careers/');
+const roles = roleStories.map((s: any) => ({
+  id: s.slug,
+  title: s.content.title,
+  team: s.content.team,
+  location: s.content.location,
+  type: s.content.type,
+  summary: s.content.summary,
+  stack: String(s.content.stack || '').split(',').map((x: string) => x.trim()).filter(Boolean),
+  responsibilities: mdLines(s.content.responsibilities),
+  requirements: mdLines(s.content.requirements),
+}));
+
+const values = [
+  { icon: 'target', title: 'Clinicians stay in control', desc: 'We build AI that assists judgment, never replaces it.' },
+  { icon: 'lock', title: 'Privacy is not a feature', desc: 'HIPAA-aligned thinking is baked into every decision.' },
+  { icon: 'leaf', title: 'Calm over clever', desc: 'We build for the busy Thursday clinic, not the demo.' },
+  { icon: 'globe', title: 'Remote-first', desc: 'Outcome-focused, async, and trusting by default.' },
+];
+---
+<BaseLayout title="Careers — Build the calm clinic with us" active="company">
+
+  <!-- HERO -->
+  <header style="position: relative; overflow: hidden;">
+    <div class="ghost-text" style="top: 30px; right: 10px; font-size: 170px;">JOIN US</div>
+    <div class="orb orb-drift" style="top: -180px; left: -140px; width: 560px; height: 560px; border-radius: 50%; background: radial-gradient(circle, rgba(140,198,62,0.14) 0%, rgba(140,198,62,0) 65%);"></div>
+    <div style="max-width: 1180px; margin: 0 auto; padding: 80px 32px 56px; position: relative; z-index: 2;">
+      <div class="anim-fade-up" style="display: inline-flex; background: var(--green-bg); border: 1px solid var(--green-border); color: var(--green); font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 7px 14px; border-radius: 999px;">Careers</div>
+      <h1 class="anim-fade-up-1" style="font-family: 'Sora', sans-serif; font-size: 50px; line-height: 1.08; letter-spacing: -0.025em; font-weight: 700; color: var(--text); margin: 20px 0 0; max-width: 720px;">Build the <span class="gradient-text">calm clinic</span> with us</h1>
+      <p class="anim-fade-up-2" style="font-size: 18px; line-height: 1.65; color: var(--text-body); max-width: 580px; margin: 18px 0 0;">We're a small, remote-first team building AI-native clinical software that gets out of the clinician's way. If you want your code to give doctors their evenings back, read on.</p>
+      <div class="anim-fade-up-3" style="display: flex; gap: 14px; margin-top: 30px; flex-wrap: wrap;">
+        <a href="#openings" style="background: #2E6B1A; color: #FFFFFF; font-size: 16px; font-weight: 700; text-decoration: none; padding: 14px 26px; border-radius: 999px;">See open roles</a>
+        <a href="mailto:info@healthyvignettes.com?subject=General%20application" style="color: var(--text); font-size: 16px; font-weight: 700; text-decoration: none; padding: 14px 22px; border-radius: 999px; border: 1.5px solid var(--border);">Send an open application</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- VALUES -->
+  <section style="padding: 48px 0 72px;">
+    <div data-reveal style="max-width: 1180px; margin: 0 auto; padding: 0 32px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;">
+      {values.map((v, i) => (
+        <div class="lift" data-reveal style={`--reveal-delay: ${i * 0.08}s; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px;`}>
+          <div style="width: 46px; height: 46px; border-radius: 12px; background: var(--green-bg); color: var(--green); display: flex; align-items: center; justify-content: center; margin-bottom: 14px;"><Icon name={v.icon} size={23} /></div>
+          <div style="font-family: 'Sora', sans-serif; font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 6px;">{v.title}</div>
+          <p style="font-size: 13.5px; line-height: 1.6; color: var(--text-body); margin: 0;">{v.desc}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- OPENINGS -->
+  <section id="openings" style="padding: 16px 0 96px;">
+    <div style="max-width: 980px; margin: 0 auto; padding: 0 32px;">
+      <div data-reveal style="text-align: center; margin-bottom: 44px;">
+        <h2 style="font-family: 'Sora', sans-serif; font-size: 38px; line-height: 1.12; letter-spacing: -0.02em; font-weight: 700; color: var(--text); margin: 0;">Open roles</h2>
+        <p style="font-size: 16px; color: var(--text-muted); margin: 12px 0 0;">Two roles, both central to the product. We move fast on great candidates.</p>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 22px;">
+        {roles.map(role => (
+          <div id={role.id} class="glow-hover" data-reveal style="background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 36px 38px; scroll-margin-top: 92px;">
+            <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap;">
+              <div>
+                <h3 style="font-family: 'Sora', sans-serif; font-size: 24px; line-height: 1.2; letter-spacing: -0.015em; font-weight: 700; color: var(--text); margin: 0;">{role.title}</h3>
+                <div style="display: flex; align-items: center; gap: 10px; margin-top: 10px; flex-wrap: wrap;">
+                  <span style="font-size: 12.5px; font-weight: 700; color: var(--green); background: var(--green-bg); border-radius: 999px; padding: 4px 12px;">{role.team}</span>
+                  <span style="font-size: 12.5px; font-weight: 700; color: var(--text-body); background: var(--surface-2); border-radius: 999px; padding: 4px 12px;">{role.location}</span>
+                  <span style="font-size: 12.5px; font-weight: 700; color: var(--text-body); background: var(--surface-2); border-radius: 999px; padding: 4px 12px;">{role.type}</span>
+                </div>
+              </div>
+              <a href={`mailto:info@healthyvignettes.com?subject=Application: ${role.title}`} class="btn" style="white-space: nowrap; background: #2E6B1A; color: #FFFFFF; font-size: 14.5px; font-weight: 700; text-decoration: none; padding: 12px 22px; border-radius: 999px; transition: background 0.2s, transform 0.2s;"
+                 onmouseover="this.style.background='#2F6113'; this.style.transform='translateY(-2px)'" onmouseout="this.style.background='var(--green)'; this.style.transform=''">Apply</a>
+            </div>
+
+            <p style="font-size: 16px; line-height: 1.7; color: var(--text-body); margin: 20px 0 0;">{role.summary}</p>
+
+            <!-- Stack chips -->
+            <div style="display: flex; flex-wrap: wrap; gap: 7px; margin-top: 20px;">
+              {role.stack.map(s => (
+                <span style="font-size: 12px; font-weight: 700; color: var(--text-body); background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 5px 11px;">{s}</span>
+              ))}
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 28px;">
+              <div>
+                <div style="font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 12px;">What you'll do</div>
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+                  {role.responsibilities.map(r => (
+                    <div style="display: flex; gap: 10px; font-size: 14px; line-height: 1.55; color: var(--text-body);"><span style="color: var(--green); font-weight: 700; flex-shrink: 0;">✓</span>{r}</div>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <div style="font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 12px;">What we're looking for</div>
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+                  {role.requirements.map(r => (
+                    <div style="display: flex; gap: 10px; font-size: 14px; line-height: 1.55; color: var(--text-body);"><span style="color: var(--green-light); font-weight: 700; flex-shrink: 0;">•</span>{r}</div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="padding: 0 0 104px;">
+    <div data-reveal="scale" style="max-width: 1180px; margin: 0 auto; padding: 0 32px;">
+      <div style="background: #1F3A0E; border-radius: 24px; padding: 64px 56px; text-align: center; position: relative; overflow: hidden;">
+        <div class="bg-grid" style="position: absolute; inset: 0; opacity: 0.4;"></div>
+        <div class="orb orb-drift" style="top: -140px; left: 50%; transform: translateX(-50%); width: 540px; height: 540px; border-radius: 50%; background: radial-gradient(circle, rgba(140,198,62,0.26) 0%, rgba(140,198,62,0) 70%);"></div>
+        <h2 style="font-family: 'Sora', sans-serif; font-size: 36px; font-weight: 700; color: #F4F9EC; margin: 0; position: relative;">Don't see your role?</h2>
+        <p style="font-size: 16px; color: #B9C9A6; margin: 14px auto 0; max-width: 440px; position: relative;">We're always glad to hear from thoughtful people. Tell us how you'd help build the calm clinic.</p>
+        <div style="position: relative; margin-top: 30px;">
+          <a href="mailto:info@healthyvignettes.com?subject=Open%20application" style="background: var(--green-light); color: #FFFFFF; font-size: 16px; font-weight: 700; text-decoration: none; padding: 14px 28px; border-radius: 999px;">Send an open application</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>

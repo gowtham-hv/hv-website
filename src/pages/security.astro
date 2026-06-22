@@ -1,0 +1,121 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+
+const pillars = [
+  { icon: 'lock', title: 'AES-256 encryption at rest', desc: 'All data encrypted at rest using AES-256. Auth tokens AES-encrypted in the JWT payload.' },
+  { icon: 'link', title: 'TLS 1.3 in transit', desc: 'All traffic encrypted in transit. No plaintext communication between any service layer.' },
+  { icon: 'users', title: 'Role-based access', desc: 'Admin, receptionist, nurse, and doctor roles enforced at every API route via middleware. No cross-role data leakage.' },
+  { icon: 'file-text', title: 'PHI-safe logging', desc: 'Logger utilities enforce no PHI in error payloads or log streams. Audit logs capture intent, not content.' },
+  { icon: 'history', title: 'Full audit trail', desc: '100% of sensitive actions — creates, edits, deletes, status changes — logged with user ID, timestamp, and resource.' },
+  { icon: 'cpu', title: 'Clinician-controlled AI', desc: 'AI suggestions always require clinician review. Conflict-safe autofill never overwrites a human edit.' },
+  { icon: 'key', title: 'OTP-verified sign-in', desc: 'Every login requires a one-time password verification step. No password-only access to PHI.' },
+  { icon: 'clock', title: 'Session idle timeout', desc: 'SessionIdleGuard automatically terminates inactive sessions. Configurable timeout per policy.' },
+];
+
+const auditSamples = [
+  { action: 'Patient profile updated', user: 'receptionist@clinic', time: 'Today 09:14' },
+  { action: 'Appointment rescheduled', user: 'receptionist@clinic', time: 'Today 09:22' },
+  { action: 'Report uploaded', user: 'nurse@clinic', time: 'Today 10:08' },
+  { action: 'OTP verified — sign-in', user: 'doctor@clinic', time: 'Today 10:15' },
+  { action: 'Consult note created', user: 'doctor@clinic', time: 'Today 10:47' },
+  { action: 'Audit log reviewed', user: 'admin@clinic', time: 'Today 11:02' },
+];
+---
+<BaseLayout title="Security & Trust — Built like the record depends on it" active="security">
+
+  <!-- HERO -->
+  <header style="position: relative;">
+    <div style="position: absolute; top: -180px; right: -140px; width: 620px; height: 620px; border-radius: 50%; background: radial-gradient(circle, rgba(140,198,62,0.12) 0%, rgba(140,198,62,0) 65%); pointer-events: none;"></div>
+    <div style="max-width: 1180px; margin: 0 auto; padding: 80px 32px 72px; position: relative;">
+      <div class="anim-fade-up" style="display: inline-flex; background: var(--green-bg); border: 1px solid var(--green-border); color: var(--green); font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 7px 14px; border-radius: 999px;">Security &amp; trust</div>
+      <h1 class="anim-fade-up-1" style="font-family: 'Sora', sans-serif; font-size: 52px; line-height: 1.08; letter-spacing: -0.025em; font-weight: 700; color: var(--text); margin: 20px 0 0; max-width: 680px;">Built like <span class="gradient-text">the record depends on it.</span></h1>
+      <p class="anim-fade-up-2" style="font-size: 18px; line-height: 1.65; color: var(--text-body); max-width: 560px; margin: 18px 0 0;">HIPAA-aligned by design — not bolted on. Every layer encrypted, every action audited, every AI suggestion reviewed by a clinician before it touches the chart.</p>
+
+      <div class="anim-fade-up-3" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 44px; max-width: 640px;">
+        {[
+          { stat: 'AES-256', label: 'At rest' },
+          { stat: 'TLS 1.3', label: 'In transit' },
+          { stat: '100%', label: 'Audit-logged' },
+          { stat: 'OTP', label: 'Verified sign-in' },
+        ].map(s => (
+          <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; text-align: center;">
+            <div style="font-family: 'Sora', sans-serif; font-size: 22px; font-weight: 800; color: var(--text);">{s.stat}</div>
+            <div style="font-size: 12.5px; font-weight: 700; color: var(--text-muted); margin-top: 4px;">{s.label}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </header>
+
+  <!-- PILLARS -->
+  <section style="padding: 56px 0 80px; background: var(--surface-2);">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 0 32px;">
+      <h2 style="font-family: 'Sora', sans-serif; font-size: 36px; font-weight: 700; color: var(--text); margin: 0 0 40px; text-align: center;">Eight layers of protection</h2>
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;">
+        {pillars.map((p, i) => (
+          <div class="lift glow-hover" data-reveal style={`--reveal-delay: ${(i % 4) * 0.07}s; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 26px;`}>
+            <div style="width: 46px; height: 46px; border-radius: 12px; background: var(--green-bg); color: var(--green); display: flex; align-items: center; justify-content: center; margin-bottom: 14px;"><Icon name={p.icon} size={23} /></div>
+            <div style="font-family: 'Sora', sans-serif; font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 8px;">{p.title}</div>
+            <p style="font-size: 14px; line-height: 1.6; color: var(--text-body); margin: 0;">{p.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- AUDIT LOG DEMO -->
+  <section style="padding: 80px 0;">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 0 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;">
+      <div>
+        <div style="display: inline-flex; background: var(--green-bg); border: 1px solid var(--green-border); color: var(--green); font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 7px 14px; border-radius: 999px; margin-bottom: 18px;">Audit trail</div>
+        <h2 style="font-family: 'Sora', sans-serif; font-size: 36px; font-weight: 700; color: var(--text); margin: 0 0 14px;">Every action, on the record.</h2>
+        <p style="font-size: 16px; line-height: 1.7; color: var(--text-body); margin: 0 0 20px;">Admins can review the full audit log at any time — who did what, when, and to which resource. Request IDs link logs to API calls. Nothing is anonymous.</p>
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          {['Immutable log entries','User, timestamp, and resource ID on every row','Accessible only to admin role','Exportable for compliance review'].map(item => (
+            <div style="display: flex; align-items: center; gap: 9px;">
+              <span style="color: var(--green); font-weight: 700;">✓</span>
+              <span style="font-size: 14.5px; font-weight: 700; color: var(--text-body);">{item}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; box-shadow: 0 16px 40px -20px rgba(31,58,14,0.16);">
+        <div style="padding: 14px 20px; border-bottom: 1px solid var(--border); background: var(--bg);">
+          <span style="font-size: 13px; font-weight: 700; color: var(--text-body);">Audit log — today</span>
+        </div>
+        {auditSamples.map(row => (
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: 13px 20px; border-bottom: 1px solid var(--surface-2); font-size: 13.5px;">
+            <div>
+              <div style="font-weight: 700; color: var(--text);">{row.action}</div>
+              <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">{row.user}</div>
+            </div>
+            <span style="font-size: 12px; color: var(--text-muted); font-weight: 700; white-space: nowrap;">{row.time}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPLIANCE -->
+  <section style="padding: 0 0 104px;">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 0 32px;">
+      <div style="background: #1F3A0E; border-radius: 22px; padding: 52px 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;">
+        <div>
+          <h2 style="font-family: 'Sora', sans-serif; font-size: 34px; font-weight: 700; color: #F4F9EC; margin: 0 0 14px;">Compliance made easy</h2>
+          <p style="font-size: 16px; color: #B9C9A6; margin: 0;">Pro and Enterprise plans include a BAA. SSO, data residency, and dedicated compliance review available for Enterprise customers.</p>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          {['HIPAA-ready','BAA available','SSO support','Data residency','OTP sign-in','Full audit log'].map(item => (
+            <div style="display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.07); border-radius: 10px; padding: 12px 14px;">
+              <span style="color: var(--green-light); font-weight: 700; font-size: 14px;">✓</span>
+              <span style="font-size: 13.5px; font-weight: 700; color: #E8F0E2;">{item}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>

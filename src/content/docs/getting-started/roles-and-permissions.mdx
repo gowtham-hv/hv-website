@@ -1,0 +1,47 @@
+---
+title: Roles and permissions
+description: What each role can see and do — and how to manage access.
+category: Getting started
+order: 2
+---
+
+Healthy Vignettes uses four roles. Access is enforced at every API route — not just the UI — so users cannot access data outside their role even with direct API calls.
+
+## The four roles
+
+### Admin
+- Configure departments, sub-departments, and slot rules
+- Manage staff accounts and role assignments
+- Configure work schedule templates, requirements, and assignments
+- View and export audit logs
+- Manage role-based permissions
+
+### Receptionist
+- Register and update patient records
+- Book, reschedule, and cancel appointments
+- View appointment history and patient profiles
+- Handle walk-in intake
+
+### Nurse
+- View department-scoped patient queue
+- Start clinical sessions
+- Capture vitals and upload patient reports
+- View work schedule status
+
+### Doctor
+- Full clinical workspace (forms, notes, prescriptions, test orders)
+- Live transcription with abbreviation expansion
+- SOAP note generation and review
+- View previous consultations and uploaded documents
+
+## Changing a staff member's role
+
+1. Admin navigates to **Settings → Staff**.
+2. Select the staff member.
+3. Change the role dropdown and save.
+
+Role changes take effect on the user's next login.
+
+## Session idle timeout
+
+For HIPAA compliance, all sessions time out after a period of inactivity. The default is 30 minutes. Admins can adjust this in **Settings → Security**.

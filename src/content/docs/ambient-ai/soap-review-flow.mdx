@@ -1,0 +1,55 @@
+---
+title: Editing and saving the SOAP review
+description: How the session-end SOAP review dialog works — generating, editing, and signing off on structured notes.
+category: Ambient AI
+order: 3
+---
+
+When you click **Complete Session**, instead of a simple confirmation dialog, a SOAP review screen opens. Here's how to use it.
+
+## What you'll see
+
+The dialog shows four text areas:
+
+| Field | What it contains |
+|-------|-----------------|
+| **Subjective** | Patient-reported symptoms, history, complaints |
+| **Objective** | Exam findings, vitals, observations |
+| **Assessment** | Your diagnosis and clinical reasoning |
+| **Plan** | Next steps: prescriptions, referrals, follow-up |
+
+If the session had a transcript, these are pre-filled by the AI. If not, they're blank and you can type directly.
+
+## What the AI uses to generate SOAP
+
+The AI uses:
+- The full annotated transcript (with abbreviations expanded)
+- Vitals and nurse-captured form data from the session
+- Any test orders created during the consult
+- The `clinical_context` field in the SOAP_NOTE schema
+
+This is why SOAP output is generally richer than what you'd get from transcript alone.
+
+## Editing the draft
+
+Click into any field and edit freely. The AI draft is just a starting point — everything is editable before you save.
+
+## Regenerating
+
+If the draft misses something significant, click **Regenerate**. A fresh SOAP will be generated from the same source data. You can regenerate as many times as you need.
+
+## Skipping SOAP
+
+Click **Skip** to complete the session without saving a SOAP note. The narrative consult note is unaffected.
+
+## Saving and completing
+
+Click **Save SOAP & complete session** to:
+1. Persist the four SOAP fields to the `consult_notes` record
+2. Mark the visit status as **fulfilled**
+
+The SOAP fields can be reviewed in the patient's consultation history.
+
+## Important: SOAP is additive
+
+SOAP notes do not replace narrative consult notes. Both exist independently. If your workflow uses only narrative notes, nothing about your session flow changes.

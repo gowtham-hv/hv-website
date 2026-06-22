@@ -1,0 +1,35 @@
+---
+title: Signing in with OTP
+description: How OTP-verified sign-in works and how to troubleshoot login issues.
+category: Account & security
+order: 1
+---
+
+Every sign-in to Healthy Vignettes requires a one-time password (OTP) verification step. There is no password-only access to patient data.
+
+## How sign-in works
+
+1. Enter your email and password.
+2. The system sends a one-time password to your registered contact.
+3. Enter the OTP to complete sign-in.
+4. You're routed to your role's dashboard (admin, receptionist, nurse, or doctor).
+
+Behind the scenes, your session token is AES-encrypted and sent on each request — and every sign-in (OTP verification) is recorded in the audit log.
+
+## Troubleshooting
+
+**Didn't receive the OTP?**
+- Check the contact method on file with your admin.
+- Wait a moment and request a new code.
+
+**OTP expired?**
+- Codes are time-limited. Request a fresh one and enter it promptly.
+
+**Locked out?**
+- Contact your clinic admin to confirm your account is active and your contact details are correct.
+
+## Why OTP is required
+
+For HIPAA-aligned access control, a password alone is not enough to reach PHI. OTP adds a second factor on every login, and the audit log records each verified sign-in.
+
+See also: [Session timeout and automatic logout](/knowledge-base/account-security/session-timeout).

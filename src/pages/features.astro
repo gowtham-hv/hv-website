@@ -1,0 +1,107 @@
+---
+export const prerender = false;
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getStories } from '../lib/storyblok';
+import featureOrder from '../data/features.json';
+
+// Source: Storyblok "featureCategory" stories under features/ (falls back to local snapshot).
+// Preserve the original category order via the local data file's id sequence.
+const order = (featureOrder as any[]).map((c) => c.id);
+const catStories = await getStories('features/');
+const categories = catStories
+  .map((s: any) => ({ id: s.slug, icon: s.content.icon, title: s.content.title, blurb: s.content.blurb, items: s.content.items || [] }))
+  .sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+
+const totalFeatures = categories.reduce((n, c) => n + c.items.length, 0);
+---
+<BaseLayout title="Feature documentation — Every capability in one place" active="features">
+
+  <!-- HERO -->
+  <header style="position: relative; overflow: hidden;">
+    <div class="ghost-text" style="top: 30px; left: -10px; font-size: 170px;">FEATURES</div>
+    <div class="orb orb-drift" style="top: -180px; right: -150px; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(140,198,62,0.14) 0%, rgba(140,198,62,0) 65%);"></div>
+    <div style="max-width: 1180px; margin: 0 auto; padding: 76px 32px 44px; position: relative; z-index: 2;">
+      <div class="anim-fade-up" style="display: inline-flex; background: var(--green-bg); border: 1px solid var(--green-border); color: var(--green); font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 7px 14px; border-radius: 999px;">Feature documentation</div>
+      <h1 class="anim-fade-up-1" style="font-family: 'Sora', sans-serif; font-size: 48px; line-height: 1.08; letter-spacing: -0.025em; font-weight: 700; color: var(--text); margin: 18px 0 0;">Every feature, in <span class="gradient-text">one place</span></h1>
+      <p class="anim-fade-up-2" style="font-size: 18px; line-height: 1.6; color: var(--text-body); max-width: 620px; margin: 16px 0 0;">The complete capability catalog for Healthy Vignettes — {totalFeatures} features across {categories.length} areas, from the front door to the final signed note. Pick a category to jump in.</p>
+      <div class="anim-fade-up-3" style="display: flex; align-items: center; gap: 18px; margin-top: 26px; flex-wrap: wrap;">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span style="font-family: 'Sora', sans-serif; font-size: 26px; font-weight: 800; color: var(--text);">{totalFeatures}</span>
+          <span style="font-size: 13px; font-weight: 700; color: var(--text-muted);">capabilities</span>
+        </div>
+        <span style="width: 4px; height: 4px; border-radius: 50%; background: var(--border);"></span>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span style="font-family: 'Sora', sans-serif; font-size: 26px; font-weight: 800; color: var(--text);">{categories.length}</span>
+          <span style="font-size: 13px; font-weight: 700; color: var(--text-muted);">areas</span>
+        </div>
+        <span style="width: 4px; height: 4px; border-radius: 50%; background: var(--border);"></span>
+        <span style="font-size: 12.5px; font-weight: 700; color: var(--green-light); background: var(--green-bg); padding: 5px 12px; border-radius: 999px;">● new = shipped recently</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- BODY -->
+  <section style="padding: 16px 0 96px;">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 0 32px; display: grid; grid-template-columns: 244px 1fr; gap: 48px; align-items: start;">
+
+      <!-- Sticky nav -->
+      <nav style="position: sticky; top: 92px; display: flex; flex-direction: column; gap: 3px; max-height: calc(100vh - 112px); overflow-y: auto;">
+        <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); padding: 0 14px 10px;">Categories</div>
+        {categories.map(cat => (
+          <a href={`#${cat.id}`} style="display: flex; align-items: center; justify-content: space-between; gap: 10px; text-decoration: none; padding: 9px 14px; border-radius: 10px; font-size: 14px; font-weight: 700; color: var(--text-body); transition: background 0.15s, color 0.15s;"
+             onmouseover="this.style.background='var(--surface-2)'; this.style.color='var(--green)'" onmouseout="this.style.background=''; this.style.color='var(--text-body)'">
+            <span style="display: flex; align-items: center; gap: 9px;"><span style="font-size: 15px;">{cat.icon}</span>{cat.title}</span>
+            <span style="font-size: 12px; font-weight: 700; color: var(--text-muted);">{cat.items.length}</span>
+          </a>
+        ))}
+      </nav>
+
+      <!-- Feature sections -->
+      <div style="display: flex; flex-direction: column; gap: 16px;">
+        {categories.map(cat => (
+          <section id={cat.id} data-reveal class="glow-hover" style="scroll-margin-top: 92px; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 30px 32px;">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <span style="width: 42px; height: 42px; border-radius: 12px; background: var(--green-bg); display: flex; align-items: center; justify-content: center; font-size: 20px;">{cat.icon}</span>
+              <div>
+                <h2 style="font-family: 'Sora', sans-serif; font-size: 21px; font-weight: 700; color: var(--text); margin: 0;">{cat.title}</h2>
+                <div style="font-size: 13.5px; color: var(--text-muted); margin-top: 2px;">{cat.blurb}</div>
+              </div>
+            </div>
+            <div style="display: flex; flex-direction: column; margin-top: 18px;">
+              {cat.items.map(item => (
+                <div style="display: flex; align-items: flex-start; gap: 14px; padding: 16px 0; border-top: 1px solid var(--surface-2);">
+                  <span style="width: 22px; height: 22px; border-radius: 7px; background: var(--surface-2); color: var(--green); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;">✓</span>
+                  <div style="flex: 1;">
+                    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                      <span style="font-family: 'Sora', sans-serif; font-size: 15.5px; font-weight: 600; color: var(--text);">{item.name}</span>
+                      {'badge' in item && item.badge && (
+                        <span style="background: var(--green-bg); color: var(--green); font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--green-border);">{item.badge === 'new' ? '● new' : item.badge}</span>
+                      )}
+                    </div>
+                    <div style="font-size: 14.5px; line-height: 1.65; color: var(--text-body); margin-top: 5px;">{item.desc}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="padding: 0 0 104px;">
+    <div data-reveal="scale" style="max-width: 1180px; margin: 0 auto; padding: 0 32px;">
+      <div style="background: #1F3A0E; border-radius: 24px; padding: 60px 56px; text-align: center; position: relative; overflow: hidden;">
+        <div class="bg-grid" style="position: absolute; inset: 0; opacity: 0.4;"></div>
+        <div class="orb orb-drift" style="top: -140px; left: 50%; transform: translateX(-50%); width: 540px; height: 540px; border-radius: 50%; background: radial-gradient(circle, rgba(140,198,62,0.25) 0%, rgba(140,198,62,0) 70%);"></div>
+        <h2 style="font-family: 'Sora', sans-serif; font-size: 38px; line-height: 1.14; letter-spacing: -0.02em; font-weight: 700; color: #F4F9EC; margin: 0; position: relative;">See these features in your workflow</h2>
+        <p style="font-size: 17px; line-height: 1.65; color: #B9C9A6; margin: 16px auto 0; max-width: 460px; position: relative;">A 30-minute walkthrough — registration to signed SOAP note.</p>
+        <div style="position: relative; margin-top: 32px;">
+          <a href="/contact" style="background: var(--green-light); color: #FFFFFF; font-size: 16px; font-weight: 700; text-decoration: none; padding: 14px 28px; border-radius: 999px;">Book a demo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>

@@ -1,0 +1,36 @@
+---
+title: Lab document OCR and extraction
+description: How the four-pass OCR pipeline turns uploaded lab PDFs into structured results.
+category: Ambient AI
+order: 4
+---
+
+When you upload a lab report or clinical document, Healthy Vignettes extracts structured data from it using a layered OCR pipeline. This article explains how it works.
+
+## The four-pass pipeline
+
+The system tries progressively more capable methods, stopping when it has a confident result:
+
+1. **pdfplumber** — fast text extraction for clean, text-based PDFs.
+2. **AWS Textract** — OCR for scanned or image-based documents.
+3. **Textract + preprocessing** — image cleanup (deskew, contrast) then Textract again, for low-quality scans.
+4. **GPT-4o Vision** — vision-model extraction for the hardest layouts and handwriting.
+
+Each pass improves fidelity, so even a poorly-scanned fax can yield structured output.
+
+## What gets extracted
+
+For lab documents, the pipeline extracts:
+- Test names
+- Values and units
+- Reference ranges
+
+These are structured and linked to the patient record.
+
+## Abbreviation annotation on OCR text
+
+Before the extracted text is sent to the LLM for structuring, it passes through the same ISMP-safe abbreviation annotation used for transcripts. This keeps terminology consistent across transcribed and OCR'd content. See [Clinical abbreviation expansion](/knowledge-base/ambient-ai/abbreviation-expansion).
+
+## Uploading a document
+
+Nurses and doctors upload reports from the patient profile or during a session. The document is linked to the patient (and the session, if uploaded during one).

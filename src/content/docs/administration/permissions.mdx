@@ -1,0 +1,31 @@
+---
+title: Managing permissions
+description: How role-based access control works and how to manage what each role can do.
+category: Administration
+order: 4
+---
+
+Access in Healthy Vignettes is governed by role-based permissions, enforced at every API route — not just hidden in the UI.
+
+## The role model
+
+Four roles, each with a purpose-built scope:
+
+- **Admin** — full clinic configuration, audit logs, permissions.
+- **Receptionist** — patient registration and appointment management.
+- **Nurse** — department-scoped sessions, vitals, report uploads.
+- **Doctor** — full clinical workspace, SOAP, prescriptions, orders.
+
+See [Roles and permissions](/knowledge-base/getting-started/roles-and-permissions) for the full breakdown.
+
+## How enforcement works
+
+Auth middleware attaches the user's ID and role to every request. Each route checks the role before doing anything. A user cannot reach data outside their role even by calling the API directly — the UI is not the security boundary.
+
+## Changing permissions
+
+Admins manage roles in **Admin → Permissions**. Assign or change a staff member's role; changes take effect on their next sign-in.
+
+## Audit trail
+
+Permission changes are themselves recorded in the audit log, so there's always a record of who changed access and when. See [Reviewing audit logs](/knowledge-base/administration/audit-logs).

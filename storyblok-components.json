@@ -1,0 +1,235 @@
+{
+  "components": [
+    {
+      "name": "page",
+      "display_name": "Page",
+      "is_root": true,
+      "is_nestable": false,
+      "schema": {
+        "body": {
+          "type": "bloks",
+          "pos": 0
+        }
+      }
+    },
+    {
+      "name": "blogPost",
+      "display_name": "Blog Post",
+      "is_root": true,
+      "is_nestable": false,
+      "schema": {
+        "title": {
+          "type": "text",
+          "pos": 0
+        },
+        "excerpt": {
+          "type": "textarea",
+          "pos": 1
+        },
+        "author": {
+          "type": "text",
+          "pos": 2
+        },
+        "authorInitials": {
+          "type": "text",
+          "pos": 3
+        },
+        "date": {
+          "type": "text",
+          "pos": 4
+        },
+        "category": {
+          "type": "option",
+          "pos": 5,
+          "use_uuid": false,
+          "options": [
+            {
+              "name": "Clinical AI",
+              "value": "Clinical AI"
+            },
+            {
+              "name": "Product",
+              "value": "Product"
+            },
+            {
+              "name": "Company",
+              "value": "Company"
+            },
+            {
+              "name": "Engineering",
+              "value": "Engineering"
+            }
+          ]
+        },
+        "readTime": {
+          "type": "text",
+          "pos": 6
+        },
+        "featured": {
+          "type": "boolean",
+          "pos": 7
+        },
+        "body": {
+          "type": "markdown",
+          "pos": 8
+        },
+        "glyph": {
+          "type": "text",
+          "pos": 9,
+          "description": "Short cover glyph, e.g. SOAP"
+        },
+        "coverColor": {
+          "type": "text",
+          "pos": 10,
+          "description": "CSS gradient for the cover"
+        }
+      }
+    },
+    {
+      "name": "docArticle",
+      "display_name": "Doc Article",
+      "is_root": true,
+      "is_nestable": false,
+      "schema": {
+        "title": {
+          "type": "text",
+          "pos": 0
+        },
+        "description": {
+          "type": "textarea",
+          "pos": 1
+        },
+        "category": {
+          "type": "option",
+          "pos": 2,
+          "use_uuid": false,
+          "options": [
+            {
+              "name": "Getting started",
+              "value": "Getting started"
+            },
+            {
+              "name": "Scheduling",
+              "value": "Scheduling"
+            },
+            {
+              "name": "Ambient AI",
+              "value": "Ambient AI"
+            },
+            {
+              "name": "Account & security",
+              "value": "Account & security"
+            },
+            {
+              "name": "Administration",
+              "value": "Administration"
+            },
+            {
+              "name": "Billing & plans",
+              "value": "Billing & plans"
+            }
+          ]
+        },
+        "order": {
+          "type": "number",
+          "pos": 3
+        },
+        "body": {
+          "type": "markdown",
+          "pos": 4
+        }
+      }
+    },
+    {
+      "name": "jobRole",
+      "display_name": "Job Role",
+      "is_root": true,
+      "is_nestable": false,
+      "schema": {
+        "title": {
+          "type": "text",
+          "pos": 0
+        },
+        "team": {
+          "type": "text",
+          "pos": 1
+        },
+        "location": {
+          "type": "text",
+          "pos": 2
+        },
+        "type": {
+          "type": "text",
+          "pos": 3
+        },
+        "summary": {
+          "type": "textarea",
+          "pos": 4
+        },
+        "stack": {
+          "type": "text",
+          "pos": 5,
+          "description": "Comma-separated, e.g. React, Node.js, TypeScript"
+        },
+        "responsibilities": {
+          "type": "markdown",
+          "pos": 6
+        },
+        "requirements": {
+          "type": "markdown",
+          "pos": 7
+        }
+      }
+    },
+    {
+      "name": "featureItem",
+      "display_name": "Feature Item",
+      "is_root": false,
+      "is_nestable": true,
+      "schema": {
+        "name": {
+          "type": "text",
+          "pos": 0
+        },
+        "desc": {
+          "type": "textarea",
+          "pos": 1
+        },
+        "badge": {
+          "type": "text",
+          "pos": 2,
+          "description": "Optional, e.g. 'new' or 'May 2026'"
+        }
+      }
+    },
+    {
+      "name": "featureCategory",
+      "display_name": "Feature Category",
+      "is_root": true,
+      "is_nestable": false,
+      "schema": {
+        "icon": {
+          "type": "text",
+          "pos": 0,
+          "description": "Emoji"
+        },
+        "title": {
+          "type": "text",
+          "pos": 1
+        },
+        "blurb": {
+          "type": "text",
+          "pos": 2
+        },
+        "items": {
+          "type": "bloks",
+          "pos": 3,
+          "restrict_components": true,
+          "component_whitelist": [
+            "featureItem"
+          ]
+        }
+      }
+    }
+  ]
+}

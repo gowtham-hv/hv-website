@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getStories } from '../../lib/storyblok';
+
+const stories = await getStories('blog/');
+const posts = stories
+  .map((s: any) => ({ id: s.slug, data: s.content }))
+  .sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime());
+const featured = posts.find(p => p.data.featured);
+const rest = posts.filter(p => !p.data.featured);
+
+const categories = ['All', 'Clinical AI', 'Product', 'Company', 'Engineering'];
+---
+<BaseLayout title="Blog — Notes from the calm clinic" active="blog">
+
+  <!-- HEADER -->
+  <header style="position: relative;">
+    <div style="position: absolute; top: -180px; left: -140px; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(140,198,62,0.13) 0%, rgba(140,198,62,0) 65%); pointer-events: none;"></div>
+    <div style="max-width: 1180px; margin: 0 auto; padding: 76px 32px 40px; position: relative;">
+      <div class="anim-fade-up" style="display: inline-flex; background: var(--green-bg); border: 1px solid var(--green-border); color: var(--green); font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 7px 14px; border-radius: 999px;">The blog</div>
+      <h1 class="anim-fade-up-1" style="font-family: 'Sora', sans-serif; font-size: 48px; line-height: 1.08; letter-spacing: -0.025em; font-weight: 700; color: var(--text); margin: 18px 0 0;">Notes from the calm clinic</h1>
+      <p class="anim-fade-up-2" style="font-size: 18px; line-height: 1.6; color: var(--text-body); max-width: 560px; margin: 16px 0 0;">Product updates, clinical AI thinking, and what we're learning building software for care teams.</p>
+    </div>
+  </header>
+
+  <!-- CATEGORY FILTER (static links) -->
+  <div style="max-width: 1180px; margin: 0 auto; padding: 0 32px;">
+    <div style="display: flex; gap: 10px; flex-wrap: wrap; border-bottom: 1px solid var(--border-2); padding-bottom: 24px;">
+      {categories.map(cat => (
+        <a href={cat === 'All' ? '/blog' : `/blog?cat=${encodeURIComponent(cat)}`}
+           style="padding: 8px 16px; border-radius: 999px; font-size: 13.5px; font-weight: 700; text-decoration: none; color: var(--text-body); border: 1.5px solid var(--border); background: var(--surface); transition: border-color 0.2s;"
+           onmouseover="this.style.borderColor='var(--green-light)'" onmouseout="this.style.borderColor='var(--border)'">{cat}</a>
+      ))}
+    </div>
+  </div>
+
+  <!-- FEATURED -->
+  {featured && (
+    <section style="padding: 40px 0 0;">
+      <div style="max-width: 1180px; margin: 0 auto; padding: 0 32px;">
+        <a href={`/blog/${featured.id}`} style="display: grid; grid-template-columns: 1.1fr 1fr; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; text-decoration: none; transition: transform 0.25s ease, box-shadow 0.25s ease;"
+           onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 24px 56px -28px rgba(31,58,14,0.28)'" onmouseout="this.style.transform=''; this.style.boxShadow=''">
+          <div style={`background: ${featured.data.coverColor}; padding: 48px; position: relative; overflow: hidden; min-height: 300px; display: flex; flex-direction: column; justify-content: flex-end;`}>
+            <div style="position: absolute; top: -100px; right: -80px; width: 360px; height: 360px; border-radius: 50%; background: radial-gradient(circle, rgba(140,198,62,0.28) 0%, rgba(140,198,62,0) 70%);"></div>
+            <div style="position: relative; align-self: flex-start; font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #14230A; background: var(--green-light); border-radius: 999px; padding: 6px 14px;">Featured</div>
+            <div style="position: relative; font-family: 'Sora', sans-serif; font-size: 70px; font-weight: 800; color: rgba(244,249,236,0.16); line-height: 1; margin-top: 20px;">{featured.data.glyph || 'AI'}</div>
+          </div>
+          <div style="padding: 44px 40px; display: flex; flex-direction: column; justify-content: center;">
+            <div style="font-size: 12.5px; font-weight: 700; color: var(--green); letter-spacing: 0.04em; text-transform: uppercase;">{featured.data.category} · {featured.data.readTime}</div>
+            <h2 style="font-family: 'Sora', sans-serif; font-size: 28px; line-height: 1.2; letter-spacing: -0.015em; font-weight: 700; color: var(--text); margin: 12px 0 0;">{featured.data.title}</h2>
+            <p style="font-size: 15.5px; line-height: 1.65; color: var(--text-body); margin: 12px 0 0;">{featured.data.excerpt}</p>
+            <div style="display: flex; align-items: center; gap: 12px; margin-top: 24px;">
+              <span style="width: 38px; height: 38px; border-radius: 50%; background: var(--green-bg); color: var(--green); font-family: 'Sora',sans-serif; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center;">{featured.data.authorInitials}</span>
+              <div>
+                <div style="font-size: 13.5px; font-weight: 700; color: var(--text);">{featured.data.author}</div>
+                <div style="font-size: 12.5px; color: var(--text-muted);">{featured.data.date}</div>
+              </div>
+            </div>
+          </div>
+        </a>
+      </div>
+    </section>
+  )}
+
+  <!-- POST GRID -->
+  {rest.length > 0 && (
+    <section style="padding: 40px 0 96px;">
+      <div style="max-width: 1180px; margin: 0 auto; padding: 0 32px;">
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px;">
+          {rest.map((post, i) => (
+            <a href={`/blog/${post.id}`} data-reveal style={`--reveal-delay: ${(i % 3) * 0.08}s; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; text-decoration: none; transition: transform 0.3s ease, box-shadow 0.3s ease;`}
+               onmouseover="this.style.transform='translateY(-6px)'; this.style.boxShadow='0 24px 50px -22px rgba(31,58,14,0.28)'" onmouseout="this.style.transform=''; this.style.boxShadow=''">
+              <div style={`background: ${post.data.coverColor}; padding: 28px; min-height: 120px; display: flex; align-items: flex-end;`}>
+                <span style="font-family: 'Sora', sans-serif; font-size: 40px; font-weight: 800; color: rgba(255,255,255,0.22); line-height: 1;">{post.data.glyph || '✦'}</span>
+              </div>
+              <div style="padding: 24px; display: flex; flex-direction: column; flex: 1;">
+                <div style="font-size: 11.5px; font-weight: 700; color: var(--green); letter-spacing: 0.04em; text-transform: uppercase;">{post.data.category} · {post.data.readTime}</div>
+                <h3 style="font-family: 'Sora', sans-serif; font-size: 18.5px; line-height: 1.28; letter-spacing: -0.01em; font-weight: 700; color: var(--text); margin: 10px 0 0;">{post.data.title}</h3>
+                <p style="font-size: 14px; line-height: 1.6; color: var(--text-body); margin: 9px 0 0;">{post.data.excerpt}</p>
+                <div style="display: flex; align-items: center; gap: 10px; margin-top: auto; padding-top: 20px;">
+                  <span style="width: 30px; height: 30px; border-radius: 50%; background: var(--green-bg); color: var(--green); font-family: 'Sora',sans-serif; font-weight: 700; font-size: 11.5px; display: flex; align-items: center; justify-content: center;">{post.data.authorInitials}</span>
+                  <span style="font-size: 12.5px; color: var(--text-muted); font-weight: 700;">{post.data.date}</span>
+                </div>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {posts.length === 0 && (
+    <div style="text-align: center; padding: 80px 32px; color: var(--text-muted);">
+      <p style="font-size: 16px;">No posts yet — check back soon.</p>
+    </div>
+  )}
+
+</BaseLayout>

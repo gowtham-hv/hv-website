@@ -1,0 +1,23 @@
+---
+import { storyblokEditable } from '@storyblok/astro';
+import { marked } from 'marked';
+
+const { blok } = Astro.props;
+// Storyblok "blogPost" content type fields:
+//   title (text), excerpt (text), author (text), authorInitials (text),
+//   date (text), category (option), readTime (text), body (markdown)
+const html = blok.body ? marked.parse(blok.body) : '';
+---
+<article {...storyblokEditable(blok)} style="max-width: 780px; margin: 0 auto; padding: 56px 32px 96px;">
+  <a href="/blog" style="display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 700; color: #7A8476; text-decoration: none; margin-bottom: 32px;">← Back to blog</a>
+  <div style="font-size: 12.5px; font-weight: 700; color: #4E8F1D; letter-spacing: 0.04em; text-transform: uppercase;">{blok.category} · {blok.readTime}</div>
+  <h1 style="font-family: 'Sora', sans-serif; font-size: 40px; line-height: 1.12; letter-spacing: -0.02em; font-weight: 700; color: #141A0E; margin: 14px 0 0;">{blok.title}</h1>
+  <div style="display: flex; align-items: center; gap: 12px; margin-top: 24px; padding-bottom: 32px; border-bottom: 1px solid #D4D9CE;">
+    <span style="width: 42px; height: 42px; border-radius: 50%; background: #E8F0E2; color: #2E6B1A; font-family: 'Sora',sans-serif; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center;">{blok.authorInitials}</span>
+    <div>
+      <div style="font-size: 14px; font-weight: 700; color: #141A0E;">{blok.author}</div>
+      <div style="font-size: 12.5px; color: #9AA092;">{blok.date}</div>
+    </div>
+  </div>
+  <div class="prose" style="margin-top: 36px;" set:html={html}></div>
+</article>

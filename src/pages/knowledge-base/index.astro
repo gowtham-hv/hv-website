@@ -1,0 +1,90 @@
+---
+export const prerender = false;
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import { getStories } from '../../lib/storyblok';
+
+const stories = await getStories('docs/');
+const allDocs = stories.map((s: any) => ({ id: s.full_slug.replace(/^docs\//, ''), data: s.content }));
+
+const categories = [
+  { id: 'Getting started', icon: 'rocket', label: 'Getting started', desc: 'Set up your account, invite staff, and run your first appointment.' },
+  { id: 'Scheduling',      icon: 'calendar', label: 'Scheduling',      desc: 'Book, reschedule, and manage appointments with slots and queues.' },
+  { id: 'Ambient AI',      icon: 'mic', label: 'Ambient AI',      desc: 'Transcription, abbreviation expansion, SOAP notes, and conflict-safe autofill.' },
+  { id: 'Account & security', icon: 'lock', label: 'Account & security', desc: 'OTP sign-in, role management, session timeout, and compliance settings.' },
+  { id: 'Administration',  icon: 'settings', label: 'Administration',  desc: 'Departments, staff coverage, permissions, and audit logs.' },
+  { id: 'Billing & plans', icon: 'credit-card', label: 'Billing & plans', desc: 'Understand your plan, upgrade, manage billing contacts.' },
+];
+
+const countByCategory = (cat: string) => allDocs.filter(d => d.data.category === cat).length;
+const slug = (s: string) => 'cat-' + s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+const articlesFor = (cat: string) => allDocs
+  .filter(d => d.data.category === cat)
+  .sort((a, b) => Number(a.data.order) - Number(b.data.order));
+---
+<BaseLayout title="Knowledge Base — Guides and how-tos" active="kb">
+
+  <!-- HEADER -->
+  <header style="position: relative;">
+    <div style="position: absolute; top: -180px; left: -140px; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(140,198,62,0.13) 0%, rgba(140,198,62,0) 65%); pointer-events: none;"></div>
+    <div style="max-width: 1180px; margin: 0 auto; padding: 76px 32px 40px; position: relative;">
+      <div class="anim-fade-up" style="display: inline-flex; background: var(--green-bg); border: 1px solid var(--green-border); color: var(--green); font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 7px 14px; border-radius: 999px;">Knowledge base</div>
+      <h1 class="anim-fade-up-1" style="font-family: 'Sora', sans-serif; font-size: 48px; line-height: 1.08; letter-spacing: -0.025em; font-weight: 700; color: var(--text); margin: 18px 0 0;">How can we help?</h1>
+      <p class="anim-fade-up-2" style="font-size: 18px; line-height: 1.6; color: var(--text-body); max-width: 560px; margin: 16px 0 0;">Guides, how-tos, and answers to common questions about the Healthy Vignettes platform.</p>
+    </div>
+  </header>
+
+  <!-- CATEGORY GRID -->
+  <section style="padding: 40px 0 96px;">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 0 32px;">
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;">
+        {categories.map((cat, i) => (
+          <a href={`#${slug(cat.id)}`} data-reveal
+             style={`--reveal-delay: ${(i % 3) * 0.08}s; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 28px; text-decoration: none; transition: transform 0.3s, box-shadow 0.3s;`}
+             onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 20px 44px -20px rgba(31,58,14,0.22)'" onmouseout="this.style.transform=''; this.style.boxShadow=''">
+            <div style="width: 46px; height: 46px; border-radius: 12px; background: var(--green-bg); color: var(--green); display: flex; align-items: center; justify-content: center; margin-bottom: 14px;"><Icon name={cat.icon} size={23} /></div>
+            <div style="font-family: 'Sora', sans-serif; font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 8px;">{cat.label}</div>
+            <p style="font-size: 14px; line-height: 1.6; color: var(--text-body); margin: 0 0 14px;">{cat.desc}</p>
+            <div style="font-size: 12.5px; font-weight: 700; color: var(--text-muted);">{countByCategory(cat.id)} articles</div>
+          </a>
+        ))}
+      </div>
+
+      <!-- Articles grouped by category -->
+      <div style="margin-top: 56px; display: flex; flex-direction: column; gap: 44px;">
+        {categories.filter(cat => countByCategory(cat.id) > 0).map(cat => (
+          <div id={slug(cat.id)} style="scroll-margin-top: 92px;">
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 16px;">
+              <span style="width: 32px; height: 32px; border-radius: 9px; background: var(--green-bg); color: var(--green); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;"><Icon name={cat.icon} size={18} /></span>
+              <h2 style="font-family: 'Sora', sans-serif; font-size: 22px; font-weight: 700; color: var(--text); margin: 0;">{cat.label}</h2>
+              <span style="font-size: 12.5px; font-weight: 700; color: var(--text-muted);">{countByCategory(cat.id)} articles</span>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 4px;">
+              {articlesFor(cat.id).map(doc => (
+                <a href={`/knowledge-base/${doc.id}`}
+                   style="display: flex; align-items: center; justify-content: space-between; padding: 15px 18px; border-radius: 12px; background: var(--surface); border: 1px solid var(--surface-2); text-decoration: none; transition: background 0.15s, border-color 0.15s;"
+                   onmouseover="this.style.background='var(--surface-2)'; this.style.borderColor='var(--green-border)'" onmouseout="this.style.background='var(--surface)'; this.style.borderColor='var(--surface-2)'">
+                  <div>
+                    <div style="font-size: 14.5px; font-weight: 700; color: var(--text);">{doc.data.title}</div>
+                    <div style="font-size: 12.5px; color: var(--text-muted); margin-top: 2px;">{doc.data.description}</div>
+                  </div>
+                  <span style="color: var(--border); flex-shrink: 0; margin-left: 16px;">→</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Support CTA -->
+      <div style="margin-top: 56px; background: #1F3A0E; border-radius: 20px; padding: 44px; display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: center;">
+        <div>
+          <h3 style="font-family: 'Sora', sans-serif; font-size: 22px; font-weight: 700; color: #F4F9EC; margin: 0 0 8px;">Still need help?</h3>
+          <p style="font-size: 15px; color: #B9C9A6; margin: 0;">Our team is here — usually responds same day.</p>
+        </div>
+        <a href="/contact" style="white-space: nowrap; background: var(--green-light); color: #FFFFFF; font-size: 15px; font-weight: 700; text-decoration: none; padding: 13px 24px; border-radius: 999px;">Contact support</a>
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>

@@ -1,0 +1,26 @@
+---
+title: Session timeout and automatic logout
+description: How idle sessions are automatically ended for HIPAA compliance, and how to configure the timeout.
+category: Account & security
+order: 2
+---
+
+To protect patient data on shared or unattended devices, Healthy Vignettes automatically logs out idle sessions.
+
+## How it works
+
+The **SessionIdleGuard** watches for activity. After a configurable period with no interaction, the session is terminated and you're returned to the sign-in screen. Any unsaved work prompts before logout where possible.
+
+## Configuring the timeout
+
+Admins set the idle timeout in **Settings → Security**. The default is 30 minutes. Shorter windows are recommended for clinics with shared workstations at the front desk.
+
+## Why this matters
+
+A clinician who walks away from a logged-in workstation is a common real-world PHI exposure risk. Automatic logout closes that gap without relying on staff to remember to sign out.
+
+## Staying signed in during a session
+
+Active use — typing, clicking, recording a session — counts as activity and keeps the session alive. The timeout only triggers after genuine inactivity.
+
+See also: [Signing in with OTP](/knowledge-base/account-security/otp-sign-in).

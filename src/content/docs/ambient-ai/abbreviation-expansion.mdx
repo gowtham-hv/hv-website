@@ -1,0 +1,58 @@
+---
+title: Clinical abbreviation expansion explained
+description: How the ISMP-safe lexicon expands abbreviations inline during live recording and before AI processing.
+category: Ambient AI
+order: 1
+---
+
+Healthy Vignettes automatically expands clinical abbreviations during live transcription and before every AI processing step. This page explains how it works, what's in the lexicon, and how to handle ambiguous cases.
+
+## What it does
+
+During a live session, as the transcript streams in line by line, the system scans each line against the clinical abbreviation lexicon. When a match is found:
+
+- The expansion appears inline in the transcript next to the abbreviated term
+- An **Abbreviation Expansion Panel** on the side shows all expanded terms for the session
+- The annotated transcript (with expansions) is what gets sent to the AI — not the raw text
+
+**Example:**
+
+> Dr.: "Patient c/o SOB and HTN, on BID metoprolol"
+
+Becomes:
+
+> Dr.: "Patient **complains of** SOB[shortness of breath] and HTN[hypertension], on BID[twice daily] metoprolol"
+
+## The lexicon
+
+The lexicon is sourced from:
+- **ISMP (Institute for Safe Medication Practices)** — high-risk abbreviations and error-prone terms
+- **WashU clinical style guide** — standard clinical shorthand
+- **Jyothi schema** — additional common terms from clinical review
+
+The current version (v1) contains **159+ entries**. It is not synthetically generated — every entry has been reviewed for clinical accuracy.
+
+## Why this matters for AI accuracy
+
+Clinical LLMs struggle with unexpanded abbreviations. "BID" might be parsed as a noun rather than a dosing frequency. "c/o" might be missed entirely.
+
+By annotating the transcript **before** sending it to GPT-4o, we consistently get more accurate form extraction and SOAP generation.
+
+## Ambiguous abbreviations
+
+Some abbreviations are context-dependent (e.g. "MS" can mean multiple sclerosis or morphine sulphate). When the system detects an ambiguous token:
+
+1. A **resolution dialog** appears, showing the possible expansions
+2. The doctor selects the correct one
+3. The confirmed expansion is persisted for the rest of the session
+
+This is the v1.1 feature (June 2026). Previously, ambiguous tokens would use the most common expansion silently.
+
+## After recording stops
+
+When the doctor clicks **Stop recording**, the annotated transcript is:
+1. Persisted to the session store
+2. Saved to localStorage as a fallback
+3. Upserted to the MySQL `transcriptions` table
+
+The annotation is permanent — it travels with the session record.

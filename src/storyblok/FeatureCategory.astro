@@ -1,0 +1,32 @@
+---
+import { storyblokEditable } from '@storyblok/astro';
+
+const { blok } = Astro.props;
+// Storyblok "featureCategory" content type fields:
+//   icon (text/emoji), title (text), blurb (text),
+//   items (blocks of "featureItem": name, desc, badge)
+const items = blok.items || [];
+---
+<section {...storyblokEditable(blok)} id={blok.title?.toLowerCase().replace(/[^a-z0-9]+/g, '-')} class="glow-hover" style="scroll-margin-top: 92px; background: #FFFFFF; border: 1px solid #D4D9CE; border-radius: 18px; padding: 30px 32px;">
+  <div style="display: flex; align-items: center; gap: 12px;">
+    <span style="width: 42px; height: 42px; border-radius: 12px; background: #E8F0E2; display: flex; align-items: center; justify-content: center; font-size: 20px;">{blok.icon}</span>
+    <div>
+      <h2 style="font-family: 'Sora', sans-serif; font-size: 21px; font-weight: 700; color: #141A0E; margin: 0;">{blok.title}</h2>
+      <div style="font-size: 13.5px; color: #7A8476; margin-top: 2px;">{blok.blurb}</div>
+    </div>
+  </div>
+  <div style="display: flex; flex-direction: column; margin-top: 18px;">
+    {items.map((item: any) => (
+      <div {...storyblokEditable(item)} style="display: flex; align-items: flex-start; gap: 14px; padding: 16px 0; border-top: 1px solid #F1F3EC;">
+        <span style="width: 22px; height: 22px; border-radius: 7px; background: #EEF1EB; color: #2E6B1A; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;">✓</span>
+        <div style="flex: 1;">
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <span style="font-family: 'Sora', sans-serif; font-size: 15.5px; font-weight: 600; color: #141A0E;">{item.name}</span>
+            {item.badge && <span style="background: #E8F0E2; color: #2E6B1A; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; border: 1px solid #C4D9B0;">{item.badge}</span>}
+          </div>
+          <div style="font-size: 14.5px; line-height: 1.65; color: #5A6352; margin-top: 5px;">{item.desc}</div>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>

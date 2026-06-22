@@ -1,0 +1,31 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  post: { data: Record<string, any> };
+}
+const { post } = Astro.props;
+const { title, author, authorInitials, date, category, readTime } = post.data;
+---
+<BaseLayout title={title} description={post.data.excerpt} active="blog">
+  <article style="max-width: 780px; margin: 0 auto; padding: 56px 32px 96px;">
+    <a href="/blog" style="display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 700; color: var(--text-muted); text-decoration: none; margin-bottom: 32px;">
+      ← Back to blog
+    </a>
+
+    <div style="font-size: 12.5px; font-weight: 700; color: var(--green); letter-spacing: 0.04em; text-transform: uppercase;">{category} · {readTime}</div>
+    <h1 style="font-family: 'Sora', sans-serif; font-size: 40px; line-height: 1.12; letter-spacing: -0.02em; font-weight: 700; color: var(--text); margin: 14px 0 0;">{title}</h1>
+
+    <div style="display: flex; align-items: center; gap: 12px; margin-top: 24px; padding-bottom: 32px; border-bottom: 1px solid var(--border);">
+      <span style="width: 42px; height: 42px; border-radius: 50%; background: var(--green-bg); color: var(--green); font-family: 'Sora',sans-serif; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center;">{authorInitials}</span>
+      <div>
+        <div style="font-size: 14px; font-weight: 700; color: var(--text);">{author}</div>
+        <div style="font-size: 12.5px; color: var(--text-muted);">{date}</div>
+      </div>
+    </div>
+
+    <div class="prose" style="margin-top: 36px;">
+      <slot />
+    </div>
+  </article>
+</BaseLayout>

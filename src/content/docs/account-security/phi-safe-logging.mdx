@@ -1,0 +1,33 @@
+---
+title: How we keep PHI out of logs
+description: Our logging posture — what's recorded, what's never recorded, and why.
+category: Account & security
+order: 3
+---
+
+Protected Health Information (PHI) must never leak into application logs or error reports. Healthy Vignettes is built so that logs capture *intent*, not *content*.
+
+## What is logged
+
+- The **action** taken (e.g. "consult note updated", "appointment rescheduled")
+- The **user** who performed it
+- The **timestamp**
+- The affected **resource ID** (e.g. visit #4821)
+- A **request ID** (`X-Request-Id`) that links the log entry to the API call for traceability
+
+## What is never logged
+
+- The **content** of clinical notes, transcripts, or SOAP fields
+- Patient demographics in error payloads
+- Any PHI in log streams
+
+Logger and audit utilities enforce this — error envelopes are structured to exclude PHI by design.
+
+## Audit log vs. application log
+
+- The **audit log** is the reviewable, admin-facing record of sensitive actions. See [Reviewing audit logs](/knowledge-base/administration/audit-logs).
+- **Application logs** are for engineers debugging the system — and are held to the same no-PHI standard.
+
+## Request IDs
+
+Every request returns an `X-Request-Id`. If something goes wrong, support can trace the exact request through the logs using that ID — without ever needing the patient's data.

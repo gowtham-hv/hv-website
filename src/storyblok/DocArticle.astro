@@ -1,0 +1,15 @@
+---
+import { storyblokEditable } from '@storyblok/astro';
+import { marked } from 'marked';
+
+const { blok } = Astro.props;
+// Storyblok "docArticle" content type fields:
+//   title (text), description (text), category (option), order (number), body (markdown)
+const html = blok.body ? marked.parse(blok.body) : '';
+---
+<div {...storyblokEditable(blok)}>
+  <div style="font-size: 12px; font-weight: 700; color: #2E6B1A; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px;">{blok.category}</div>
+  <h1 style="font-family: 'Sora', sans-serif; font-size: 34px; line-height: 1.15; letter-spacing: -0.02em; font-weight: 700; color: #141A0E; margin: 0 0 10px;">{blok.title}</h1>
+  <p style="font-size: 16px; color: #7A8476; margin: 0 0 36px;">{blok.description}</p>
+  <div class="prose" set:html={html}></div>
+</div>
