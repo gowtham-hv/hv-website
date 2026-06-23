@@ -13,7 +13,6 @@
   },
   "dependencies": {
     "@astrojs/mdx": "^6.0.3",
-    "@astrojs/node": "^10.1.4",
     "@astrojs/react": "^5.0.7",
     "@sentry/astro": "^10.58.0",
     "@spotlightjs/astro": "^3.2.6",

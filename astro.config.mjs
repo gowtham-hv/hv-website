@@ -5,7 +5,6 @@ import { loadEnv } from 'vite';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@astrojs/react';
 import mdx from '@astrojs/mdx';
-import node from '@astrojs/node';
 import sentry from '@sentry/astro';
 import spotlightjs from '@spotlightjs/astro';
 import { storyblok } from '@storyblok/astro';
@@ -16,7 +15,6 @@ const isDev = process.env.NODE_ENV !== 'production';
 // https://astro.build/config
 export default defineConfig({
   output: 'static',
-  adapter: node({ mode: 'standalone' }),
 
   vite: {
     plugins: [tailwindcss()],
