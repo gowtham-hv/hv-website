@@ -70,7 +70,6 @@ const navLink = (page: string) => active === page
       </div>
     </div>
 
-    <!-- Auth area: toggle + switches between guest and signed-in views -->
     <div style="display: flex; align-items: center; gap: 12px; flex-shrink: 0;">
     <button id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode"
       style="display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--text-body); cursor: pointer; flex-shrink: 0; transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;"
@@ -79,22 +78,8 @@ const navLink = (page: string) => active === page
       <Icon name="moon" size={18} class="theme-icon-moon" />
       <Icon name="sun" size={18} class="theme-icon-sun" />
     </button>
-    <div id="nav-auth-guest" class="nav-auth" style="display: flex; align-items: center; gap: 12px; flex-shrink: 0;">
-      <a href="/signin" style="font-size: 14.5px; font-weight: 600; color: var(--text); text-decoration: none; padding: 9px 14px;">Sign in</a>
-      <a href="/signup" style="font-size: 14.5px; font-weight: 700; color: #FFFFFF; text-decoration: none; background: #2E6B1A; padding: 10px 18px; border-radius: 999px; transition: background 0.2s ease;"
-         onmouseover="this.style.background='#1F3A0E'" onmouseout="this.style.background='var(--green)'">Get access</a>
-    </div>
-    <div id="nav-auth-user" class="nav-auth" style="display: none; align-items: center; gap: 12px; flex-shrink: 0;">
-      <div style="display: flex; align-items: center; gap: 8px;">
-        <div id="nav-user-avatar" style="width: 32px; height: 32px; border-radius: 50%; background: var(--green-bg); border: 1.5px solid var(--green-border); display: flex; align-items: center; justify-content: center; font-family: 'Sora',sans-serif; font-size: 13px; font-weight: 700; color: var(--green);">?</div>
-        <div>
-          <div id="nav-user-name" style="font-size: 13.5px; font-weight: 700; color: var(--text); line-height: 1.2;"></div>
-          <div id="nav-user-role" style="font-size: 11.5px; color: var(--text-muted); line-height: 1.2;"></div>
-        </div>
-      </div>
-      <a href="/api/auth/signout" style="font-size: 13px; font-weight: 600; color: var(--text-muted); text-decoration: none; padding: 8px 12px; border-radius: 9px; border: 1px solid var(--border); transition: color 0.15s, border-color 0.15s;"
-         onmouseover="this.style.color='#8B2020'; this.style.borderColor='#FACDC7'" onmouseout="this.style.color='var(--text-muted)'; this.style.borderColor='var(--border)'">Sign out</a>
-    </div>
+    <a href="/contact" style="font-size: 14.5px; font-weight: 700; color: #FFFFFF; text-decoration: none; background: #2E6B1A; padding: 10px 18px; border-radius: 999px; transition: background 0.2s ease; flex-shrink: 0;"
+       onmouseover="this.style.background='#1F3A0E'" onmouseout="this.style.background='var(--green)'">Book a demo</a>
     <button id="nav-burger" class="nav-burger" type="button" aria-label="Open menu" aria-expanded="false"
       style="display: none; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--text); cursor: pointer; flex-shrink: 0;">
       <Icon name="menu" size={20} class="burger-open" />
@@ -120,9 +105,8 @@ const navLink = (page: string) => active === page
       <a href="/company" class="m-link">About us</a>
       <a href="/careers" class="m-link">Careers</a>
       <a href="/contact" class="m-link">Contact</a>
-      <div style="display: flex; gap: 12px; margin-top: 20px;">
-        <a href="/signin" style="flex: 1; text-align: center; font-size: 15px; font-weight: 700; color: var(--text); text-decoration: none; padding: 12px; border-radius: 999px; border: 1px solid var(--border);">Sign in</a>
-        <a href="/signup" style="flex: 1; text-align: center; font-size: 15px; font-weight: 700; color: #FFFFFF; text-decoration: none; background: var(--green); padding: 12px; border-radius: 999px;">Get access</a>
+      <div style="margin-top: 20px;">
+        <a href="/contact" style="display: block; text-align: center; font-size: 15px; font-weight: 700; color: #FFFFFF; text-decoration: none; background: var(--green); padding: 12px; border-radius: 999px;">Book a demo</a>
       </div>
     </div>
   </div>
@@ -131,7 +115,7 @@ const navLink = (page: string) => active === page
 <style>
   .nav-burger { display: none; }
   @media (max-width: 900px) {
-    .nav-center, .nav-auth { display: none !important; }
+    .nav-center { display: none !important; }
     .nav-burger { display: inline-flex !important; }
   }
   @media (min-width: 901px) {
@@ -146,34 +130,6 @@ const navLink = (page: string) => active === page
 </style>
 
 <script>
-  function getHvUser() {
-    try {
-      const match = document.cookie.match(/(?:^|;\s*)hv_token=([^;]+)/);
-      if (!match) return null;
-      const [, payload] = match[1].split('.');
-      if (!payload) return null;
-      const padded = payload.replace(/-/g, '+').replace(/_/g, '/');
-      return JSON.parse(atob(padded + '=='.slice((padded.length + 3) % 4)));
-    } catch {
-      return null;
-    }
-  }
-
-  const user = getHvUser();
-  const guestEl = document.getElementById('nav-auth-guest');
-  const userEl = document.getElementById('nav-auth-user');
-  const nameEl = document.getElementById('nav-user-name');
-  const roleEl = document.getElementById('nav-user-role');
-  const avatarEl = document.getElementById('nav-user-avatar');
-
-  if (user && user.name) {
-    if (guestEl) guestEl.style.display = 'none';
-    if (userEl) userEl.style.display = 'flex';
-    if (nameEl) nameEl.textContent = user.name;
-    if (roleEl) roleEl.textContent = user.role || '';
-    if (avatarEl) avatarEl.textContent = user.name.charAt(0).toUpperCase();
-  }
-
   // Mobile menu open/close
   const burger = document.getElementById('nav-burger');
   const mobile = document.getElementById('nav-mobile');

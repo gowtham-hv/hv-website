@@ -337,7 +337,7 @@ All forms use `react-hook-form` + `zod` schemas from `src/schemas/`. Pattern:
 - **No PHI in console logs** — do not `console.log` any form field containing patient data.
 - **Audit-visible actions** — all destructive actions (delete, modify, export) require a confirmation dialog.
 - **Session idle** — `SessionIdleGuard` shows a warning at 28 minutes, logs out at 30 minutes.
-- **Auth gates** — `/features` and `/docs` pages are behind JWT auth. Do not remove `export const prerender = false` from these pages.
+- **Static pages** — `/features` and `/knowledge-base` are statically generated at build time.
 
 ---
 
@@ -351,5 +351,3 @@ All forms use `react-hook-form` + `zod` schemas from `src/schemas/`. Pattern:
 | 2026-06-18 | No blue in brand palette | Every clinical AI competitor uses blue. Forest green is the differentiator — unique in the market. |
 | 2026-06-18 | Product UI mockups in hero (no stock photography) | Shows real software → stronger "we actually built this" trust signal than aspirational doctor photos. |
 | 2026-06-18 | Slightly tighter spacing than competition | Physicians are data-literate; density reads as professionalism, not crowding. |
-| 2026-06-18 | Auth gate on /features and /docs | IP protection — detailed feature docs could be recreated by competitors. |
-| 2026-06-18 | Non-httpOnly JWT cookie `hv_token` | Client-side JS needs to decode name/role for nav display without SSR on every static page. |

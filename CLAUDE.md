@@ -4,8 +4,7 @@ Marketing and documentation website for **Healthy Vignettes** — a HIPAA-aligne
 
 **Stack:** Astro 6.4.7 + React + MDX + Tailwind v4 + Storyblok CMS  
 **Ports:** dev server at `:4321`  
-**Auth:** JWT via `jose`, file-based user store at `data/users.json` (gitignored)  
-**Email:** Resend — set `RESEND_API_KEY` in `.env`
+**Email:** Contact form posts to HV-CODE-platform trial API (`PUBLIC_PLATFORM_URL`)
 
 ## Key commands
 
@@ -15,19 +14,17 @@ npm run build    # static + SSR build → dist/
 npm run preview  # preview built site
 ```
 
-## Auth gate
+## Public content
 
-`/features` and `/docs` are protected — require sign-in.  
-Middleware at `src/middleware.ts`. Cookies: `hv_token` (non-httpOnly, 7-day JWT).  
-Sign-up at `/signup`, sign-in at `/signin`.
+All pages are publicly accessible — features, knowledge base, and docs require no sign-in.
 
-## Products shown publicly (minimal teaser only)
+## Products shown publicly
 
 1. **EHR Platform** — `/platform`
 2. **Data Migration** — EHR-to-EHR porting
 3. **Healthcare Hiring** — staffing platform
 
-Detailed docs and features are behind the auth gate — do not expose IP publicly.
+Feature docs and knowledge base are public on the marketing site.
 
 ## Design system
 
@@ -71,7 +68,6 @@ Key routing rules:
 - Security audit, OWASP, "is this secure" → invoke /cso
 - Make a PDF, document, publication → invoke /make-pdf
 - Launch real browser for QA → invoke /open-gstack-browser
-- Import cookies for authenticated testing → invoke /setup-browser-cookies
 - Performance regression, page speed, benchmarks → invoke /benchmark
 - Review what gstack has learned → invoke /learn
 - Tune question sensitivity → invoke /plan-tune

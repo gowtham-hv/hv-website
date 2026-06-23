@@ -25,7 +25,8 @@ pnpm-debug.log*
 
 # Storyblok CLI storage (credentials + pulled schemas)
 .storyblok/
-# user data (never commit)
+
+# local user store (legacy auth data)
 data/users.json
 
 # local agent session state
